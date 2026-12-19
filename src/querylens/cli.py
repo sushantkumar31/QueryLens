@@ -11,8 +11,11 @@ from .study import study
 
 def main():
     parser = argparse.ArgumentParser(prog="querylens")
-    parser.add_argument("--version", action="version", version="QueryLens 1.1.0")
+    parser.add_argument("--version", action="version", version="QueryLens 2.0.0")
     commands = parser.add_subparsers(dest="action", required=True)
+    dashboard = commands.add_parser("serve", help="Start the local dashboard")
+    dashboard.add_argument("--port", type=int, default=8765)
+    dashboard.add_argument("--root", type=Path, default=Path("reports/dashboard"))
     gen = commands.add_parser("generate")
     gen.add_argument("database", type=Path)
     gen.add_argument("--orders", type=int, default=10000)
@@ -48,7 +51,11 @@ def main():
     )
     args = parser.parse_args()
     try:
-        if args.action == "generate":
+        if args.action == "serve":
+            from .server import serve
+
+            serve(args.port, args.root)
+        elif args.action == "generate":
             generate(args.database, args.orders, args.seed, args.skew)
             print(args.database)
         elif args.action == "compare":

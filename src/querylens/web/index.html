@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QueryLens · SQLite performance</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a href="#Overview" class="brand"
+          ><svg
+            viewBox="0 0 36 36"
+            width="34"
+            height="34"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.4"
+          >
+            <circle cx="15" cy="15" r="12" />
+            <path d="M24 24L34 34M10 19v-6m5 6V8m5 11v-9" /></svg
+          >QueryLens</a
+        >
+        <nav aria-label="Dashboard">
+          <a href="#Overview">Overview</a><a href="#Plans">Query plans</a
+          ><a href="#Lab">Index lab</a><a href="#History">History</a>
+        </nav>
+        <button
+          id="theme"
+          title="Switch color theme"
+          aria-label="Switch color theme"
+        >
+          ◐
+        </button>
+        <a class="github" href="https://github.com/sushantkumar31/QueryLens"
+          >GitHub ↗</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row title">
+        <div>
+          <div class="eyebrow" id="mode">SQLITE</div>
+          <h1 id="heading">Workload overview</h1>
+        </div>
+        <div class="row actions">
+          <button id="export">↓ Export</button
+          ><button id="new" class="primary" disabled>New benchmark</button>
+        </div>
+      </div>
+      <div id="status" role="status"></div>
+      <div id="filters" class="row" hidden>
+        <select id="run" aria-label="Study"></select>
+        <div id="meta"></div>
+        <div id="profiles" class="row"></div>
+      </div>
+      <div id="content">Loading study…</div>
+      <footer>
+        QueryLens 2.0 · SQLite · Warm statement timings exclude commit costs.
+        <a
+          href="https://github.com/sushantkumar31/QueryLens/blob/main/docs/engineering.md"
+          >Methodology ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="modal">
+      <button class="close" aria-label="Close">×</button>
+      <div id="body"></div>
+    </dialog>
+  </body>
+</html>
