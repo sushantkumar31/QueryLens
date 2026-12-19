@@ -1,0 +1,39 @@
+# QueryLens
+
+**Workload-aware SQL performance regression and index recommendation engine**
+
+QueryLens builds a synthetic SQLite store, measures alternative index configurations on isolated copies, and estimates how much time each would save across a weighted mix of reads and writes. It can recommend leaving the schema alone.
+
+[28-second walkthrough](QueryLens.mp4) · [Eight experiments](docs/study.md) · [Architecture and learning guide](docs/engineering.md)
+
+## Local demo
+
+Use Python 3.11+ with SQLite 3.35+ for RETURNING. In PowerShell, start in the repository. Skip the first two lines for the existing configured environment.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -e ".[test]"
+.\.venv\Scripts\querylens generate shop.db --orders 10000 --seed 42
+.\.venv\Scripts\querylens run shop.db reports/first --budget 200000 --max-write 100 --suite --exhaustive --repeats 31
+Start-Process reports/first/index.html
+.\.venv\Scripts\python -m pytest -q
+```
+
+Use fresh database names and output folders. Generation refuses to overwrite existing files. Only use static, trusted databases produced by this generator and trusted local result folders. No arbitrary SQL input or automatic index deployment.
+
+- Add `--skew` during generation to concentrate about 80% of orders on the first 1% of customers.
+- Choose `--profile read`, `mixed` (default) or `write`. The suite scores all three and adds a storage-unlimited comparison. The write limit still applies.
+- Budget is incremental bytes. The write limit is the maximum percent increase in weighted write time. A limit of 100 allows twice the baseline write time.
+- Each run saves raw nanosecond samples, SQL, parameters, plans, environment and index DDL in results.json. Open index.html locally or inspect latencies.csv and strategies.csv. The report command rebuilds these derived files.
+- Compare two runs with the same data, profiles and measurement settings. The command emits JSON for shared configurations and exits 1 if a query median rises above the threshold. Exit 2 indicates an input error. Review plan changes and machine differences before interpreting flags.
+
+```powershell
+.\.venv\Scripts\querylens run shop.db reports/second --budget 200000 --suite --exhaustive --repeats 31
+.\.venv\Scripts\querylens compare reports/first reports/second --threshold 15
+```
+
+## Reproduce the study
+
+Run the installed package from an empty working directory with the absolute path to [scripts/study.py](scripts/study.py). It creates three local databases and a results directory. Timings vary. The checked-in [uniform](results/10000-uniform/index.html), [skewed](results/10000-skew/index.html) and [larger](results/100000-uniform/index.html) reports open in a local browser. The ignored reports directory holds scratch runs.
+
+The optional video script uses Windows Segoe UI fonts, Pillow and imageio-ffmpeg. Its captions describe this particular recorded study. Neither video tooling nor an external database service is needed to run QueryLens.

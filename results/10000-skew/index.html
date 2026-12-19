@@ -1,0 +1,190 @@
+<!doctype html><meta charset=utf-8><title>QueryLens study</title>
+<style>body{font:16px system-ui;color:#163041;background:#f5f8fa;margin:5%}
+table{border-collapse:collapse;width:100%;background:white}td,th{padding:10px;text-align:right;
+border-bottom:1px solid #dae4eb}th{background:#12334a;color:white}td:first-child{text-align:left}
+h2,summary{color:#086858}pre{white-space:pre-wrap}summary{cursor:pointer;padding:10px}
+.bad{color:#a32e24}small{display:block}</style>
+<h1>QueryLens / SQLite study</h1><p>Warm medians weighted by frequency.
+Positive savings are faster. Writes exclude commit and rollback. Limits apply to selection.</p><h2>Mixed</h2><table><tr><th>Strategy / indexes</th><th>ms per cycle</th><th>Saved</th><th>Speedup</th><th>Write overhead</th><th>KiB</th><th>Fits</th></tr><tr class=""><td>none<small></small></td>
+<td>53.670</td><td>0.00%</td>
+<td>1.00×</td><td>+0.0%</td>
+<td>0.0</td><td>True</td></tr><tr class="bad"><td>naive<small>ql_orders_customer_id, ql_orders_order_date, ql_orders_status, ql_orders_total_amount</small></td>
+<td>50.914</td><td>5.13%</td>
+<td>1.05×</td><td>+152.9%</td>
+<td>508.0</td><td>False</td></tr><tr class="bad"><td>single_query<small>ql_orders_customer_id_status_order_date</small></td>
+<td>26.062</td><td>51.44%</td>
+<td>2.06×</td><td>+240.7%</td>
+<td>248.0</td><td>False</td></tr><tr class=""><td>greedy<small>ql_orders_customer_id</small></td>
+<td>37.178</td><td>30.73%</td>
+<td>1.44×</td><td>+29.3%</td>
+<td>96.0</td><td>True</td></tr><tr class=""><td>uncapped_storage<small>ql_order_items_order_id, ql_orders_customer_id_status_order_date, ql_orders_order_date, ql_orders_total_amount</small></td>
+<td>11.336</td><td>78.88%</td>
+<td>4.73×</td><td>+86.6%</td>
+<td>740.0</td><td>True</td></tr></table><h2>Read</h2><table><tr><th>Strategy / indexes</th><th>ms per cycle</th><th>Saved</th><th>Speedup</th><th>Write overhead</th><th>KiB</th><th>Fits</th></tr><tr class=""><td>none<small></small></td>
+<td>526.733</td><td>0.00%</td>
+<td>1.00×</td><td>+0.0%</td>
+<td>0.0</td><td>True</td></tr><tr class="bad"><td>naive<small>ql_orders_customer_id, ql_orders_order_date, ql_orders_status, ql_orders_total_amount</small></td>
+<td>483.932</td><td>8.13%</td>
+<td>1.09×</td><td>+152.9%</td>
+<td>508.0</td><td>False</td></tr><tr class="bad"><td>single_query<small>ql_orders_customer_id_status_order_date</small></td>
+<td>226.649</td><td>56.97%</td>
+<td>2.32×</td><td>+240.7%</td>
+<td>248.0</td><td>False</td></tr><tr class=""><td>greedy<small>ql_orders_customer_id</small></td>
+<td>358.890</td><td>31.86%</td>
+<td>1.47×</td><td>+29.3%</td>
+<td>96.0</td><td>True</td></tr><tr class=""><td>uncapped_storage<small>ql_order_items_order_id, ql_orders_customer_id_status_order_date, ql_orders_order_date, ql_orders_total_amount</small></td>
+<td>94.751</td><td>82.01%</td>
+<td>5.56×</td><td>+86.6%</td>
+<td>740.0</td><td>True</td></tr></table><h2>Write</h2><table><tr><th>Strategy / indexes</th><th>ms per cycle</th><th>Saved</th><th>Speedup</th><th>Write overhead</th><th>KiB</th><th>Fits</th></tr><tr class=""><td>none<small></small></td>
+<td>553.668</td><td>0.00%</td>
+<td>1.00×</td><td>+0.0%</td>
+<td>0.0</td><td>True</td></tr><tr class="bad"><td>naive<small>ql_orders_customer_id, ql_orders_order_date, ql_orders_status, ql_orders_total_amount</small></td>
+<td>1315.380</td><td>-137.58%</td>
+<td>0.42×</td><td>+152.9%</td>
+<td>508.0</td><td>False</td></tr><tr class="bad"><td>single_query<small>ql_orders_customer_id_status_order_date</small></td>
+<td>1729.648</td><td>-212.40%</td>
+<td>0.32×</td><td>+240.7%</td>
+<td>248.0</td><td>False</td></tr><tr class=""><td>greedy<small></small></td>
+<td>553.668</td><td>0.00%</td>
+<td>1.00×</td><td>+0.0%</td>
+<td>0.0</td><td>True</td></tr><tr class=""><td>uncapped_storage<small>ql_order_items_order_id</small></td>
+<td>528.727</td><td>4.50%</td>
+<td>1.05×</td><td>-4.0%</td>
+<td>200.0</td><td>True</td></tr></table><h2>Run settings</h2><pre>{
+  &quot;time&quot;: &quot;2026-12-19T15:53:23.014993+00:00&quot;,
+  &quot;seed&quot;: 42,
+  &quot;distribution&quot;: &quot;skew&quot;,
+  &quot;counts&quot;: {
+    &quot;customers&quot;: 1000,
+    &quot;orders&quot;: 10000,
+    &quot;products&quot;: 500,
+    &quot;order_items&quot;: 19990
+  },
+  &quot;python&quot;: &quot;3.12.10&quot;,
+  &quot;sqlite&quot;: &quot;3.49.1&quot;,
+  &quot;cpu&quot;: &quot;Intel64 Family 6 Model 154 Stepping 4, GenuineIntel&quot;,
+  &quot;threads&quot;: 12,
+  &quot;os&quot;: &quot;Windows-11-10.0.26300-SP0&quot;,
+  &quot;repeats&quot;: 31,
+  &quot;warmup&quot;: 3,
+  &quot;max_write&quot;: 100,
+  &quot;budget&quot;: 200000,
+  &quot;storage&quot;: &quot;memory&quot;
+}</pre><h2>Plans and query medians</h2><details><summary>0 · Baseline</summary><b>customer · 545.7 µs</b><pre>SCAN orders</pre><b>recent · 652.1 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 993.9 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 2041.2 µs</b><pre>SCAN i
+BLOOM FILTER ON o (order_id=?)
+SEARCH o USING INTEGER PRIMARY KEY (rowid=?)</pre><b>nested · 1488.7 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 16.1 µs</b><pre>SCAN order_items</pre><b>update · 17.0 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>1 · ql_order_items_order_id</summary><b>customer · 517.8 µs</b><pre>SCAN orders</pre><b>recent · 650.7 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 991.1 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 1177.9 µs</b><pre>SCAN o
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 1489.3 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 15.7 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 16.2 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>2 · ql_orders_customer_id</summary><b>customer · 38.9 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)</pre><b>recent · 364.1 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 1051.1 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 2948.2 µs</b><pre>SCAN i
+BLOOM FILTER ON o (customer_id=? AND rowid=?)
+SEARCH o USING INDEX ql_orders_customer_id (customer_id=? AND rowid=?)</pre><b>nested · 1595.1 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 30.6 µs</b><pre>SCAN order_items</pre><b>update · 17.1 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>3 · ql_orders_order_date</summary><b>customer · 539.9 µs</b><pre>SCAN orders</pre><b>recent · 263.4 µs</b><pre>SCAN orders USING INDEX ql_orders_order_date</pre><b>range · 595.7 µs</b><pre>SEARCH orders USING INDEX ql_orders_order_date (order_date&gt;?)
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 2172.4 µs</b><pre>SCAN i
+BLOOM FILTER ON o (order_id=?)
+SEARCH o USING INTEGER PRIMARY KEY (rowid=?)</pre><b>nested · 1592.6 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 18.3 µs</b><pre>SCAN order_items</pre><b>update · 17.2 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>4 · ql_orders_status</summary><b>customer · 569.3 µs</b><pre>SCAN orders</pre><b>recent · 1041.9 µs</b><pre>SEARCH orders USING INDEX ql_orders_status (status=?)
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 2945.9 µs</b><pre>SCAN orders USING INDEX ql_orders_status</pre><b>join · 2557.6 µs</b><pre>SCAN i
+BLOOM FILTER ON o (order_id=?)
+SEARCH o USING INTEGER PRIMARY KEY (rowid=?)</pre><b>nested · 1798.8 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 36.8 µs</b><pre>SCAN order_items</pre><b>update · 35.4 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>5 · ql_orders_total_amount</summary><b>customer · 655.9 µs</b><pre>SCAN orders</pre><b>recent · 784.3 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 1327.0 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 2661.3 µs</b><pre>SCAN i
+BLOOM FILTER ON o (order_id=?)
+SEARCH o USING INTEGER PRIMARY KEY (rowid=?)</pre><b>nested · 722.0 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount&gt;?)
+SCALAR SUBQUERY 1
+SCAN orders USING COVERING INDEX ql_orders_total_amount</pre><b>insert · 36.6 µs</b><pre>SCAN order_items</pre><b>update · 20.6 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>6 · ql_orders_customer_id_status_order_date</summary><b>customer · 46.9 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)</pre><b>recent · 33.2 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id_status_order_date (customer_id=? AND status=?)</pre><b>range · 1294.5 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 2649.5 µs</b><pre>SCAN i
+BLOOM FILTER ON o (order_id=?)
+SEARCH o USING INTEGER PRIMARY KEY (rowid=?)</pre><b>nested · 1956.3 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 57.5 µs</b><pre>SCAN order_items</pre><b>update · 56.6 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>7 · ql_orders_customer_id, ql_orders_order_date, ql_orders_status, ql_orders_total_amount</summary><b>customer · 46.9 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)</pre><b>recent · 442.5 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 3118.8 µs</b><pre>SCAN orders USING INDEX ql_orders_status</pre><b>join · 3328.0 µs</b><pre>SCAN i
+BLOOM FILTER ON o (customer_id=? AND rowid=?)
+SEARCH o USING INDEX ql_orders_customer_id (customer_id=? AND rowid=?)</pre><b>nested · 627.3 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount&gt;?)
+SCALAR SUBQUERY 1
+SCAN orders USING COVERING INDEX ql_orders_total_amount</pre><b>insert · 59.7 µs</b><pre>SCAN order_items</pre><b>update · 33.5 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>8 · ql_order_items_order_id, ql_orders_customer_id</summary><b>customer · 39.7 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)</pre><b>recent · 396.1 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 1139.6 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 733.5 µs</b><pre>SEARCH o USING COVERING INDEX ql_orders_customer_id (customer_id=?)
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 1679.6 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 33.6 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 18.3 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>9 · ql_orders_customer_id, ql_orders_order_date</summary><b>customer · 41.3 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)</pre><b>recent · 390.5 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 632.3 µs</b><pre>SEARCH orders USING INDEX ql_orders_order_date (order_date&gt;?)
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 3212.6 µs</b><pre>SCAN i
+BLOOM FILTER ON o (customer_id=? AND rowid=?)
+SEARCH o USING INDEX ql_orders_customer_id (customer_id=? AND rowid=?)</pre><b>nested · 1681.3 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 35.0 µs</b><pre>SCAN order_items</pre><b>update · 18.0 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>10 · ql_orders_customer_id, ql_orders_status</summary><b>customer · 40.9 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)</pre><b>recent · 381.9 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 2743.2 µs</b><pre>SCAN orders USING INDEX ql_orders_status</pre><b>join · 3344.6 µs</b><pre>SCAN i
+BLOOM FILTER ON o (customer_id=? AND rowid=?)
+SEARCH o USING INDEX ql_orders_customer_id (customer_id=? AND rowid=?)</pre><b>nested · 1821.9 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 50.5 µs</b><pre>SCAN order_items</pre><b>update · 34.9 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>11 · ql_orders_customer_id, ql_orders_total_amount</summary><b>customer · 46.5 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)</pre><b>recent · 520.2 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 1681.6 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 3528.2 µs</b><pre>SCAN i
+BLOOM FILTER ON o (customer_id=? AND rowid=?)
+SEARCH o USING INDEX ql_orders_customer_id (customer_id=? AND rowid=?)</pre><b>nested · 677.8 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount&gt;?)
+SCALAR SUBQUERY 1
+SCAN orders USING COVERING INDEX ql_orders_total_amount</pre><b>insert · 50.2 µs</b><pre>SCAN order_items</pre><b>update · 19.2 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>12 · ql_order_items_order_id, ql_orders_customer_id, ql_orders_order_date</summary><b>customer · 43.6 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)</pre><b>recent · 524.3 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 737.0 µs</b><pre>SEARCH orders USING INDEX ql_orders_order_date (order_date&gt;?)
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 880.9 µs</b><pre>SEARCH o USING COVERING INDEX ql_orders_customer_id (customer_id=?)
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 2046.0 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 43.4 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 22.7 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>13 · ql_order_items_order_id, ql_orders_customer_id, ql_orders_status</summary><b>customer · 48.6 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)</pre><b>recent · 660.1 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 3368.5 µs</b><pre>SCAN orders USING INDEX ql_orders_status</pre><b>join · 864.4 µs</b><pre>SEARCH o USING COVERING INDEX ql_orders_customer_id (customer_id=?)
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 2036.7 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 51.6 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 38.5 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>14 · ql_order_items_order_id, ql_orders_customer_id, ql_orders_total_amount</summary><b>customer · 46.6 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)</pre><b>recent · 464.9 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 1279.8 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 827.9 µs</b><pre>SEARCH o USING COVERING INDEX ql_orders_customer_id (customer_id=?)
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 668.3 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount&gt;?)
+SCALAR SUBQUERY 1
+SCAN orders USING COVERING INDEX ql_orders_total_amount</pre><b>insert · 49.4 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 19.1 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>15 · ql_order_items_order_id, ql_orders_customer_id_status_order_date</summary><b>customer · 43.5 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)</pre><b>recent · 32.4 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id_status_order_date (customer_id=? AND status=?)</pre><b>range · 1197.5 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 962.2 µs</b><pre>SEARCH o USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 1679.5 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 28.4 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 30.2 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>16 · ql_order_items_order_id, ql_orders_customer_id_status_order_date, ql_orders_order_date</summary><b>customer · 40.7 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)</pre><b>recent · 29.6 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id_status_order_date (customer_id=? AND status=?)</pre><b>range · 631.7 µs</b><pre>SEARCH orders USING INDEX ql_orders_order_date (order_date&gt;?)
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 893.6 µs</b><pre>SEARCH o USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 1590.9 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 28.9 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 29.1 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>17 · ql_order_items_order_id, ql_orders_customer_id_status_order_date, ql_orders_status</summary><b>customer · 38.3 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)</pre><b>recent · 28.0 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id_status_order_date (customer_id=? AND status=?)</pre><b>range · 2592.1 µs</b><pre>SCAN orders USING INDEX ql_orders_status</pre><b>join · 860.6 µs</b><pre>SEARCH o USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 1611.2 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 37.9 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 40.3 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>18 · ql_order_items_order_id, ql_orders_customer_id_status_order_date, ql_orders_total_amount</summary><b>customer · 39.6 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)</pre><b>recent · 28.2 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id_status_order_date (customer_id=? AND status=?)</pre><b>range · 988.8 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 816.7 µs</b><pre>SEARCH o USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 588.9 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount&gt;?)
+SCALAR SUBQUERY 1
+SCAN orders USING COVERING INDEX ql_orders_total_amount</pre><b>insert · 37.0 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 26.9 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>19 · ql_order_items_order_id, ql_orders_customer_id_status_order_date, ql_orders_order_date, ql_orders_total_amount</summary><b>customer · 37.2 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)</pre><b>recent · 26.6 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id_status_order_date (customer_id=? AND status=?)</pre><b>range · 571.2 µs</b><pre>SEARCH orders USING INDEX ql_orders_order_date (order_date&gt;?)
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 961.4 µs</b><pre>SEARCH o USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 565.9 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount&gt;?)
+SCALAR SUBQUERY 1
+SCAN orders USING COVERING INDEX ql_orders_total_amount</pre><b>insert · 39.1 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 27.2 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>20 · ql_order_items_order_id, ql_orders_customer_id_status_order_date, ql_orders_status, ql_orders_total_amount</summary><b>customer · 36.2 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)</pre><b>recent · 26.8 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id_status_order_date (customer_id=? AND status=?)</pre><b>range · 2495.9 µs</b><pre>SCAN orders USING INDEX ql_orders_status</pre><b>join · 852.0 µs</b><pre>SEARCH o USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 601.7 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount&gt;?)
+SCALAR SUBQUERY 1
+SCAN orders USING COVERING INDEX ql_orders_total_amount</pre><b>insert · 51.8 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 71.6 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>21 · ql_order_items_order_id, ql_orders_customer_id_status_order_date, ql_orders_order_date, ql_orders_status, ql_orders_total_amount</summary><b>customer · 37.6 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)</pre><b>recent · 26.3 µs</b><pre>SEARCH orders USING INDEX ql_orders_customer_id_status_order_date (customer_id=? AND status=?)</pre><b>range · 2472.6 µs</b><pre>SCAN orders USING INDEX ql_orders_status</pre><b>join · 800.8 µs</b><pre>SEARCH o USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 557.0 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount&gt;?)
+SCALAR SUBQUERY 1
+SCAN orders USING COVERING INDEX ql_orders_total_amount</pre><b>insert · 49.1 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 39.1 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>22 · ql_order_items_order_id, ql_orders_order_date</summary><b>customer · 531.3 µs</b><pre>SCAN orders</pre><b>recent · 337.7 µs</b><pre>SCAN orders USING INDEX ql_orders_order_date</pre><b>range · 603.3 µs</b><pre>SEARCH orders USING INDEX ql_orders_order_date (order_date&gt;?)
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 1256.9 µs</b><pre>SCAN o
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 1596.2 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 18.8 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 17.1 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>23 · ql_order_items_order_id, ql_orders_status</summary><b>customer · 540.9 µs</b><pre>SCAN orders</pre><b>recent · 988.4 µs</b><pre>SEARCH orders USING INDEX ql_orders_status (status=?)
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 2610.1 µs</b><pre>SCAN orders USING INDEX ql_orders_status</pre><b>join · 1355.7 µs</b><pre>SCAN o
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 1711.6 µs</b><pre>SCAN orders
+SCALAR SUBQUERY 1
+SCAN orders</pre><b>insert · 31.0 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 33.6 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details><details><summary>24 · ql_order_items_order_id, ql_orders_total_amount</summary><b>customer · 579.8 µs</b><pre>SCAN orders</pre><b>recent · 738.2 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR ORDER BY</pre><b>range · 1113.5 µs</b><pre>SCAN orders
+USE TEMP B-TREE FOR GROUP BY</pre><b>join · 1341.8 µs</b><pre>SCAN o
+SEARCH i USING INDEX ql_order_items_order_id (order_id=?)</pre><b>nested · 636.5 µs</b><pre>SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount&gt;?)
+SCALAR SUBQUERY 1
+SCAN orders USING COVERING INDEX ql_orders_total_amount</pre><b>insert · 31.8 µs</b><pre>SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)</pre><b>update · 17.9 µs</b><pre>SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)</pre></details>
