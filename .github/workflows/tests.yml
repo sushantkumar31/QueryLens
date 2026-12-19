@@ -16,6 +16,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install ".[test]"
       - run: python -m pytest -q
+      - run: python scripts/site.py
+      - run: node --check src/querylens/web/app.js
       - run: querylens generate ci.db --orders 100
       - run: querylens run ci.db reports/check --repeats 3 --budget 0
       - run: querylens compare reports/check reports/check --strict
@@ -61,7 +63,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 scripts/site.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - run: python scripts/site.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/site

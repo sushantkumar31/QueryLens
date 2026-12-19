@@ -1,16 +1,17 @@
-"""Run the release matrix in a fresh directory."""
+"""Reproduce the original matrix without changing the recorded studies."""
 
 from pathlib import Path
 
 from querylens.database import generate
-from querylens.reporting import render
 from querylens.study import study
 
+root = Path("reports/reproduction")
+root.mkdir(parents=True, exist_ok=False)
 for n, skew in [(10000, False), (10000, True), (100000, False)]:
     name = str(n) + ("-skew" if skew else "-uniform")
-    path = Path("study-" + name + ".db")
+    path = root / (name + ".db")
     generate(path, n, 42, skew)
-    folder = Path("results") / name
+    folder = root / name
     study(
         path,
         folder,
@@ -19,5 +20,4 @@ for n, skew in [(10000, False), (10000, True), (100000, False)]:
         exhaustive=n == 10000 and not skew,
         suite=True,
     )
-    render(folder)
     print(folder, flush=True)

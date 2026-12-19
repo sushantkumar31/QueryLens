@@ -10,7 +10,7 @@ from querylens.reporting import load
 data = load(Path("results/10000-uniform"))
 mixed = data["results"]["mixed"]
 video = ffmpeg.write_frames(
-    "QueryLens.mp4", (1280, 720), fps=10, codec="libx264", quality=8
+    "docs/QueryLens.mp4", (1280, 720), fps=10, codec="libx264", quality=8
 )
 video.send(None)
 

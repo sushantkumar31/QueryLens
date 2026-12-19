@@ -1,14 +1,61 @@
-# Engineering and interview guide
+# How QueryLens selects indexes
 
-Read the files under src/querylens in this order. Each exercise can be done independently after running the demo.
+A local study measures alternative schemas against the same data. The public dashboard reads the saved measurements and can rank them under different limits.
 
-1. **database.py** builds a relational store in 1,000-order batches. Money uses integer minor units. Order totals equal the sum of quantity times purchase price. Try the integrity checks in tests/test_querylens.py. Why retain a purchase price when products already have a price?
-2. **workload.py** defines seven trusted parameterized operations. Customer 1 is intentionally hot under skew. Predict what happens when updates become much more frequent.
-3. **plans.py** uses SQLGlot to collect direct WHERE, JOIN and ORDER BY columns within each supported SELECT scope. It skips known integer primary keys, removes duplicates and proposes compound keys in encounter order. This heuristic is specific to the bundled schema. It does not enumerate permutations, expressions, partial indexes or arbitrary user queries. Plan labels preserve raw output and unknown entries. Compare a covering lookup with a table scan.
-4. **benchmark.py** opens the source read-only, copies it through SQLite backup and analyzes new indexes. Sources through 64 MiB use memory copies, larger ones use temporary files. The source limit is 512 MiB. Backup and SQL progress checks have 30-second deadlines per phase. These are cooperative limits. Keep the source unchanged throughout a run. Writes use RETURNING, a savepoint and rollback inside an open transaction. Result checking preserves explicit ordering and otherwise compares sorted rows with duplicates. Timing covers execution and fetching. Sample standard deviation, nearest-rank p95 and reciprocal mean operations per second summarize each operation. Why might the average exceed the median?
-5. **recommender.py** computes cost as the sum of frequency times median nanoseconds across reads and writes. Net benefit is baseline cost less trial cost. Greedy chooses the largest positive marginal saving per additional byte, with a one-byte floor and a 1% minimum improvement per step. It drops shorter prefixes when testing extensions and remeasures combinations through a cache. Feasibility checks use allocated SQLite pages less free pages and weighted write cost. A shorter prefix can still be useful independently, so exhaustive search includes it. The naive and fastest recent-query comparators may violate limits and are labeled accordingly.
-6. **study.py**, **reporting.py** and **cli.py** coordinate snapshots, persistence and regression checks. Compare improvement (old minus new divided by old) with speedup (old divided by new). A slowdown produces a positive regression. A threshold crossing warrants investigation, especially for short timings.
+```mermaid
+flowchart TD
+    CLI[Command line] --> Study[Study coordinator]
+    Local[Local dashboard] --> Server[Loopback HTTP server]
+    Server --> Study
+    Study --> Snapshot[Read-only source to frozen snapshot]
+    Study --> Workload[Seven parameterized operations]
+    Workload --> Candidates[SQLGlot candidate extraction]
+    Candidates --> Search[Greedy or exhaustive search]
+    Snapshot --> Lab[Isolated SQLite trial]
+    Search -->|Index set| Lab
+    Lab -->|Plans, timings and storage| Search
+    Search --> Verify[Paired verification of greedy proposal]
+    Verify --> JSON[results.json]
+    JSON --> Reports[HTML and CSV]
+    JSON --> Local
+    JSON --> Compare[Regression comparison]
+    Recorded[Five published studies] --> Demo[Static browser demo]
+```
 
-With C candidates, greedy takes at most C selection rounds and O(C²) configuration evaluations. Exhaustive search takes 2^C evaluations and is capped at eight candidates. Each evaluation pays for copying, building indexes, planning and repeating Q operations R times. Cached raw timings require O(configurations × Q × R) space plus plans. A pair that helps only together can escape greedy selection. The design combines established greedy search and empirical tuning techniques. Its contribution is the implementation and controlled comparison of trade-offs.
+## One study, step by step
 
-For an interview, show the same query on the three datasets, explain the storage rejection, then demonstrate how a write-heavy profile changes the recommendation. Explain why one agreement with exhaustive search cannot establish global optimality.
+1. [database.py](../src/querylens/database.py) generates customers, products, orders and line items in batches of 1,000 orders. Money is stored as integer minor units. The seed and distribution are recorded. In skewed runs roughly 80% of orders target the first 1% of customers.
+2. [study.py](../src/querylens/study.py) freezes one snapshot through SQLite backup and records its fingerprint. [workload.py](../src/querylens/workload.py) defines five reads, an insert and an update. The three profiles assign different frequencies to the same measured operations.
+3. [plans.py](../src/querylens/plans.py) extracts direct columns from supported WHERE, JOIN and ORDER BY clauses. It skips known integer primary keys, deduplicates candidates and considers compound keys in encounter order. The parser keeps raw execution-plan text, including unknown entries.
+4. [benchmark.py](../src/querylens/benchmark.py) makes a fresh copy for each new index set, creates the indexes and runs ANALYZE on them. The engine times execution and result fetching. It checks ordered results directly and compares unordered results as sorted rows with duplicates preserved.
+5. [recommender.py](../src/querylens/recommender.py) scores configurations, then checks the greedy proposal on fresh pairs. [reporting.py](../src/querylens/reporting.py) exports the results and compares matching configurations across runs.
+
+## Scoring and search
+
+For configuration S, the estimated cycle cost in nanoseconds is
+
+```text
+cost(S) = sum(frequency × median statement time under S)
+gain    = cost(current) − cost(trial)
+score   = gain / max(1, additional bytes)
+```
+
+The sum includes writes. A slower update reduces the gain more when updates are frequent. Storage is the change in occupied SQLite pages multiplied by the page size. The write limit compares weighted write cost with the no-index baseline.
+
+At each step greedy selects the highest scoring feasible change that reduces current cost by more than 1%. It can replace a shorter prefix with a compound index. Trials are cached by index set. The naive and single-query comparisons can exceed the limits.
+
+With C candidates, greedy considers O(C²) configurations. A pair of indexes that only helps together can be missed. Exhaustive search evaluates all 2^C subsets for up to eight candidates, including overlapping prefixes. Storing raw samples takes O(configurations × operations × repetitions) space, plus plans.
+
+## What the results mean
+
+- **Latency** uses warm runs. Reports include the median, mean, range, nearest-rank p95, sample standard deviation and throughput estimated from the reciprocal mean.
+- **Writes** use RETURNING inside a savepoint. Rollback restores the same starting state. Durable commits, contention and index construction time are excluded.
+- **Verification** alternates baseline-first and candidate-first order across four pairs. At least three pairs must satisfy the limits and save more than 1%. This checks repeatability. It does not establish statistical significance.
+- **Regressions** use the percentage change in median latency relative to the baseline. Check plan changes, competing processes and repeated runs before diagnosing a slowdown.
+- **Resource limits** include a 512 MiB input cap and cooperative 30-second backup and SQL deadlines. Trial copies up to 64 MiB use memory, with larger trials on disk.
+
+## Deployment boundary
+
+[server.py](../src/querylens/server.py) accepts bounded settings for synthetic studies on loopback. The [dashboard](../src/querylens/web/app.js) requests a job, polls its status and loads the completed results. The [site builder](../scripts/site.py) packages only the five listed studies and rebuilds their exports. GitHub Pages never receives local jobs.
+
+See [the eight experiments](study.md) for the measured outcomes and limitations.

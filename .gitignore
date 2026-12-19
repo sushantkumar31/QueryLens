@@ -9,3 +9,6 @@ reports/
 *.egg-info/
 build/
 dist/
+.ruff_cache/
+results/*/index.html
+results/*/*.csv

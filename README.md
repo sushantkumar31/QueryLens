@@ -1,68 +1,57 @@
 # QueryLens
 
-**Workload-aware SQL performance regression and index recommendation engine**
+QueryLens benchmarks SQLite queries and recommends indexes under storage and write-cost limits. It tests each configuration on a private copy of a synthetic e-commerce database. It never installs indexes on the source.
 
-[Try the interactive dashboard](https://sushantkumar31.github.io/QueryLens/) · [Download version 2.0](https://github.com/sushantkumar31/QueryLens/releases/tag/v2.0.0)
+**[Explore the live demo](https://sushantkumar31.github.io/QueryLens/)** · [Download the latest release](https://github.com/sushantkumar31/QueryLens/releases/latest) · [Read the experiments](docs/study.md) · [See how it works](docs/engineering.md)
 
-![QueryLens workload overview](docs/dashboard.png)
+## One workload, two different decisions
 
-## Run the web app
+In [verified study B](results/verified-repeat/results.json), an index on `orders(customer_id)` reduced estimated mixed-workload time from **20.69 ms to 10.24 ms per cycle**. It used 104 KiB and increased weighted write time by 26.77%. The index passed all four follow-up comparisons for the mixed workload. The write-heavy workload kept the baseline.
 
-Install Python 3.11+ with SQLite 3.35+ and run these commands from the cloned project directory.
+These figures come from one 10,000-order dataset. They use warm statement timings, exclude durable commits and vary by machine.
 
-```shell
+![QueryLens dashboard showing the mixed workload, strategy comparison and verified customer index](docs/dashboard.png)
+
+## Try it
+
+The **[browser demo](https://sushantkumar31.github.io/QueryLens/)** explores five recorded studies. Change the budget in [Index lab](https://sushantkumar31.github.io/QueryLens/#Lab), inspect [query plans](https://sushantkumar31.github.io/QueryLens/#Plans), or compare verified studies A and B in [History](https://sushantkumar31.github.io/QueryLens/#History). The lab ranks measured configurations. Changing a filter doesn’t run SQL or verify a new recommendation.
+
+For **fresh benchmarks**, use Python 3.11+ with SQLite 3.35+ in a virtual environment. From a cloned checkout, run
+
+```sh
 python -m pip install .
 querylens serve
 ```
 
-Open **http://127.0.0.1:8765** and click **New benchmark**. Choose 100 to 100,000 orders, distribution, seed, storage budget, write limit and repetitions. One local job at a time measures all three workloads. Leave the terminal open and press Ctrl+C after measurements finish to stop it. The server reads only its own generated run folders under `reports/dashboard`. Use `--root` to choose a different directory or `--port` to change the port. Keep it local. There is no remote authentication or multi-user isolation.
+Open [127.0.0.1:8765](http://127.0.0.1:8765) and choose **New benchmark**. The local app accepts 100–100,000 generated orders and saves all three workload profiles under `reports/dashboard/`. Keep the server on loopback. Press Ctrl+C after the study finishes.
 
-The free public demo loads five recorded studies and runs the comparisons in the browser. Try setting the **Index lab** storage budget to zero, then compare **Verified study B** with **Verified study A** in **History**. The lab ranks the measured trials available for that study. Only the original greedy proposal receives paired verification. History compares the selected configuration across matching snapshots, falling back to the baseline if necessary. Exports contain the original measurement data, independent of interactive filters.
+## Run a reproducible comparison
 
-To preview the public site from a checkout, run `python scripts/site.py` then `python -m http.server 8000 --bind 127.0.0.1 --directory dist/site`. GitHub Actions builds the site from explicitly listed studies on main after the test matrix passes. Local dashboard history stays on your computer.
+Use fresh database and report paths. The following commands measure all 64 subsets of six index candidates twice and flag query medians that increase by more than 15%.
 
-QueryLens builds a synthetic SQLite store, measures alternative index configurations on isolated copies, and estimates how much time each would save across a weighted mix of reads and writes. It can recommend leaving the schema alone.
-
-[28-second walkthrough](QueryLens.mp4) · [Eight experiments](docs/study.md) · [Architecture and learning guide](docs/engineering.md)
-
-## Version 1.1 operating limits
-
-For offline investigations of trusted QueryLens datasets only. The published study and video describe the original 1.0 run. Version 1.1 freezes a private database snapshot before analysis and fingerprints its bytes. Use a local NTFS volume on Windows or a filesystem supporting hard links on Linux. Reserve space for the snapshot, a trial database, indexes and journals. Keep the results directory private because reports include SQL, parameters and host details.
-
-The greedy row is a proposal. Use the verification line for the final decision. Each proposed configuration gets four fresh baseline/candidate pairs with alternating execution order. Three pairs must each improve the weighted estimate by more than 1% while meeting both limits. Inconclusive runs return no indexes. This is a repeatability check, not a statistical confidence interval. Repeat with independent seeds and review the write measurements. QueryLens never installs an index on the input.
-
-For regression gates use `querylens compare reports/first reports/second --strict`. Different snapshot fingerprints are rejected even when counts match. Strict mode additionally rejects different recorded environments or trial sets. Use exhaustive mode on both runs for consistent coverage. Legacy results can be compared to other legacy results without fingerprint checks. Exit 0 means no threshold crossing, 1 means regression, and 2 means invalid input or failed comparison. A successful run command can still report no recommendation.
-
-If a study fails, check free disk space, SQLite version and dataset integrity before retrying with a fresh destination. Generation and studies stage their outputs before publication. To recover damaged HTML or CSV, run `querylens report reports/first` against intact results.json. Preserve raw results for rollback. No network service, database credentials or background job is required.
-
-## Local demo
-
-Use Python 3.11+ with SQLite 3.35+ for RETURNING. In PowerShell, start in the repository. Skip the first two lines for the existing configured environment.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -e ".[test]"
-.\.venv\Scripts\querylens generate shop.db --orders 10000 --seed 42
-.\.venv\Scripts\querylens run shop.db reports/first --budget 200000 --max-write 100 --suite --exhaustive --repeats 31
-Start-Process reports/first/index.html
-.\.venv\Scripts\python -m pytest -q
+```sh
+querylens generate shop.db --orders 10000 --seed 42
+querylens run shop.db reports/first --suite --exhaustive --budget 200000 --repeats 31
+querylens run shop.db reports/second --suite --exhaustive --budget 200000 --repeats 31
+querylens compare reports/first reports/second --strict --threshold 15
 ```
 
-Use fresh database names and output folders. Generation refuses to overwrite existing files. Only use static, trusted databases produced by this generator and trusted local result folders. No arbitrary SQL input or automatic index deployment.
+- **Budget** is additional storage in bytes. `--max-write` limits the percentage increase in weighted write time. Its default of 100 allows double the baseline cost.
+- **Verification** tests the greedy proposal on four fresh baseline and candidate pairs in alternating order. At least three pairs must improve weighted time by more than 1% and meet both limits. An inconclusive result recommends no change.
+- **Comparison** exits with 0 for no flags, 1 for a regression and 2 for invalid input or incompatible runs. Strict mode also checks the recorded environment and configuration sets. Investigate timing noise before drawing conclusions.
 
-- Add `--skew` during generation to concentrate about 80% of orders on the first 1% of customers.
-- Choose `--profile read`, `mixed` (default) or `write`. The suite scores all three and adds a storage-unlimited comparison. The write limit still applies.
-- Budget is incremental bytes. The write limit is the maximum percent increase in weighted write time. A limit of 100 allows twice the baseline write time.
-- Each run saves raw nanosecond samples, SQL, parameters, plans, environment and index DDL in results.json. Open index.html locally or inspect latencies.csv and strategies.csv. The report command rebuilds these derived files.
-- Compare two runs with the same data, profiles and measurement settings. The command emits JSON for shared configurations and exits 1 if a query median rises above the threshold. Exit 2 indicates an input error. Review plan changes and machine differences before interpreting flags.
+Open `reports/first/index.html` for the report. Each run saves raw samples, SQL, parameters, execution plans and host details in `results.json`. Restore the HTML and CSV exports with `querylens report reports/first`.
 
-```powershell
-.\.venv\Scripts\querylens run shop.db reports/second --budget 200000 --suite --exhaustive --repeats 31
-.\.venv\Scripts\querylens compare reports/first reports/second --threshold 15
-```
+## Scope and development
 
-## Reproduce the study
+Use trusted QueryLens datasets and reports only. The engine supports predefined SQL and single-user experiments. Leave room for a snapshot, trial copy, indexes and journals.
 
-Run the installed package from an empty working directory with the absolute path to [scripts/study.py](scripts/study.py). It creates three local databases and a results directory. Timings vary. The checked-in [uniform](results/10000-uniform/index.html), [skewed](results/10000-skew/index.html) and [larger](results/100000-uniform/index.html) reports open in a local browser. The ignored reports directory holds scratch runs.
+| Task | Command |
+| --- | --- |
+| Install for development | `python -m pip install -e ".[test]"` |
+| Run tests | `python -m pytest -q` |
+| Reproduce the original three dataset settings | `python scripts/study.py` |
+| Build the demo from recorded JSON | `python scripts/site.py` |
+| Preview the site on port 8000 | `python -m http.server 8000 --bind 127.0.0.1 --directory dist/site` |
 
-The optional video script uses Windows Segoe UI fonts, Pillow and imageio-ffmpeg. Its captions describe this particular recorded study. Neither video tooling nor an external database service is needed to run QueryLens.
+The reproduction script requires a fresh `reports/reproduction/` path. Recorded results stay in [results/](results/). The [28-second walkthrough](docs/QueryLens.mp4) covers the original experiment. [GitHub Actions](https://github.com/sushantkumar31/QueryLens/actions) tests Windows and Ubuntu before deploying the demo.

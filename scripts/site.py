@@ -4,6 +4,8 @@ import json
 import shutil
 from pathlib import Path
 
+from querylens.reporting import render
+
 root = Path(__file__).resolve().parents[1]
 out = root / "dist" / "site"
 out.mkdir(parents=True, exist_ok=True)
@@ -18,8 +20,8 @@ runs = {
 }
 for run in runs:
     (out / run).mkdir(exist_ok=True)
-    for file in ("results.json", "latencies.csv", "strategies.csv", "index.html"):
-        shutil.copyfile(root / "results" / run / file, out / run / file)
+    shutil.copyfile(root / "results" / run / "results.json", out / run / "results.json")
+    render(out / run)
 (out / "catalog.json").write_text(
     json.dumps({"runs": list(runs), "labels": list(runs.values())}), encoding="utf8"
 )
