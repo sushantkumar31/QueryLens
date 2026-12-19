@@ -2,6 +2,25 @@
 
 **Workload-aware SQL performance regression and index recommendation engine**
 
+[Try the interactive dashboard](https://sushantkumar31.github.io/QueryLens/) · [Download version 2.0](https://github.com/sushantkumar31/QueryLens/releases/tag/v2.0.0)
+
+![QueryLens workload overview](docs/dashboard.png)
+
+## Run the web app
+
+Install Python 3.11+ with SQLite 3.35+ and run these commands from the cloned project directory.
+
+```shell
+python -m pip install .
+querylens serve
+```
+
+Open **http://127.0.0.1:8765** and click **New benchmark**. Choose 100 to 100,000 orders, distribution, seed, storage budget, write limit and repetitions. One local job at a time measures all three workloads. Leave the terminal open and press Ctrl+C after measurements finish to stop it. The server reads only its own generated run folders under `reports/dashboard`. Use `--root` to choose a different directory or `--port` to change the port. Keep it local. There is no remote authentication or multi-user isolation.
+
+The free public demo loads five recorded studies and runs the comparisons in the browser. Try setting the **Index lab** storage budget to zero, then compare **Verified study B** with **Verified study A** in **History**. The lab ranks the measured trials available for that study. Only the original greedy proposal receives paired verification. History compares the selected configuration across matching snapshots, falling back to the baseline if necessary. Exports contain the original measurement data, independent of interactive filters.
+
+To preview the public site from a checkout, run `python scripts/site.py` then `python -m http.server 8000 --bind 127.0.0.1 --directory dist/site`. GitHub Actions builds the site from explicitly listed studies on main after the test matrix passes. Local dashboard history stays on your computer.
+
 QueryLens builds a synthetic SQLite store, measures alternative index configurations on isolated copies, and estimates how much time each would save across a weighted mix of reads and writes. It can recommend leaving the schema alone.
 
 [28-second walkthrough](QueryLens.mp4) · [Eight experiments](docs/study.md) · [Architecture and learning guide](docs/engineering.md)

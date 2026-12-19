@@ -20,7 +20,7 @@ jobs:
       - run: querylens run ci.db reports/check --repeats 3 --budget 0
       - run: querylens compare reports/check reports/check --strict
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/tags/v1.1.0'
+    if: github.event_name == 'push' && github.ref == 'refs/tags/v2.0.0'
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -35,7 +35,8 @@ jobs:
       - name: Build and verify the wheel
         run: |
           python -m pip wheel . --no-deps --wheel-dir dist
-          python -m pip install dist/querylens-1.1.0-py3-none-any.whl
+          python -m pip install dist/querylens-2.0.0-py3-none-any.whl
+          python -c "from querylens.server import ASSETS,FILES; assert all((ASSETS/f).is_file() for f in FILES)"
           querylens --version
           cd dist
           sha256sum *.whl > SHA256SUMS
@@ -43,5 +44,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.1.0 --verify-tag --title "QueryLens 1.1.0" \
-            --notes-file docs/release-1.1.md dist/*.whl dist/SHA256SUMS
+          gh release create v2.0.0 --verify-tag --title "QueryLens 2.0.0" \
+            --notes-file docs/release-2.0.md dist/*.whl dist/SHA256SUMS
+  pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+      - id: deploy
+        uses: actions/deploy-pages@v4
