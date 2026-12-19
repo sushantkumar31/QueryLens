@@ -19,3 +19,29 @@ jobs:
       - run: querylens generate ci.db --orders 100
       - run: querylens run ci.db reports/check --repeats 3 --budget 0
       - run: querylens compare reports/check reports/check --strict
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/tags/v1.1.0'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and verify the wheel
+        run: |
+          python -m pip wheel . --no-deps --wheel-dir dist
+          python -m pip install dist/querylens-1.1.0-py3-none-any.whl
+          querylens --version
+          cd dist
+          sha256sum *.whl > SHA256SUMS
+      - name: Publish the tested tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.1.0 --verify-tag --title "QueryLens 1.1.0" \
+            --notes-file docs/release-1.1.md dist/*.whl dist/SHA256SUMS
