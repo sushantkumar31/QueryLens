@@ -1,17 +1,60 @@
 import csv
 import json
+import math
 from html import escape
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from .recommender import compare
 
 
 def load(folder):
-    return json.loads((folder / "results.json").read_text(encoding="utf8"))
+    path = folder / "results.json"
+    if path.stat().st_size > 128 * 1024**2:
+        raise ValueError("Report exceeds 128 MiB")
+    data = json.loads(path.read_text(encoding="utf8"))
+    try:
+        meta = data["meta"]
+        required = {"seed", "distribution", "counts", "warmup", "repeats", "storage"}
+        if not required.issubset(meta):
+            raise ValueError("Incomplete benchmark settings")
+        if meta.get("format", 1) not in (1, 2) or (
+            meta.get("format") == 2 and not meta.get("snapshot_sha256")
+        ):
+            raise ValueError("Unsupported or incomplete report metadata")
+        if (
+            not data["results"]
+            or not data["trials"]
+            or data["trials"][0]["indexes"] != []
+        ):
+            raise ValueError("Missing baseline or results")
+        names = {op["id"] for op in next(iter(data["workloads"].values()))}
+        seen = set()
+        for trial in data["trials"]:
+            key = tuple(trial["indexes"])
+            if key in seen or not names or set(trial["queries"]) != names:
+                raise ValueError("Duplicate configuration or incomplete queries")
+            seen.add(key)
+            for q in trial["queries"].values():
+                if (
+                    not math.isfinite(q["median"])
+                    or q["median"] <= 0
+                    or len(q["samples"]) != meta["repeats"]
+                ):
+                    raise ValueError("Invalid query measurements")
+                for node in q["plan"]:
+                    if not isinstance(node["detail"], str):
+                        raise TypeError("Invalid plan")
+    except (KeyError, TypeError, IndexError, AttributeError, StopIteration) as exc:
+        raise ValueError(f"Malformed report in {path}") from exc
+    return data
 
 
 def regressions(base, current, threshold=10):
-    if threshold < 0:
-        raise ValueError("Negative threshold")
+    if not math.isfinite(threshold) or threshold < 0:
+        raise ValueError("Threshold must be finite and nonnegative")
+    if base["meta"].get("snapshot_sha256") != current["meta"].get("snapshot_sha256"):
+        raise ValueError("Different database snapshots or report versions")
     for key in ("seed", "distribution", "counts", "warmup", "repeats", "storage"):
         if base["meta"][key] != current["meta"][key]:
             raise ValueError("Different benchmark settings: " + key)
@@ -40,6 +83,16 @@ def regressions(base, current, threshold=10):
 
 def render(folder):
     data = load(folder)
+    with TemporaryDirectory(dir=folder) as tmp:
+        try:
+            _write(Path(tmp), data)
+        except (KeyError, TypeError, IndexError, AttributeError) as exc:
+            raise ValueError("Malformed report fields") from exc
+        for file in Path(tmp).iterdir():
+            file.replace(folder / file.name)
+
+
+def _write(folder, data):
     rows = []
     for profile, methods in data["results"].items():
         for method, record in methods.items():
@@ -83,6 +136,10 @@ Positive savings are faster. Writes exclude commit and rollback. Limits apply to
 <td>{r["speedup"]:.2f}×</td><td>{r["write_pct"]:+.1f}%</td>
 <td>{r["bytes"] / 1024:.1f}</td><td>{r["feasible"]}</td></tr>"""
         page += "</table>"
+        check = data.get("verification", {}).get(profile)
+        if check:
+            passes = sum(pair["passed"] for pair in check["pairs"])
+            page += f"<p>Greedy verification <strong>{escape(check['status'])}</strong> · {passes}/{len(check['pairs'])} pairs passed · Recommended indexes {escape(', '.join(check['indexes']) or 'none')}</p>"
     page += (
         "<h2>Run settings</h2><pre>"
         + escape(json.dumps(data["meta"], indent=2))

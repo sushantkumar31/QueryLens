@@ -1,6 +1,7 @@
 import argparse
 import json
 import sqlite3
+import sys
 from pathlib import Path
 
 from .database import generate
@@ -10,6 +11,7 @@ from .study import study
 
 def main():
     parser = argparse.ArgumentParser(prog="querylens")
+    parser.add_argument("--version", action="version", version="QueryLens 1.1.0")
     commands = parser.add_subparsers(dest="action", required=True)
     gen = commands.add_parser("generate")
     gen.add_argument("database", type=Path)
@@ -39,15 +41,33 @@ def main():
     diff.add_argument("baseline", type=Path)
     diff.add_argument("current", type=Path)
     diff.add_argument("--threshold", type=float, default=10)
+    diff.add_argument(
+        "--strict",
+        action="store_true",
+        help="require identical trial sets and environment",
+    )
     args = parser.parse_args()
     try:
         if args.action == "generate":
             generate(args.database, args.orders, args.seed, args.skew)
             print(args.database)
         elif args.action == "compare":
-            changes = regressions(
-                load(args.baseline), load(args.current), args.threshold
-            )
+            base, current = load(args.baseline), load(args.current)
+            changes = regressions(base, current, args.threshold)
+            differences = [
+                k
+                for k in ("os", "cpu", "threads", "python", "sqlite")
+                if base["meta"].get(k) != current["meta"].get(k)
+            ]
+            if {tuple(t["indexes"]) for t in base["trials"]} != {
+                tuple(t["indexes"]) for t in current["trials"]
+            }:
+                differences.append("trial sets (comparing shared configurations only)")
+            if differences:
+                message = "Differences in " + ", ".join(differences)
+                if args.strict:
+                    raise ValueError(message)
+                print(message, file=sys.stderr)
             print(json.dumps(changes, indent=2))
             return int(any(c["flagged"] for c in changes))
         else:
@@ -63,11 +83,12 @@ def main():
                     args.exhaustive,
                     args.suite,
                 )
-                for p, r in data["results"].items():
-                    print(p, r["greedy"])
-            render(args.output)
+                for p, r in data["verification"].items():
+                    print(p, r["status"], r["indexes"])
+            else:
+                render(args.output)
             print(args.output / "index.html")
-    except (ValueError, OSError, sqlite3.Error) as error:
+    except (ValueError, OSError, sqlite3.Error, OverflowError) as error:
         parser.error(str(error))
 
 

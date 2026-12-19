@@ -35,6 +35,8 @@ def measure(db, op, repeats, warmup, expected):
         cur = db.execute(op.sql, op.params)
         rows = cur.fetchall()
         elapsed = perf_counter_ns() - start
+        if elapsed <= 0:
+            raise ValueError("Clock resolution insufficient for this query")
         if op.write:
             if cur.rowcount != 1:
                 raise ValueError("Expected one changed row")
@@ -56,6 +58,17 @@ def used(db):
     ) * db.execute("PRAGMA page_size").fetchone()[0]
 
 
+def snapshot(path, db):
+    with closing(readonly(path)) as source:
+        expires = monotonic() + 30
+
+        def check_backup(status, remaining, total):
+            if monotonic() > expires:
+                raise TimeoutError("Snapshot exceeded 30 seconds")
+
+        source.backup(db, pages=512, progress=check_backup)
+
+
 class Lab:
     def __init__(self, path, ops, repeats=21, warmup=3):
         if not 2 <= repeats <= 1000 or not 1 <= warmup <= 100:
@@ -69,6 +82,10 @@ class Lab:
         key = tuple(sorted(indexes))
         if key in self.cache:
             return self.cache[key]
+        self.cache[key] = self.fresh(key)
+        return self.cache[key]
+
+    def fresh(self, key):
         small = Path(self.path).stat().st_size <= 64 * 1024**2
         with (
             TemporaryDirectory() as tmp,
@@ -76,14 +93,7 @@ class Lab:
                 sqlite3.connect(":memory:" if small else Path(tmp) / "trial.db")
             ) as db,
         ):
-            with closing(readonly(self.path)) as source:
-                expires = monotonic() + 30
-
-                def check_backup(status, remaining, total):
-                    if monotonic() > expires:
-                        raise TimeoutError("Snapshot exceeded 30 seconds")
-
-                source.backup(db, pages=512, progress=check_backup)
+            snapshot(self.path, db)
             db.execute("PRAGMA foreign_keys=ON")
             db.execute("PRAGMA max_page_count=262144")
             deadline(db)
@@ -105,5 +115,4 @@ class Lab:
                 "bytes": size,
                 "queries": results,
             }
-            self.cache[key] = record
             return record

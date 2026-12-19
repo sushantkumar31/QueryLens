@@ -4,7 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "querylens"
-version = "1.0.0"
+version = "1.1.0"
+description = "Measure SQLite workloads and evaluate index configurations on isolated snapshots"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["sqlglot==30.41.0"]
 

@@ -7,7 +7,7 @@ import pytest
 from querylens.benchmark import measure, summarize
 from querylens.database import generate, readonly
 from querylens.plans import Index, candidates, classify
-from querylens.recommender import compare, cost
+from querylens.recommender import compare, cost, verify
 from querylens.reporting import load, regressions, render
 from querylens.study import study
 from querylens.workload import workload
@@ -18,6 +18,55 @@ def source(tmp_path):
     path = tmp_path / "test sample.db"
     generate(path, 200)
     return path
+
+
+@pytest.mark.parametrize("wins,accepted", [(2, False), (3, True)])
+def test_alternating_verification(wins, accepted):
+    ops = workload("mixed")
+    calls = []
+
+    class FakeLab:
+        def fresh(self, key):
+            calls.append(bool(key))
+            value = 50 if key and len(calls) <= 2 * wins else 100
+            return {"queries": {op.id: {"median": value} for op in ops}, "bytes": 100}
+
+    selected = {"indexes": ["ql_orders_customer_id"]}
+    check = verify(FakeLab(), ops, selected, 100, 10)
+    assert bool(check["indexes"]) == accepted
+    assert calls == [False, True, True, False] * 2
+
+
+def test_bad_inputs_leave_no_partial_output(source, tmp_path):
+    out = tmp_path / "study"
+    with pytest.raises(ValueError):
+        study(source, out, repeats=1)
+    assert not out.exists()
+    with closing(sqlite3.connect(source)) as db:
+        db.execute("CREATE INDEX custom ON orders(status)")
+    with pytest.raises(ValueError, match="fresh"):
+        study(source, out)
+    assert not out.exists()
+    bad = tmp_path / "bad.db"
+    with pytest.raises(ValueError):
+        generate(bad, seed=2**64)
+    assert not bad.exists()
+
+
+def test_snapshot_and_report_validation(source, tmp_path):
+    folder = tmp_path / "first"
+    first = study(source, folder, repeats=2, budget=0)
+    assert load(folder)["meta"]["snapshot_sha256"] == first["meta"]["snapshot_sha256"]
+    with closing(sqlite3.connect(source)) as db, db:
+        db.execute("UPDATE customers SET city='Mumbai' WHERE customer_id=1")
+    second = study(source, tmp_path / "second", repeats=2, budget=0)
+    with pytest.raises(ValueError, match="snapshots"):
+        regressions(first, second)
+    with pytest.raises(ValueError, match="finite"):
+        regressions(first, first, float("nan"))
+    (folder / "results.json").write_text("{}")
+    with pytest.raises(ValueError, match="Malformed"):
+        load(folder)
 
 
 def test_dataset(source, tmp_path):

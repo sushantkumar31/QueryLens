@@ -3,6 +3,42 @@ from itertools import combinations
 from .plans import candidates
 
 
+def verify(lab, ops, selected, budget, max_write):
+    """Require three successful paired trials out of four, alternating execution order."""
+    if not selected["indexes"]:
+        return {"status": "no candidate", "indexes": [], "pairs": []}
+    pool, _ = candidates(ops)
+    key = tuple(sorted(i for i in pool if i.name in selected["indexes"]))
+    writes = [op for op in ops if op.write]
+    pairs = []
+    for number in range(4):
+        order = [(), key] if number % 2 == 0 else [key, ()]
+        runs = {config: lab.fresh(config) for config in order}
+        base, candidate = runs[()], runs[key]
+        gain = compare(cost(base, ops), cost(candidate, ops))["improvement_pct"]
+        overhead = compare(cost(base, writes), cost(candidate, writes))[
+            "regression_pct"
+        ]
+        pairs.append(
+            {
+                "baseline_first": not order[0],
+                "baseline_ns": cost(base, ops),
+                "candidate_ns": cost(candidate, ops),
+                "improvement_pct": gain,
+                "write_pct": overhead,
+                "passed": gain > 1
+                and overhead <= max_write
+                and candidate["bytes"] <= budget,
+            }
+        )
+    accepted = sum(row["passed"] for row in pairs) >= 3
+    return {
+        "status": "accepted" if accepted else "inconclusive",
+        "indexes": selected["indexes"] if accepted else [],
+        "pairs": pairs,
+    }
+
+
 def cost(record, ops):
     return sum(op.frequency * record["queries"][op.id]["median"] for op in ops)
 

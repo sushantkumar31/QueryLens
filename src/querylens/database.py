@@ -1,9 +1,11 @@
+import os
 import random
 import sqlite3
 import time
 from contextlib import closing
 from datetime import date, timedelta
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 SCHEMA = """
 CREATE TABLE customers(customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL,
@@ -25,7 +27,20 @@ def generate(path, n=10000, seed=42, skew=False):
     if not 10 <= n <= 1000000:
         raise ValueError("Use 10 to 1000000 orders")
     path = Path(path)
-    path.touch(exist_ok=False)
+    if not -(2**63) <= seed < 2**63:
+        raise ValueError("Seed must fit a signed 64-bit integer")
+    if path.exists():
+        raise FileExistsError(path)
+    with TemporaryDirectory(dir=path.parent) as tmp:
+        staged = Path(tmp) / "dataset.db"
+        _populate(staged, n, seed, skew)
+        if os.name == "nt":
+            staged.rename(path)  # Windows rename refuses an existing destination.
+        else:
+            path.hardlink_to(staged)
+
+
+def _populate(path, n, seed, skew):
     rng = random.Random(seed)
     customers = n // 10
     with closing(sqlite3.connect(path)) as db, db:

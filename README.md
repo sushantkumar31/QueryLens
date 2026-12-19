@@ -6,6 +6,16 @@ QueryLens builds a synthetic SQLite store, measures alternative index configurat
 
 [28-second walkthrough](QueryLens.mp4) · [Eight experiments](docs/study.md) · [Architecture and learning guide](docs/engineering.md)
 
+## Version 1.1 operating limits
+
+For offline investigations of trusted QueryLens datasets only. The published study and video describe the original 1.0 run. Version 1.1 freezes a private database snapshot before analysis and fingerprints its bytes. Use a local NTFS volume on Windows or a filesystem supporting hard links on Linux. Reserve space for the snapshot, a trial database, indexes and journals. Keep the results directory private because reports include SQL, parameters and host details.
+
+The greedy row is a proposal. Use the verification line for the final decision. Each proposed configuration gets four fresh baseline/candidate pairs with alternating execution order. Three pairs must each improve the weighted estimate by more than 1% while meeting both limits. Inconclusive runs return no indexes. This is a repeatability check, not a statistical confidence interval. Repeat with independent seeds and review the write measurements. QueryLens never installs an index on the input.
+
+For regression gates use `querylens compare reports/first reports/second --strict`. Different snapshot fingerprints are rejected even when counts match. Strict mode additionally rejects different recorded environments or trial sets. Use exhaustive mode on both runs for consistent coverage. Legacy results can be compared to other legacy results without fingerprint checks. Exit 0 means no threshold crossing, 1 means regression, and 2 means invalid input or failed comparison. A successful run command can still report no recommendation.
+
+If a study fails, check free disk space, SQLite version and dataset integrity before retrying with a fresh destination. Generation and studies stage their outputs before publication. To recover damaged HTML or CSV, run `querylens report reports/first` against intact results.json. Preserve raw results for rollback. No network service, database credentials or background job is required.
+
 ## Local demo
 
 Use Python 3.11+ with SQLite 3.35+ for RETURNING. In PowerShell, start in the repository. Skip the first two lines for the existing configured environment.
