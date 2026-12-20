@@ -16,7 +16,11 @@ These figures come from one 10,000-order dataset. They use warm statement timing
 
 The **[browser demo](https://sushantkumar31.github.io/QueryLens/)** explores five recorded studies. Change the budget in [Index lab](https://sushantkumar31.github.io/QueryLens/#Lab), inspect [query plans](https://sushantkumar31.github.io/QueryLens/#Plans), or compare verified studies A and B in [History](https://sushantkumar31.github.io/QueryLens/#History). The lab ranks measured configurations. Changing a filter doesn’t run SQL or verify a new recommendation.
 
-For **fresh benchmarks**, use Python 3.11+ with SQLite 3.35+ in a virtual environment. From a cloned checkout, run
+For **fresh benchmarks**, use Python 3.11+ with SQLite 3.35+ in a virtual environment.
+
+Install directly from GitHub with `python -m pip install git+https://github.com/sushantkumar31/QueryLens.git@v2.1.0`, then run `querylens serve`.
+
+Alternatively, from a cloned checkout, run
 
 ```sh
 python -m pip install .
@@ -43,6 +47,8 @@ For your own database, adapt this JSON array to your schema and save it as `work
 ]
 ```
 
+QueryLens inspects the live schema and existing indexes to skip redundant candidates and orders composite B-tree keys by equality, then range or join, then sort columns, as in `(genre, price, title)` above.
+
 ```sh
 querylens run library.db reports/library --workload workload.json --budget 200000
 ```
@@ -63,7 +69,7 @@ querylens compare reports/first reports/second --strict --threshold 15
 ```
 
 - **Budget** is additional storage in bytes. `--max-write` limits the percentage increase in weighted write time. Its default of 100 allows double the baseline cost.
-- **Verification** tests the greedy proposal on four fresh baseline and candidate pairs in alternating order. At least three pairs must improve weighted time by more than 1% and meet both limits. An inconclusive result recommends no change.
+- **Verification** tests the greedy proposal on four fresh baseline and candidate pairs in alternating order. At least three pairs must improve weighted time by more than 1% and meet both limits. QueryLens reports a 95% bootstrap confidence interval for the improvement alongside this check. An inconclusive result recommends no change.
 - **Comparison** exits with 0 for no flags, 1 for a regression and 2 for invalid input or incompatible runs. Strict mode also checks the recorded environment and configuration sets. Investigate timing noise before drawing conclusions.
 
 Open `reports/first/index.html` for the report. Each run saves raw samples, SQL, parameters, execution plans and host details in `results.json`. Restore the HTML and CSV exports with `querylens report reports/first`.
