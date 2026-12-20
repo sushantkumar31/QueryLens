@@ -11,7 +11,7 @@ from .study import study
 
 def main():
     parser = argparse.ArgumentParser(prog="querylens")
-    parser.add_argument("--version", action="version", version="QueryLens 2.0.0")
+    parser.add_argument("--version", action="version", version="QueryLens 2.1.0")
     commands = parser.add_subparsers(dest="action", required=True)
     dashboard = commands.add_parser("serve", help="Start the local dashboard")
     dashboard.add_argument("--port", type=int, default=8765)
@@ -25,6 +25,11 @@ def main():
     run.add_argument("database", type=Path)
     run.add_argument("output", type=Path)
     run.add_argument("--profile", choices=["mixed", "read", "write"], default="mixed")
+    run.add_argument(
+        "--workload",
+        type=Path,
+        help="Custom JSON operations for a trusted SQLite database",
+    )
     run.add_argument("--budget", type=int, default=1048576, help="additional bytes")
     run.add_argument(
         "--max-write",
@@ -89,9 +94,16 @@ def main():
                     args.warmup,
                     args.exhaustive,
                     args.suite,
+                    workload_path=args.workload,
                 )
                 for p, r in data["verification"].items():
                     print(p, r["status"], r["indexes"])
+                    if r["ci95_low_pct"] is not None:
+                        print(
+                            f"  95% bootstrap CI for improvement: {r['ci95_low_pct']:.2f}% to {r['ci95_high_pct']:.2f}%"
+                        )
+                    else:
+                        print("  95% bootstrap CI unavailable (no proposed change)")
             else:
                 render(args.output)
             print(args.output / "index.html")

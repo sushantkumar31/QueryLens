@@ -1,13 +1,21 @@
 from itertools import combinations
+from statistics import median
 
+from .benchmark import bootstrap_ci
 from .plans import candidates
 
 
-def verify(lab, ops, selected, budget, max_write):
+def verify(lab, ops, selected, budget, max_write, *, extracted=None):
     """Require three successful paired trials out of four, alternating execution order."""
     if not selected["indexes"]:
-        return {"status": "no candidate", "indexes": [], "pairs": []}
-    pool, _ = candidates(ops)
+        return {
+            "status": "no candidate",
+            "indexes": [],
+            "pairs": [],
+            "ci95_low_pct": None,
+            "ci95_high_pct": None,
+        }
+    pool, _ = extracted if extracted is not None else candidates(ops)
     key = tuple(sorted(i for i in pool if i.name in selected["indexes"]))
     writes = [op for op in ops if op.write]
     pairs = []
@@ -16,9 +24,11 @@ def verify(lab, ops, selected, budget, max_write):
         runs = {config: lab.fresh(config) for config in order}
         base, candidate = runs[()], runs[key]
         gain = compare(cost(base, ops), cost(candidate, ops))["improvement_pct"]
-        overhead = compare(cost(base, writes), cost(candidate, writes))[
-            "regression_pct"
-        ]
+        overhead = (
+            compare(cost(base, writes), cost(candidate, writes))["regression_pct"]
+            if writes
+            else 0.0
+        )
         pairs.append(
             {
                 "baseline_first": not order[0],
@@ -36,6 +46,11 @@ def verify(lab, ops, selected, budget, max_write):
         "status": "accepted" if accepted else "inconclusive",
         "indexes": selected["indexes"] if accepted else [],
         "pairs": pairs,
+        **bootstrap_ci(
+            [p["baseline_ns"] for p in pairs],
+            [p["candidate_ns"] for p in pairs],
+            paired=True,
+        ),
     }
 
 
@@ -43,8 +58,19 @@ def cost(record, ops):
     return sum(op.frequency * record["queries"][op.id]["median"] for op in ops)
 
 
-def compare(base, new):
+def compare(base, new, *, baseline_samples=None, current_samples=None):
+    if isinstance(base, (list, tuple)) and isinstance(new, (list, tuple)):
+        baseline_samples, current_samples = base, new
+        if not base or not new:
+            raise ValueError("Expected nonempty samples")
+        base, new = median(base), median(new)
+    interval = {}
+    if baseline_samples is not None or current_samples is not None:
+        interval = bootstrap_ci(baseline_samples, current_samples)
+    if base <= 0 or new <= 0:
+        raise ValueError("Latencies must be positive")
     return {
+        **interval,
         "improvement_pct": 100 * (base - new) / base,
         "speedup": base / new,
         "regression_pct": 100 * (new - base) / base,
@@ -55,8 +81,8 @@ def prefix(a, b):
     return a.table == b.table and b.columns[: len(a.columns)] == a.columns
 
 
-def evaluate(lab, ops, budget, max_write, exhaustive=False):
-    pool, naive = candidates(ops)
+def evaluate(lab, ops, budget, max_write, exhaustive=False, *, extracted=None):
+    pool, naive = extracted if extracted is not None else candidates(ops)
     base = lab.run(())
     writes = [op for op in ops if op.write]
     initial = cost(base, ops)
@@ -65,7 +91,9 @@ def evaluate(lab, ops, budget, max_write, exhaustive=False):
     def score(config):
         r = lab.run(config)
         latency = cost(r, ops)
-        overhead = compare(write_base, cost(r, writes))["regression_pct"]
+        overhead = (
+            compare(write_base, cost(r, writes))["regression_pct"] if writes else 0.0
+        )
         return dict(
             indexes=r["indexes"],
             bytes=r["bytes"],
@@ -96,7 +124,8 @@ def evaluate(lab, ops, budget, max_write, exhaustive=False):
                 return current
             _, chosen, current = best
 
-    single = min([()] + [(i,) for i in pool], key=lambda c: cost(lab.run(c), [ops[1]]))
+    busiest = max((op for op in ops if not op.write), key=lambda op: op.frequency)
+    single = min([()] + [(i,) for i in pool], key=lambda c: cost(lab.run(c), [busiest]))
     results = {
         "none": score(()),
         "naive": score(naive),

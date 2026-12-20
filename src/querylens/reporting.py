@@ -68,7 +68,12 @@ def regressions(base, current, threshold=10):
             continue
         for name, q in trial["queries"].items():
             previous = old[key]["queries"][name]
-            delta = compare(previous["median"], q["median"])
+            delta = compare(
+                previous["median"],
+                q["median"],
+                baseline_samples=previous["samples"],
+                current_samples=q["samples"],
+            )
             changes.append(
                 dict(
                     indexes=key,
@@ -140,6 +145,10 @@ Positive savings are faster. Writes exclude commit and rollback. Limits apply to
         if check:
             passes = sum(pair["passed"] for pair in check["pairs"])
             page += f"<p>Greedy verification <strong>{escape(check['status'])}</strong> · {passes}/{len(check['pairs'])} pairs passed · Recommended indexes {escape(', '.join(check['indexes']) or 'none')}</p>"
+            if check.get("ci95_low_pct") is not None:
+                page += f"<p>95% bootstrap CI for proposed improvement: {check['ci95_low_pct']:.2f}% to {check['ci95_high_pct']:.2f}%</p>"
+            elif "ci95_low_pct" in check:
+                page += "<p>95% bootstrap CI unavailable (no proposed change).</p>"
     page += (
         "<h2>Run settings</h2><pre>"
         + escape(json.dumps(data["meta"], indent=2))

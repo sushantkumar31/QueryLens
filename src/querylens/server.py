@@ -133,6 +133,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         s = self.server
+        # Unread body bytes can cause Windows to reset the socket on a 403/409.
+        # Consume only bounded requests and defer JSON parsing until authorized.
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            size = 0
+        body = self.rfile.read(size) if 0 < size <= 1024 else None
         if (
             self.path != "/run"
             or self.headers.get("Host") != s.host
@@ -144,10 +151,9 @@ class Handler(BaseHTTPRequestHandler):
         if s.state["status"] == "running":
             return self.send({"message": "A study is already running"}, 409)
         try:
-            size = int(self.headers.get("Content-Length", "0"))
-            if not 0 < size <= 1024:
+            if body is None or len(body) != size:
                 raise ValueError("Invalid request size")
-            options = json.loads(self.rfile.read(size))
+            options = json.loads(body)
             validate(options)
         except (ValueError, RecursionError) as exc:
             return self.send({"message": str(exc)}, 400)

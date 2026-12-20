@@ -1,4 +1,5 @@
 import math
+import random
 import sqlite3
 import statistics as stats
 from contextlib import closing
@@ -7,7 +8,30 @@ from tempfile import TemporaryDirectory
 from time import monotonic, perf_counter_ns
 
 from .database import deadline, readonly
-from .plans import explain
+from .plans import explain, quote
+
+
+def bootstrap_ci(baseline, current, *, paired=False, seed=42):
+    """Percentile interval for the improvement in median latency."""
+    if not baseline or not current or (paired and len(baseline) != len(current)):
+        raise ValueError("Expected nonempty samples and matching lengths for pairs")
+    if any(
+        not math.isfinite(v) or v <= 0 for group in (baseline, current) for v in group
+    ):
+        raise ValueError("Latencies must be finite and positive")
+    rng = random.Random(seed)
+    gains = []
+    for _ in range(1000):
+        if paired:
+            indexes = rng.choices(range(len(baseline)), k=len(baseline))
+            a = stats.median(baseline[i] for i in indexes)
+            b = stats.median(current[i] for i in indexes)
+        else:
+            a = stats.median(rng.choices(baseline, k=len(baseline)))
+            b = stats.median(rng.choices(current, k=len(current)))
+        gains.append(100 * (a - b) / a)
+    gains.sort()
+    return {"ci95_low_pct": gains[24], "ci95_high_pct": gains[974]}
 
 
 def summarize(samples):
@@ -24,26 +48,63 @@ def summarize(samples):
     }
 
 
-def measure(db, op, repeats, warmup, expected):
+def _authorize(write):
+    allowed = {sqlite3.SQLITE_READ, sqlite3.SQLITE_SELECT, sqlite3.SQLITE_RECURSIVE}
+    if write:
+        allowed.update(
+            (
+                sqlite3.SQLITE_INSERT,
+                sqlite3.SQLITE_UPDATE,
+                sqlite3.SQLITE_DELETE,
+                sqlite3.SQLITE_SAVEPOINT,
+            )
+        )
+
+    def check(action, first, second, schema, trigger):
+        if action == sqlite3.SQLITE_FUNCTION and second.lower() != "load_extension":
+            return sqlite3.SQLITE_OK
+        return sqlite3.SQLITE_OK if action in allowed else sqlite3.SQLITE_DENY
+
+    return check
+
+
+def measure(db, op, repeats, warmup, expected, custom=False):
+    if custom:
+        db.set_authorizer(_authorize(op.write))
+    try:
+        return _measure(db, op, repeats, warmup, expected, custom)
+    except sqlite3.Error as exc:
+        raise ValueError(f"{op.id}: {exc}") from exc
+    finally:
+        if custom:
+            db.set_authorizer(None)
+
+
+def _measure(db, op, repeats, warmup, expected, custom):
     deadline(db)
     plan = explain(db, op)
     samples = []
     for i in range(warmup + repeats):
         if op.write:
             db.execute("SAVEPOINT trial")
-        start = perf_counter_ns()
-        cur = db.execute(op.sql, op.params)
-        rows = cur.fetchall()
-        elapsed = perf_counter_ns() - start
-        if elapsed <= 0:
-            raise ValueError("Clock resolution insufficient for this query")
-        if op.write:
-            if cur.rowcount != 1:
-                raise ValueError("Expected one changed row")
-            db.execute("ROLLBACK TO trial")
-            db.execute("RELEASE trial")
-        elif "ORDER BY" not in op.sql:
-            rows.sort()
+        try:
+            start = perf_counter_ns()
+            cur = db.execute(op.sql, op.params)
+            rows = cur.fetchall()
+            elapsed = perf_counter_ns() - start
+            if elapsed <= 0:
+                raise ValueError("Clock resolution insufficient for this query")
+            if op.write:
+                if not custom and cur.rowcount != 1:
+                    raise ValueError("Expected one changed row")
+                if custom:
+                    rows.append(db.execute("SELECT changes()").fetchone())
+        finally:
+            if op.write and db.in_transaction:
+                db.execute("ROLLBACK TO trial")
+                db.execute("RELEASE trial")
+        if not op.write and "ORDER BY" not in op.sql.upper():
+            rows.sort(key=repr)
         if expected.setdefault(op.id, rows) != rows:
             raise ValueError(f"Changed result for {op.id}")
         if i >= warmup:
@@ -66,11 +127,14 @@ def snapshot(path, db):
             if monotonic() > expires:
                 raise TimeoutError("Snapshot exceeded 30 seconds")
 
+        page_size = source.execute("PRAGMA page_size").fetchone()[0]
+        db.execute(f"PRAGMA page_size={page_size}")
         source.backup(db, pages=512, progress=check_backup)
 
 
 class Lab:
-    def __init__(self, path, ops, repeats=21, warmup=3):
+    def __init__(self, path, ops, repeats=21, warmup=3, *, custom=False):
+        self.custom = custom
         if not 2 <= repeats <= 1000 or not 1 <= warmup <= 100:
             raise ValueError("Invalid measurement count")
         self.path, self.ops = path, ops
@@ -100,13 +164,15 @@ class Lab:
             before = used(db)
             for idx in key:
                 db.execute(idx.ddl())
-                db.execute("ANALYZE " + idx.name)
+                db.execute("ANALYZE " + quote(idx.name))
             db.commit()
             size = used(db) - before
             db.execute("PRAGMA cache_size=-65536")
             db.execute("BEGIN IMMEDIATE")
             results = {
-                op.id: measure(db, op, self.repeats, self.warmup, self.expected)
+                op.id: measure(
+                    db, op, self.repeats, self.warmup, self.expected, self.custom
+                )
                 for op in self.ops
             }
             db.rollback()

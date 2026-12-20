@@ -330,7 +330,7 @@ async function selectRun(id) {
 function newRun() {
   if (!catalog.token) {
     modal(
-      `<h2>Run a new benchmark</h2><p>This public site uses recorded studies. Use the index lab to try different limits instantly, or run the full engine locally with Python 3.11+.</p><pre>python -m pip install https://github.com/sushantkumar31/QueryLens/releases/download/v2.0.0/querylens-2.0.0-py3-none-any.whl\nquerylens serve</pre><p>Open http://127.0.0.1:8765 and choose New benchmark.</p><button class="primary" id="try">Open index lab →</button>`,
+      `<h2>Run a new benchmark</h2><p>This public site uses recorded studies. Use the index lab to try different limits instantly, or run the full engine locally with Python 3.11+.</p><pre>python -m pip install https://github.com/sushantkumar31/QueryLens/releases/download/v2.1.0/querylens-2.1.0-py3-none-any.whl\nquerylens serve</pre><p>Open http://127.0.0.1:8765 and choose New benchmark.</p><button class="primary" id="try">Open index lab →</button>`,
     );
     $("try").onclick = () => {
       $("modal").close();
