@@ -1,0 +1,1079 @@
+{
+  "verification": {
+    "custom": {
+      "status": "no candidate",
+      "indexes": [],
+      "pairs": [],
+      "ci95_low_pct": null,
+      "ci95_high_pct": null
+    }
+  },
+  "meta": {
+    "snapshot_sha256": "f8b5a49fbe477c183e40e25d56aa22ec0112f74a76bc920e7281463713b86744",
+    "format": 2,
+    "time": "2026-12-20T05:02:42.016112+00:00",
+    "seed": null,
+    "distribution": "custom",
+    "counts": {
+      "books": 10000
+    },
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "threads": 12,
+    "os": "Windows-11-10.0.26300-SP0",
+    "repeats": 31,
+    "warmup": 3,
+    "max_write": 100,
+    "budget": 200000,
+    "storage": "memory"
+  },
+  "workloads": {
+    "custom": [
+      {
+        "id": "browse",
+        "sql": "SELECT title FROM books WHERE price < ? AND genre = ? ORDER BY title, isbn LIMIT 20",
+        "params": [
+          25,
+          "SF"
+        ],
+        "frequency": 50,
+        "write": false
+      },
+      {
+        "id": "adjust",
+        "sql": "UPDATE books SET price = price + ? WHERE isbn = ?",
+        "params": [
+          1,
+          42
+        ],
+        "frequency": 2,
+        "write": true
+      }
+    ]
+  },
+  "results": {
+    "custom": {
+      "none": {
+        "indexes": [],
+        "bytes": 0,
+        "weighted_ns": 1508800,
+        "saved_ns": 0,
+        "write_pct": 0.0,
+        "feasible": true,
+        "improvement_pct": 0.0,
+        "speedup": 1.0,
+        "regression_pct": 0.0
+      },
+      "naive": {
+        "indexes": [
+          "ql_books_genre",
+          "ql_books_price"
+        ],
+        "bytes": 233472,
+        "weighted_ns": 20908800,
+        "saved_ns": -19400000,
+        "write_pct": 56.81818181818182,
+        "feasible": false,
+        "improvement_pct": -1285.7900318133616,
+        "speedup": 0.0721610039791858,
+        "regression_pct": 1285.7900318133616
+      },
+      "single_query": {
+        "indexes": [],
+        "bytes": 0,
+        "weighted_ns": 1508800,
+        "saved_ns": 0,
+        "write_pct": 0.0,
+        "feasible": true,
+        "improvement_pct": 0.0,
+        "speedup": 1.0,
+        "regression_pct": 0.0
+      },
+      "greedy": {
+        "indexes": [],
+        "bytes": 0,
+        "weighted_ns": 1508800,
+        "saved_ns": 0,
+        "write_pct": 0.0,
+        "feasible": true,
+        "improvement_pct": 0.0,
+        "speedup": 1.0,
+        "regression_pct": 0.0
+      },
+      "exhaustive": {
+        "indexes": [],
+        "bytes": 0,
+        "weighted_ns": 1508800,
+        "saved_ns": 0,
+        "write_pct": 0.0,
+        "feasible": true,
+        "improvement_pct": 0.0,
+        "speedup": 1.0,
+        "regression_pct": 0.0
+      }
+    }
+  },
+  "trials": [
+    {
+      "indexes": [],
+      "bytes": 0,
+      "queries": {
+        "browse": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN books USING INDEX by_title",
+              "labels": [
+                "SCAN",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 29700,
+          "max": 42500,
+          "mean": 30612.90322580645,
+          "median": 30000,
+          "p95": 32700,
+          "stdev": 2311.5279125121074,
+          "ops_s": 32665.96417281349,
+          "samples": [
+            30800,
+            30700,
+            30300,
+            30100,
+            29900,
+            32700,
+            30000,
+            30000,
+            42500,
+            31000,
+            30200,
+            29900,
+            29700,
+            29800,
+            32000,
+            30000,
+            30000,
+            30100,
+            29800,
+            29800,
+            29700,
+            30000,
+            29800,
+            31200,
+            29900,
+            30200,
+            29900,
+            29700,
+            29700,
+            29800,
+            29800
+          ]
+        },
+        "adjust": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 4200,
+          "max": 5300,
+          "mean": 4535.4838709677415,
+          "median": 4400,
+          "p95": 5200,
+          "stdev": 309.35242803505326,
+          "ops_s": 220483.64153627315,
+          "samples": [
+            4800,
+            5200,
+            5200,
+            4700,
+            4500,
+            4600,
+            4500,
+            4400,
+            4500,
+            4900,
+            4400,
+            4200,
+            4400,
+            5000,
+            4400,
+            4200,
+            4300,
+            5300,
+            4200,
+            4200,
+            4400,
+            4800,
+            4500,
+            4300,
+            4400,
+            4400,
+            4300,
+            4300,
+            4600,
+            4400,
+            4300
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_books_genre"
+      ],
+      "bytes": 139264,
+      "queries": {
+        "browse": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH books USING INDEX ql_books_genre (genre=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 24,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 372800,
+          "max": 438600,
+          "mean": 379564.51612903224,
+          "median": 375200,
+          "p95": 386100,
+          "stdev": 11725.628579798946,
+          "ops_s": 2634.598223770875,
+          "samples": [
+            386100,
+            375200,
+            373700,
+            374300,
+            374200,
+            381000,
+            374000,
+            374900,
+            375200,
+            374400,
+            374700,
+            381000,
+            375100,
+            374400,
+            373500,
+            374600,
+            381400,
+            373600,
+            373600,
+            372800,
+            376600,
+            379700,
+            373700,
+            382600,
+            381900,
+            381200,
+            438600,
+            384500,
+            384600,
+            383800,
+            381600
+          ]
+        },
+        "adjust": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 4100,
+          "max": 13800,
+          "mean": 4851.612903225807,
+          "median": 4400,
+          "p95": 9600,
+          "stdev": 1913.4386093700411,
+          "ops_s": 206117.02127659574,
+          "samples": [
+            4900,
+            4700,
+            4600,
+            4400,
+            4400,
+            4500,
+            4300,
+            4300,
+            4400,
+            4300,
+            4400,
+            4300,
+            4200,
+            13800,
+            4400,
+            4600,
+            4400,
+            4400,
+            4200,
+            4300,
+            4300,
+            4300,
+            4100,
+            4300,
+            4400,
+            4300,
+            4200,
+            9600,
+            4300,
+            4300,
+            4500
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_books_price"
+      ],
+      "bytes": 94208,
+      "queries": {
+        "browse": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN books USING INDEX by_title",
+              "labels": [
+                "SCAN",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 29800,
+          "max": 31700,
+          "mean": 30229.032258064515,
+          "median": 30100,
+          "p95": 31400,
+          "stdev": 451.8064101560142,
+          "ops_s": 33080.78113328353,
+          "samples": [
+            30500,
+            30400,
+            30200,
+            30200,
+            30100,
+            31700,
+            30200,
+            30300,
+            30000,
+            30100,
+            29900,
+            30100,
+            30100,
+            30100,
+            31300,
+            30400,
+            30100,
+            30100,
+            30200,
+            29800,
+            30000,
+            29800,
+            30000,
+            31400,
+            30200,
+            30100,
+            30300,
+            29800,
+            29900,
+            29800,
+            30000
+          ]
+        },
+        "adjust": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 6100,
+          "max": 18600,
+          "mean": 7019.354838709677,
+          "median": 6400,
+          "p95": 11700,
+          "stdev": 2358.8725209074933,
+          "ops_s": 142463.23529411765,
+          "samples": [
+            7300,
+            6800,
+            6800,
+            6500,
+            6700,
+            6600,
+            6400,
+            6500,
+            6400,
+            6100,
+            6200,
+            6200,
+            6100,
+            6500,
+            6400,
+            6400,
+            6300,
+            6300,
+            6400,
+            6800,
+            6300,
+            18600,
+            6700,
+            6300,
+            6300,
+            6300,
+            6300,
+            11700,
+            6500,
+            6400,
+            6500
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_books_genre_price_title"
+      ],
+      "bytes": 266240,
+      "queries": {
+        "browse": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING COVERING INDEX ql_books_genre_price_title (genre=? AND price<?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 23,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 81600,
+          "max": 188200,
+          "mean": 91990.32258064517,
+          "median": 86600,
+          "p95": 120700,
+          "stdev": 19382.45520806054,
+          "ops_s": 10870.70870007364,
+          "samples": [
+            81600,
+            188200,
+            93600,
+            85800,
+            84400,
+            86500,
+            84200,
+            84400,
+            84700,
+            83400,
+            83800,
+            85100,
+            120700,
+            95400,
+            91900,
+            91500,
+            92100,
+            106600,
+            85900,
+            86700,
+            88100,
+            86000,
+            85900,
+            87200,
+            86600,
+            85600,
+            86900,
+            86000,
+            89100,
+            87100,
+            86700
+          ]
+        },
+        "adjust": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 6300,
+          "max": 27100,
+          "mean": 7751.612903225807,
+          "median": 6800,
+          "p95": 13800,
+          "stdev": 3817.0556687707117,
+          "ops_s": 129005.40990428631,
+          "samples": [
+            8000,
+            7500,
+            7100,
+            7000,
+            6800,
+            7100,
+            6900,
+            7000,
+            6800,
+            6800,
+            6700,
+            6300,
+            6400,
+            6800,
+            6900,
+            6800,
+            6600,
+            6800,
+            6800,
+            6700,
+            6600,
+            27100,
+            7400,
+            6600,
+            6500,
+            7700,
+            6800,
+            13800,
+            6700,
+            6600,
+            6700
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_books_genre",
+        "ql_books_price"
+      ],
+      "bytes": 233472,
+      "queries": {
+        "browse": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH books USING INDEX ql_books_genre (genre=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 24,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 400100,
+          "max": 552000,
+          "mean": 423006.4516129032,
+          "median": 417900,
+          "p95": 463200,
+          "stdev": 28882.254476683673,
+          "ops_s": 2364.0301375713025,
+          "samples": [
+            416900,
+            411500,
+            426400,
+            446000,
+            408000,
+            437900,
+            415300,
+            447800,
+            421100,
+            400300,
+            400600,
+            401000,
+            552000,
+            420000,
+            414600,
+            425300,
+            417900,
+            422400,
+            405300,
+            463200,
+            405800,
+            405000,
+            420600,
+            400100,
+            403800,
+            403800,
+            420500,
+            434700,
+            418300,
+            445400,
+            401700
+          ]
+        },
+        "adjust": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 6100,
+          "max": 74700,
+          "mean": 9677.41935483871,
+          "median": 6900,
+          "p95": 24100,
+          "stdev": 12470.918428552603,
+          "ops_s": 103333.33333333333,
+          "samples": [
+            7400,
+            7000,
+            6700,
+            6600,
+            6500,
+            7700,
+            6600,
+            6500,
+            7000,
+            6300,
+            6100,
+            6400,
+            6100,
+            6600,
+            6700,
+            6300,
+            6500,
+            74700,
+            7400,
+            6400,
+            6900,
+            8200,
+            24100,
+            9200,
+            7500,
+            7300,
+            7100,
+            7200,
+            7000,
+            6900,
+            7100
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_books_genre",
+        "ql_books_genre_price_title"
+      ],
+      "bytes": 405504,
+      "queries": {
+        "browse": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING COVERING INDEX ql_books_genre_price_title (genre=? AND price<?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 23,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 81600,
+          "max": 135400,
+          "mean": 87261.29032258065,
+          "median": 84300,
+          "p95": 100900,
+          "stdev": 9939.305053485206,
+          "ops_s": 11459.835126243022,
+          "samples": [
+            85500,
+            84300,
+            85700,
+            84300,
+            82700,
+            85000,
+            86100,
+            85500,
+            84000,
+            82800,
+            81600,
+            84100,
+            95700,
+            86900,
+            84400,
+            86000,
+            94100,
+            87000,
+            92300,
+            83200,
+            84600,
+            83000,
+            81900,
+            83700,
+            82000,
+            82400,
+            83700,
+            83200,
+            83100,
+            135400,
+            100900
+          ]
+        },
+        "adjust": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 6300,
+          "max": 16800,
+          "mean": 7922.580645161291,
+          "median": 7200,
+          "p95": 12000,
+          "stdev": 2136.9307705865367,
+          "ops_s": 126221.4983713355,
+          "samples": [
+            7700,
+            16800,
+            7500,
+            7000,
+            7100,
+            12000,
+            7400,
+            7200,
+            6800,
+            6800,
+            6700,
+            6500,
+            6300,
+            7200,
+            9300,
+            7000,
+            9000,
+            7300,
+            6700,
+            7200,
+            7200,
+            10300,
+            6700,
+            7200,
+            11300,
+            8000,
+            7500,
+            7200,
+            7100,
+            6800,
+            6800
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_books_genre_price_title",
+        "ql_books_price"
+      ],
+      "bytes": 360448,
+      "queries": {
+        "browse": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING COVERING INDEX ql_books_genre_price_title (genre=? AND price<?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 23,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 76600,
+          "max": 126000,
+          "mean": 86280.64516129032,
+          "median": 83100,
+          "p95": 124500,
+          "stdev": 11673.343404379018,
+          "ops_s": 11590.08486933114,
+          "samples": [
+            85900,
+            83100,
+            83200,
+            97600,
+            80600,
+            82400,
+            79900,
+            79700,
+            80700,
+            98400,
+            83100,
+            82600,
+            82800,
+            85000,
+            85400,
+            85800,
+            84300,
+            86300,
+            84100,
+            81300,
+            85700,
+            126000,
+            82700,
+            82300,
+            77800,
+            77100,
+            77900,
+            76600,
+            76700,
+            124500,
+            95200
+          ]
+        },
+        "adjust": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 7700,
+          "max": 9900,
+          "mean": 8432.258064516129,
+          "median": 8300,
+          "p95": 9600,
+          "stdev": 483.3129398738072,
+          "ops_s": 118592.19586840092,
+          "samples": [
+            9900,
+            9200,
+            9100,
+            8600,
+            8500,
+            9600,
+            8600,
+            8400,
+            8900,
+            8200,
+            8000,
+            7900,
+            7700,
+            8400,
+            8200,
+            8100,
+            8000,
+            8100,
+            8000,
+            8400,
+            8300,
+            8800,
+            8100,
+            8300,
+            8200,
+            8400,
+            8300,
+            8400,
+            8400,
+            8200,
+            8200
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_books_genre",
+        "ql_books_genre_price_title",
+        "ql_books_price"
+      ],
+      "bytes": 499712,
+      "queries": {
+        "browse": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING COVERING INDEX ql_books_genre_price_title (genre=? AND price<?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 23,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 79800,
+          "max": 410300,
+          "mean": 95183.87096774194,
+          "median": 82700,
+          "p95": 102700,
+          "stdev": 58771.20665072987,
+          "ops_s": 10505.981631477276,
+          "samples": [
+            81100,
+            84600,
+            81400,
+            80700,
+            80300,
+            81100,
+            80000,
+            79800,
+            82200,
+            92500,
+            90400,
+            410300,
+            101700,
+            88400,
+            89200,
+            80600,
+            83300,
+            82500,
+            83100,
+            82000,
+            84200,
+            91800,
+            83200,
+            84000,
+            81200,
+            81200,
+            82800,
+            80600,
+            81100,
+            102700,
+            82700
+          ]
+        },
+        "adjust": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH books USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 8000,
+          "max": 11700,
+          "mean": 8912.90322580645,
+          "median": 8500,
+          "p95": 11400,
+          "stdev": 985.4751596679546,
+          "ops_s": 112196.88744118712,
+          "samples": [
+            9100,
+            8600,
+            9400,
+            8500,
+            8300,
+            8400,
+            8300,
+            8400,
+            8300,
+            8200,
+            8400,
+            8800,
+            11700,
+            8400,
+            9300,
+            9400,
+            8900,
+            8700,
+            8400,
+            11000,
+            11400,
+            9800,
+            8300,
+            8000,
+            10500,
+            8500,
+            8200,
+            8200,
+            8500,
+            8200,
+            8200
+          ]
+        }
+      }
+    }
+  ],
+  "ddl": [
+    "CREATE INDEX ql_books_genre ON \"books\" (\"genre\")",
+    "CREATE INDEX ql_books_price ON \"books\" (\"price\")",
+    "CREATE INDEX ql_books_genre_price_title ON \"books\" (\"genre\",\"price\",\"title\")"
+  ]
+}

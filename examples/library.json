@@ -1,0 +1,16 @@
+[
+  {
+    "id": "browse",
+    "sql": "SELECT title FROM books WHERE price < ? AND genre = ? ORDER BY title, isbn LIMIT 20",
+    "params": [25, "SF"],
+    "frequency": 50,
+    "write": false
+  },
+  {
+    "id": "adjust",
+    "sql": "UPDATE books SET price = price + ? WHERE isbn = ?",
+    "params": [1, 42],
+    "frequency": 2,
+    "write": true
+  }
+]

@@ -1,5 +1,21 @@
 # When does an index earn its space?
 
+## When a promising index failed verification
+
+The [library example](../examples/library.py) generates 10,000 books with an existing title index. The [workload](../examples/library.json) models 50 filtered lookups and two price changes per cycle. SQLite used the existing title index for the baseline lookup, which returns at most 20 rows. QueryLens measured all eight subsets of three additional candidates per seed, with a 200,000-byte budget, 100% write-overhead ceiling, three warm-ups and 31 samples per operation.
+
+| Seed and measurements | Initial greedy proposal | Follow-up decision |
+| --- | --- | --- |
+| [42](../results/library-42/results.json) | Keep the baseline | No candidate to verify |
+| [43](../results/library-43/results.json) | Keep the baseline | No candidate to verify |
+| [44](../results/library-44/results.json) | Index price, estimated 3.27% savings | Inconclusive, keep the baseline |
+
+On seed 44, the four fresh comparisons produced a paired bootstrap 95% interval of **−32.48% to −2.00%** for improvement. Negative savings indicate a slowdown. The three-of-four acceptance rule rejected the proposal. Four pairs provide limited precision, so this result supports withholding the index on this run. It cannot establish that a price index always hurts.
+
+To reproduce, run the [README commands](../README.md#benchmark-your-own-sqlite-database) with a different seed and fresh paths for each study.
+
+## Original e-commerce study
+
 The mixed workload asks for recent paid orders 40 times per cycle. It also counts customer orders, aggregates a date range, joins items, evaluates a subquery and models 60 writes. Optimizing the most frequent read alone led to an oversized configuration.
 
 ## Recorded experiments

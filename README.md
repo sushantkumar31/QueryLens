@@ -1,12 +1,12 @@
 # QueryLens
 
-QueryLens benchmarks SQLite queries and recommends indexes under storage and write-cost limits. It tests each configuration on a private copy of a synthetic e-commerce database. It never installs indexes on the source.
+QueryLens benchmarks SQLite workloads and recommends indexes under storage and write-cost limits. Supply your own database and parameterized SQL through the CLI, or generate synthetic orders in the local dashboard. Every experiment runs on a private snapshot.
 
 **[Explore the live demo](https://sushantkumar31.github.io/QueryLens/)** · [Download the latest release](https://github.com/sushantkumar31/QueryLens/releases/latest) · [Read the experiments](docs/study.md) · [See how it works](docs/engineering.md)
 
 ## One workload, two different decisions
 
-In [verified study B](results/verified-repeat/results.json), an index on `orders(customer_id)` reduced estimated mixed-workload time from **20.69 ms to 10.24 ms per cycle**. It used 104 KiB and increased weighted write time by 26.77%. The index passed all four follow-up comparisons for the mixed workload. The write-heavy workload kept the baseline.
+In [verified study B](results/verified-repeat/results.json), QueryLens measured **64 index configurations**. An index on `orders(customer_id)` reduced estimated mixed-workload time by **50.5%**, from 20.69 ms to 10.24 ms per cycle. It used 104 KiB and increased weighted write time by 26.77%. The index passed all four follow-up comparisons for the mixed workload. The write-heavy workload kept the baseline.
 
 These figures come from one 10,000-order dataset. They use warm statement timings, exclude durable commits and vary by machine.
 
@@ -24,6 +24,32 @@ querylens serve
 ```
 
 Open [127.0.0.1:8765](http://127.0.0.1:8765) and choose **New benchmark**. The local app accepts 100–100,000 generated orders and saves all three workload profiles under `reports/dashboard/`. Keep the server on loopback. Press Ctrl+C after the study finishes.
+
+## Benchmark your own SQLite database
+
+Try the [library workload](examples/library.json) against a fresh database of 10,000 books. The [three-seed case study](docs/study.md#when-a-promising-index-failed-verification) shows why a faster first measurement can be misleading.
+
+```sh
+python examples/library.py reports/library-42.db --seed 42
+querylens run reports/library-42.db reports/library-42 --workload examples/library.json --exhaustive --repeats 31 --budget 200000
+```
+
+For your own database, adapt this JSON array to your schema and save it as `workload.json`.
+
+```json
+[
+  {"id":"browse","sql":"SELECT title FROM books WHERE price < ? AND genre = ? ORDER BY title, isbn LIMIT 20","params":[25,"SF"],"frequency":50,"write":false},
+  {"id":"adjust","sql":"UPDATE books SET price = price + ? WHERE isbn = ?","params":[1,42],"frequency":2,"write":true}
+]
+```
+
+```sh
+querylens run library.db reports/library --workload workload.json --budget 200000
+```
+
+Use unique IDs, positive integer frequencies and at least one SELECT. Bind positional parameters with an array or named parameters with a JSON object. Mark INSERT, UPDATE and DELETE operations with `"write":true`. Each operation runs independently. Writes are rolled back on isolated copies. With only reads, write overhead is reported as zero because no writes were measured.
+
+The file defines one `custom` profile. Omit `--suite` and `--profile`. Use trusted files and deterministic statements with bounded results. SQL and bound values appear in the local reports. Existing indexes stay in the baseline. Custom workloads run through the CLI only.
 
 ## Run a reproducible comparison
 
@@ -44,7 +70,7 @@ Open `reports/first/index.html` for the report. Each run saves raw samples, SQL,
 
 ## Scope and development
 
-Use trusted QueryLens datasets and reports only. The engine supports predefined SQL and single-user experiments. Leave room for a snapshot, trial copy, indexes and journals.
+Use trusted SQLite databases, workloads and reports only. The local web app uses the predefined synthetic workloads. Leave room for a snapshot, trial copy, indexes and journals.
 
 | Task | Command |
 | --- | --- |
