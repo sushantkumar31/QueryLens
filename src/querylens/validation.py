@@ -78,9 +78,19 @@ def effects(db, tables):
                     raise
             else:
                 projection = identity + ", *"
+        # WITHOUT ROWID tables can still use a covering secondary index.
+        ordering = ""
+        if projection == "*":
+            pk = sorted(
+                (row[5], quote(row[1]))
+                for row in db.execute(f"PRAGMA table_xinfo({target})")
+                if row[5]
+            )
+            if pk:
+                ordering = " ORDER BY " + ",".join(name for _, name in pk)
         digest = hashlib.sha256()
         for i, row in enumerate(
-            db.execute(f"SELECT {projection} FROM {target} NOT INDEXED")
+            db.execute(f"SELECT {projection} FROM {target} NOT INDEXED{ordering}")
         ):
             if i % 1024 == 0 and monotonic() > end:
                 raise TimeoutError("Write validation exceeded 30 seconds")

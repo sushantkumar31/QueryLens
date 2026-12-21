@@ -4,8 +4,8 @@ from contextlib import closing
 import pytest
 
 from querylens.benchmark import measure
-from querylens.workload import Operation
 from querylens.validation import canonical, order_keys
+from querylens.workload import Operation
 
 
 @pytest.mark.parametrize(

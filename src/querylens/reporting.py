@@ -58,6 +58,8 @@ def regressions(base, current, threshold=10):
     for key in ("seed", "distribution", "counts", "warmup", "repeats", "storage"):
         if base["meta"][key] != current["meta"][key]:
             raise ValueError("Different benchmark settings: " + key)
+    if ("verification_rounds" in base["meta"]) != ("verification_rounds" in current["meta"]):
+        raise ValueError("Different timing protocols")
     if base["workloads"] != current["workloads"]:
         raise ValueError("Different workloads")
     old = {tuple(t["indexes"]): t for t in base["trials"]}

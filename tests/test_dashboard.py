@@ -63,6 +63,11 @@ def test_local_dashboard(tmp_path):
                 request("/run", headers | {"Origin": "https://example.org"})[0] == 403
             )
             assert request("/run", headers | {"X-QueryLens": "invalid"})[0] == 403
+            assert request("/run", headers | {"Host": "example.org"})[0] == 403
+            assert request("/run", headers | {"Content-Type": "text/plain"})[0] == 403
+            server.state = {"status": "running"}
+            assert request("/run", headers)[0] == 409
+            server.state = {"status": "idle"}
             assert request("/run", headers)[0] == 202
             end = monotonic() + 60
             while server.state["status"] == "running" and monotonic() < end:
