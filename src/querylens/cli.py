@@ -30,6 +30,24 @@ def main():
         type=Path,
         help="Custom JSON operations for a trusted SQLite database",
     )
+    run.add_argument(
+        "--verification-rounds",
+        type=int,
+        default=4,
+        help="Even number of paired checks (4 to 20)",
+    )
+    run.add_argument(
+        "--max-rows",
+        type=int,
+        default=100000,
+        help="Maximum rows returned per statement",
+    )
+    run.add_argument(
+        "--max-frequency",
+        type=int,
+        default=1000000,
+        help="Maximum custom operation weight",
+    )
     run.add_argument("--budget", type=int, default=1048576, help="additional bytes")
     run.add_argument(
         "--max-write",
@@ -95,10 +113,17 @@ def main():
                     args.exhaustive,
                     args.suite,
                     workload_path=args.workload,
+                    rounds=args.verification_rounds,
+                    max_rows=args.max_rows,
+                    max_frequency=args.max_frequency,
                 )
                 for p, r in data["verification"].items():
                     print(p, r["status"], r["indexes"])
                     if r["ci95_low_pct"] is not None:
+                        stats = r["candidate_ns"]
+                        print(
+                            f"  Follow-up cycle ms: median {stats['median'] / 1e6:.3f}, p95 {stats['p95'] / 1e6:.3f}, SD {stats['stdev'] / 1e6:.3f}"
+                        )
                         print(
                             f"  95% bootstrap CI for improvement: {r['ci95_low_pct']:.2f}% to {r['ci95_high_pct']:.2f}%"
                         )

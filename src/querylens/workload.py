@@ -72,14 +72,17 @@ def workload(profile):
     ]
 
 
-def load_workload(path):
+def load_workload(path, max_frequency=1000000):
+    if Path(path).stat().st_size > 1048576:
+        raise ValueError("Workload exceeds 1 MiB")
     rows = json.loads(Path(path).read_text(encoding="utf8"))
     if (
         not isinstance(rows, list)
+        or len(rows) > 64
         or not rows
         or not all(isinstance(row, dict) for row in rows)
     ):
-        raise ValueError("Workload must be a non-empty list")
+        raise ValueError("Workload must be a non-empty list of at most 64 operations")
     ops = []
     seen = set()
     for row in rows:
@@ -88,8 +91,10 @@ def load_workload(path):
             raise ValueError("Operation IDs must be unique non-empty strings")
         seen.add(name)
         freq = row.get("frequency")
-        if type(freq) is not int or freq <= 0:
-            raise ValueError(f"{name}: frequency must be a positive integer")
+        if type(freq) is not int or not 1 <= freq <= max_frequency:
+            raise ValueError(
+                f"{name}: frequency must be a positive integer at most {max_frequency}"
+            )
         params = row.get("params", [])
         if not isinstance(params, (list, dict)) or any(
             not isinstance(v, (str, int, float, type(None)))
@@ -105,7 +110,7 @@ def load_workload(path):
             raise ValueError(f"{name}: expected SQL text and a boolean write flag")
         try:
             statements = sqlglot.parse(sql, read="sqlite")
-        except SqlglotError as exc:
+        except (SqlglotError, RecursionError) as exc:
             raise ValueError(f"{name}: invalid SQL") from exc
         allowed = (
             (exp.Insert, exp.Update, exp.Delete)

@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from .benchmark import Lab, snapshot
 from .database import readonly
 from .plans import candidates, quote
-from .recommender import evaluate, verify
+from .recommender import evaluate, frontier, verify
 from .reporting import render
 from .workload import load_workload, workload
 
@@ -28,8 +28,23 @@ def study(
     exhaustive=False,
     suite=False,
     workload_path=None,
+    rounds=4,
+    max_rows=100000,
+    max_frequency=1000000,
 ):
-    custom = load_workload(workload_path) if workload_path is not None else None
+    if (
+        rounds not in range(4, 21, 2)
+        or not 1 <= max_rows <= 1000000
+        or not 1 <= max_frequency <= 1000000000
+    ):
+        raise ValueError(
+            "Use 4–20 even verification rounds, 1–1000000 rows and 1–1000000000 frequency limit"
+        )
+    custom = (
+        load_workload(workload_path, max_frequency)
+        if workload_path is not None
+        else None
+    )
     if custom and (suite or profile != "mixed"):
         raise ValueError(
             "--workload supplies its own frequencies; omit --suite and --profile"
@@ -58,6 +73,8 @@ def study(
             exhaustive,
             suite,
             custom,
+            rounds,
+            max_rows,
         )
         render(folder)
         folder.rename(out)
@@ -91,7 +108,18 @@ def _generated_metadata(db):
 
 
 def _evaluate(
-    path, out, profile, budget, max_write, repeats, warmup, exhaustive, suite, custom
+    path,
+    out,
+    profile,
+    budget,
+    max_write,
+    repeats,
+    warmup,
+    exhaustive,
+    suite,
+    custom,
+    rounds,
+    max_rows,
 ):
     ops = custom or workload(profile)
     with closing(readonly(path)) as db:
@@ -110,6 +138,8 @@ def _evaluate(
         else:
             seed, distribution, counts = _generated_metadata(db)
         extracted = candidates(ops, db)
+        if len(extracted[0]) > 16:
+            raise ValueError("Use a smaller workload (maximum 16 candidate indexes)")
         if exhaustive and len(extracted[0]) > 8:
             raise ValueError("Exhaustive search limited to eight candidates")
     with path.open("rb") as f:
@@ -130,9 +160,11 @@ def _evaluate(
         "warmup": warmup,
         "max_write": max_write,
         "budget": budget,
+        "verification_rounds": rounds,
+        "max_rows": max_rows,
     }
     meta["storage"] = "memory" if path.stat().st_size <= 64 * 1024**2 else "disk"
-    lab = Lab(path, ops, repeats, warmup, custom=bool(custom))
+    lab = Lab(path, ops, repeats, warmup, custom=bool(custom), max_rows=max_rows)
     profiles = (
         ["custom"] if custom else (["mixed", "read", "write"] if suite else [profile])
     )
@@ -151,6 +183,9 @@ def _evaluate(
     for idx in pool:
         lab.run((idx,))
     data = {
+        "frontier": {
+            p: frontier(lab.cache.values(), custom or workload(p)) for p in profiles
+        },
         "verification": {
             p: verify(
                 lab,
@@ -159,6 +194,7 @@ def _evaluate(
                 budget,
                 max_write,
                 extracted=extracted,
+                rounds=rounds,
             )
             for p, r in results.items()
         },

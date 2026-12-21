@@ -2,6 +2,7 @@ import math
 import random
 import sqlite3
 import statistics as stats
+import sys
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -113,8 +114,23 @@ def _measure(db, op, repeats, warmup, expected, custom, max_rows, tables, guard)
         try:
             start = perf_counter_ns()
             cur = db.execute(op.sql, op.params)
-            rows = cur.fetchmany(max_rows + 1) if custom else cur.fetchall()
-            elapsed = perf_counter_ns() - start
+            rows = []
+            payload = 0
+            elapsed = 0
+            while True:
+                limit = min(16, max_rows + 1 - len(rows))
+                batch = cur.fetchmany(limit)
+                elapsed += perf_counter_ns() - start
+                rows.extend(batch)
+                if not batch or len(rows) > max_rows:
+                    break
+                payload += sum(sys.getsizeof(value) for row in batch for value in row)
+                if payload > 16 * 1024**2:
+                    cur.close()
+                    raise ValueError(f"{op.id}: result exceeds 16 MiB")
+                if len(batch) < limit:
+                    break
+                start = perf_counter_ns()
             if len(rows) > max_rows:
                 cur.close()
                 raise ValueError(f"{op.id}: result exceeds {max_rows} rows")
@@ -160,6 +176,8 @@ def snapshot(path, db):
         expires = monotonic() + 30
 
         def check_backup(status, remaining, total):
+            if total * page_size > 512 * 1024**2:
+                raise ValueError("Snapshot exceeds 512 MiB")
             if monotonic() > expires:
                 raise TimeoutError("Snapshot exceeded 30 seconds")
 
@@ -169,7 +187,10 @@ def snapshot(path, db):
 
 
 class Lab:
-    def __init__(self, path, ops, repeats=21, warmup=3, *, custom=False):
+    def __init__(
+        self, path, ops, repeats=21, warmup=3, *, custom=False, max_rows=100000
+    ):
+        self.max_rows = max_rows
         self.custom = custom
         if not 2 <= repeats <= 1000 or not 1 <= warmup <= 100:
             raise ValueError("Invalid measurement count")
@@ -194,6 +215,8 @@ class Lab:
             ) as db,
         ):
             snapshot(self.path, db)
+            db.execute("PRAGMA trusted_schema=OFF")
+            db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 4 * 1024**2)
             db.execute("PRAGMA foreign_keys=ON")
             db.execute("PRAGMA max_page_count=262144")
             deadline(db)
@@ -207,7 +230,13 @@ class Lab:
             db.execute("BEGIN IMMEDIATE")
             results = {
                 op.id: measure(
-                    db, op, self.repeats, self.warmup, self.expected, self.custom
+                    db,
+                    op,
+                    self.repeats,
+                    self.warmup,
+                    self.expected,
+                    self.custom,
+                    self.max_rows,
                 )
                 for op in self.ops
             }

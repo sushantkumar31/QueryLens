@@ -1,12 +1,15 @@
 from itertools import combinations
+from math import ceil
 from statistics import median
 
-from .benchmark import bootstrap_ci
+from .benchmark import bootstrap_ci, summarize
 from .plans import candidates
 
 
-def verify(lab, ops, selected, budget, max_write, *, extracted=None):
-    """Require three successful paired trials out of four, alternating execution order."""
+def verify(lab, ops, selected, budget, max_write, *, extracted=None, rounds=4):
+    """Alternate order so each side runs first equally often."""
+    if rounds not in range(4, 21, 2):
+        raise ValueError("Verification rounds must be even, from 4 to 20")
     if not selected["indexes"]:
         return {
             "status": "no candidate",
@@ -19,7 +22,7 @@ def verify(lab, ops, selected, budget, max_write, *, extracted=None):
     key = tuple(sorted(i for i in pool if i.name in selected["indexes"]))
     writes = [op for op in ops if op.write]
     pairs = []
-    for number in range(4):
+    for number in range(rounds):
         order = [(), key] if number % 2 == 0 else [key, ()]
         runs = {config: lab.fresh(config) for config in order}
         base, candidate = runs[()], runs[key]
@@ -32,6 +35,14 @@ def verify(lab, ops, selected, budget, max_write, *, extracted=None):
         pairs.append(
             {
                 "baseline_first": not order[0],
+                "bytes": candidate["bytes"],
+                "raw_ns": [
+                    {
+                        q: record.get("samples", [])
+                        for q, record in trial["queries"].items()
+                    }
+                    for trial in (base, candidate)
+                ],
                 "baseline_ns": cost(base, ops),
                 "candidate_ns": cost(candidate, ops),
                 "improvement_pct": gain,
@@ -41,16 +52,30 @@ def verify(lab, ops, selected, budget, max_write, *, extracted=None):
                 and candidate["bytes"] <= budget,
             }
         )
-    accepted = sum(row["passed"] for row in pairs) >= 3
+    needed = ceil(rounds * 0.75)
+    gains = [p["improvement_pct"] for p in pairs]
+    summary = summarize([p["candidate_ns"] for p in pairs])
+    interval = bootstrap_ci(
+        [p["baseline_ns"] for p in pairs],
+        [p["candidate_ns"] for p in pairs],
+        paired=True,
+    )
+    accepted = (
+        sum(row["passed"] for row in pairs) >= needed
+        and median(gains) > 1
+        and interval["ci95_low_pct"] >= 0
+        and all(
+            row["bytes"] <= budget and row["write_pct"] <= max_write for row in pairs
+        )
+    )
     return {
         "status": "accepted" if accepted else "inconclusive",
         "indexes": selected["indexes"] if accepted else [],
         "pairs": pairs,
-        **bootstrap_ci(
-            [p["baseline_ns"] for p in pairs],
-            [p["candidate_ns"] for p in pairs],
-            paired=True,
-        ),
+        "required": needed,
+        "median_gain_pct": median(gains),
+        "candidate_ns": summary,
+        **interval,
     }
 
 
@@ -142,3 +167,16 @@ def evaluate(lab, ops, budget, max_write, exhaustive=False, *, extracted=None):
             (r for r in configs if r["feasible"]), key=lambda r: r["weighted_ns"]
         )
     return results
+
+
+def frontier(records, ops):
+    """Nondominated measured trials, minimizing time, bytes and write cost."""
+    writes = [op for op in ops if op.write]
+    points = [(cost(r, ops), r["bytes"], cost(r, writes)) for r in records]
+    return [
+        i
+        for i, p in enumerate(points)
+        if not any(
+            q != p and all(a <= b for a, b in zip(q, p, strict=True)) for q in points
+        )
+    ]

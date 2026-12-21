@@ -20,6 +20,7 @@ class Index:
     table: str
     columns: tuple
     suffix: str = ""
+    descending: tuple = ()
 
     @property
     def name(self):
@@ -31,7 +32,10 @@ class Index:
         name = (
             self.name if re.fullmatch(r"\w+", self.name, re.ASCII) else quote(self.name)
         )
-        return f"CREATE INDEX {name} ON {quote(self.table)} ({','.join(map(quote, self.columns))})"
+        terms = [
+            quote(c) + (" DESC" if c in self.descending else "") for c in self.columns
+        ]
+        return f"CREATE INDEX {name} ON {quote(self.table)} ({','.join(terms)})"
 
 
 def _schema(db, table):
@@ -44,11 +48,14 @@ def _schema(db, table):
         if partial:
             continue
         cols = []
-        for _, _, col in db.execute(f"PRAGMA index_info({quote(name)})"):
-            if col is None:
+        for _, _, col, desc, coll, key in db.execute(
+            f"PRAGMA index_xinfo({quote(name)})"
+        ):
+            if not key or col is None or coll.upper() != "BINARY":
                 break
-            cols.append(col)
+            cols.append((col, bool(desc)))
             prefixes.add(tuple(cols))
+            prefixes.add(tuple((c, not d) for c, d in cols))
     return columns, pk, prefixes
 
 
@@ -92,10 +99,13 @@ def _extract(ops, db, allow_unknown):
         if op.write:
             continue
         tree = sqlglot.parse_one(op.sql, dialect="sqlite")
+        ctes = {cte.alias_or_name.lower() for cte in tree.find_all(exp.CTE)}
         for scope in tree.find_all(exp.Select):
             tables = {}
             for t in scope.find_all(exp.Table):
                 if t.find_ancestor(exp.Select) is not scope or not t.name:
+                    continue
+                if not t.db and t.name.lower() in ctes:
                     continue
                 table = known.get(t.name.lower(), t.name if allow_unknown else None)
                 if table:
@@ -105,27 +115,42 @@ def _extract(ops, db, allow_unknown):
             grouped = {}
             for col, is_filter in _ordered_columns(scope):
                 matches = [
-                    t
+                    (alias, t)
                     for alias, t in tables.items()
                     if (not col.table or col.table.lower() == alias)
                     and (not schemas[t][0] or col.name.lower() in schemas[t][0])
                 ]
                 if len(matches) != 1:
                     continue
-                table = matches[0]
+                alias, table = matches[0]
                 columns, pk, covered = schemas[table]
                 name = columns.get(col.name.lower(), col.name)
                 if name == pk:
                     continue
                 idx = Index(table, (name,))
-                if idx.columns not in covered:
+                if ((name, False),) not in covered:
                     singles.add(idx)
                     if is_filter:
                         filters.add(idx)
-                grouped.setdefault(table, {})[name] = None
-            for table, cols in grouped.items():
-                if len(cols) > 1 and tuple(cols) not in schemas[table][2]:
-                    composites.add(Index(table, tuple(cols)))
+                ordered = col.find_ancestor(exp.Ordered)
+                grouped.setdefault((alias, table), {}).setdefault(
+                    name, bool(ordered.args.get("desc")) if ordered else None
+                )
+            for (_, table), cols in grouped.items():
+                covered = any(
+                    tuple(k for k, d in prefix) == tuple(cols)
+                    and all(cols[k] is None or cols[k] == d for k, d in prefix)
+                    for prefix in schemas[table][2]
+                )
+                if len(cols) > 1 and not covered:
+                    descending = tuple(c for c, d in cols.items() if d)
+                    composites.add(
+                        Index(
+                            table,
+                            tuple(cols),
+                            descending=descending if False in cols.values() else (),
+                        )
+                    )
     used = {r[0].lower() for r in db.execute("SELECT name FROM sqlite_schema")}
     pool, naive = [], []
     for idx in sorted(singles) + sorted(composites):

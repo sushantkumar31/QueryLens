@@ -149,6 +149,25 @@ Positive savings are faster. Writes exclude commit and rollback. Limits apply to
                 page += f"<p>95% bootstrap CI for proposed improvement: {check['ci95_low_pct']:.2f}% to {check['ci95_high_pct']:.2f}%</p>"
             elif "ci95_low_pct" in check:
                 page += "<p>95% bootstrap CI unavailable (no proposed change).</p>"
+            if "candidate_ns" in check:
+                stats = check["candidate_ns"]
+                page += f"<p>Follow-up candidate cycle in ms · median {stats['median'] / 1e6:.3f} · p95 {stats['p95'] / 1e6:.3f} · sample SD {stats['stdev'] / 1e6:.3f}</p>"
+        if profile in data.get("frontier", {}):
+            page += "<details><summary>Measured Pareto frontier · trade-offs, not verified recommendations</summary>"
+            for i in data["frontier"][profile]:
+                t = data["trials"][i]
+
+                def weighted(trial, only_writes=False, profile=profile):
+                    return sum(
+                        o["frequency"] * trial["queries"][o["id"]]["median"]
+                        for o in data["workloads"][profile]
+                        if not only_writes or o["write"]
+                    )
+
+                base = weighted(data["trials"][0], True)
+                delta = 100 * (weighted(t, True) / base - 1) if base else 0
+                page += f"<p>Trial {i} · {escape(', '.join(t['indexes']) or 'Baseline')} · {weighted(t) / 1e6:.3f} ms · {t['bytes'] / 1024:.1f} KiB · writes {delta:+.1f}%</p>"
+            page += "</details>"
     page += (
         "<h2>Run settings</h2><pre>"
         + escape(json.dumps(data["meta"], indent=2))
