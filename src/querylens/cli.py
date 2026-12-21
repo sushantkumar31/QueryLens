@@ -11,7 +11,7 @@ from .study import study
 
 def main():
     parser = argparse.ArgumentParser(prog="querylens")
-    parser.add_argument("--version", action="version", version="QueryLens 2.1.0")
+    parser.add_argument("--version", action="version", version="QueryLens 2.2.0")
     commands = parser.add_subparsers(dest="action", required=True)
     dashboard = commands.add_parser("serve", help="Start the local dashboard")
     dashboard.add_argument("--port", type=int, default=8765)

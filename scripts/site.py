@@ -14,6 +14,10 @@ for name in ("index.html", "app.js", "style.css"):
 runs = {
     "verified-repeat": "10k uniform · Verified study B",
     "verified-base": "10k uniform · Verified study A",
+    "v22-10000-42":"2.2 · 10k uniform · Seed 42",
+    "v22-10000-43":"2.2 · 10k skew · Seed 43",
+    "v22-10000-44":"2.2 · 10k uniform · Seed 44",
+    "v22-100000-42":"2.2 · 100k uniform · Seed 42",
     "10000-uniform": "10k uniform · Original",
     "10000-skew": "10k skewed · Original",
     "100000-uniform": "100k uniform · Original",

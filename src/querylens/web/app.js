@@ -50,6 +50,10 @@ function error(e) {
 }
 function modal(html) {
   $("body").innerHTML = html;
+  $("modal").setAttribute(
+    "aria-label",
+    $("body").querySelector("h2").textContent,
+  );
   $("modal").showModal();
 }
 document.querySelector(".close").onclick = () => $("modal").close();
@@ -81,14 +85,16 @@ function show() {
     ? location.hash.slice(1)
     : "Overview";
   $("heading").textContent = views[page];
-  document
-    .querySelectorAll("nav a")
-    .forEach((a) => a.classList.toggle("active", a.hash === "#" + page));
+  document.querySelectorAll("nav a").forEach((a) => {
+    const current = a.hash === "#" + page;
+    a.classList.toggle("active", current);
+    a.setAttribute("aria-current", current ? "page" : "false");
+  });
   if (!data) return;
   $("profiles").innerHTML = Object.keys(data.results)
     .map(
       (p) =>
-        `<button class="${p === profile ? "active" : ""}" data-profile="${p}">${{ mixed: "Mixed", read: "Read-heavy", write: "Write-heavy" }[p]}</button>`,
+        `<button aria-pressed="${p === profile}" class="${p === profile ? "active" : ""}" data-profile="${p}">${{ mixed: "Mixed", read: "Read-heavy", write: "Write-heavy" }[p]}</button>`,
     )
     .join("");
   $("profiles")
@@ -117,7 +123,7 @@ function overview() {
   const config = data.trials.find((t) => key(t) === key(g));
   const heading =
     v?.status === "accepted"
-      ? "Verified index choice"
+      ? "Passed paired checks"
       : v?.status === "inconclusive"
         ? "Inconclusive result"
         : g.indexes.length
@@ -125,12 +131,12 @@ function overview() {
           : "Keep the baseline";
   const ddl = data.ddl.filter((x) => g.indexes.includes(x.split(" ")[2]));
   const description = v?.pairs.length
-    ? `${v.pairs.filter((p) => p.passed).length} of 4 follow-up pairs passed. ${v.status === "accepted" ? "Storage, write and speed checks passed." : "No index recommended."}`
+    ? `${v.pairs.filter((p) => p.passed).length} of ${v.pairs.length} follow-up pairs passed. ${v.status === "accepted" ? "Storage, write and speed checks passed." : "No index recommended."}`
     : v
       ? "No qualifying change improved the workload."
       : "Historical study without follow-up verification.";
   $("content").innerHTML = `<div class="cards">
- ${card("Cycle time saved", fmt(g.improvement_pct) + "%", `${ms(r.none.weighted_ns)} → ${ms(g.weighted_ns)} ms`, "green")}
+ ${card("Greedy time saved", fmt(g.improvement_pct) + "%", `${ms(r.none.weighted_ns)} → ${ms(g.weighted_ns)} ms`, "green")}
  ${card("Workload speedup", fmt(g.speedup) + "×", "Greedy vs. baseline")}
  ${card("Index storage", `${kb(g.bytes)} KiB`, `Budget ${kb(m.budget)} KiB`)}
  ${card("Write overhead", pct(g.write_pct), `Limit +${m.max_write}%`, g.write_pct > 0 ? "bad" : "green")}</div>
@@ -195,6 +201,21 @@ function plans() {
     plans();
   };
 }
+function tradeoffs(rows) {
+  const front = rows.filter(
+    (a) =>
+      !rows.some(
+        (b) =>
+          b.time <= a.time &&
+          b.t.bytes <= a.t.bytes &&
+          b.write <= a.write &&
+          (b.time < a.time || b.t.bytes < a.t.bytes || b.write < a.write),
+      ),
+  );
+  const max = Math.max(...rows.map((x) => x.time));
+  return `<section><h2>Measured Pareto frontier</h2><p>No other measured trial improves one cost without worsening another. Bars show cycle time. This includes trials outside your limits.</p>
+    <div class="chart">${front.map((r) => `<b>Trial ${r.i}</b><div><div class="track"><div class="highlight" style="width:${(100 * r.time) / max}%"></div></div><small>${kb(r.t.bytes)} KiB · writes ${pct(r.write)}</small></div><b>${ms(r.time)} ms</b>`).join("")}</div></section>`;
+}
 function lab() {
   const m = data.meta,
     ops = data.workloads[profile],
@@ -213,12 +234,12 @@ function lab() {
     }))
     .sort((a, b) => a.time - b.time);
   $("content").innerHTML =
-    `<section><h2>Explore storage and write limits</h2><p>Rank ${rows.length} measured configurations under new limits. This recalculation does not run SQL or verify a new recommendation.</p><div class="grid"><label>Storage budget (bytes)<input type="number" min="0" id="budget" value="${m.budget}"></label><label>Maximum write overhead (%)<input id="limit" type="number" min="0" value="${m.max_write}"></label></div><div id="best"></div></section><section><h2>Measured configurations</h2><p>Fastest first. Choose a configuration to view its plans.</p><input id="search" type="search" placeholder="Filter index names" aria-label="Filter index names"><div id="ranking"></div></section>`;
+    `<section><h2>Explore storage and write limits</h2><p>Rank ${rows.length} measured configurations under new limits. This recalculation does not run SQL or verify a new recommendation.</p><div class="grid"><label>Storage budget (bytes)<input type="number" min="0" id="budget" value="${m.budget}"></label><label>Maximum write overhead (%)<input id="limit" type="number" min="0" value="${m.max_write}"></label></div><div role="status" id="best"></div></section>${tradeoffs(rows)}<section><h2>Measured configurations</h2><p>Fastest first. Choose a configuration to view its plans.</p><input id="search" type="search" placeholder="Filter index names" aria-label="Filter index names"><div id="ranking"></div></section>`;
   function update() {
     const budget = $("budget").valueAsNumber,
       limit = $("limit").valueAsNumber;
     const fits = (r) => r.t.bytes <= budget && r.write <= limit;
-    const best = rows.find(fits);
+    const best = budget >= 0 && limit >= 0 && rows.find(fits);
     $("best").textContent = best
       ? `Fastest within limits · ${ms(best.time)} ms · ${best.t.indexes.join(", ") || "Baseline"}`
       : "Enter valid nonnegative limits.";
@@ -265,6 +286,7 @@ async function historyView() {
       "storage",
     ];
     if (
+      "verification_rounds" in saved.meta === "verification_rounds" in d.meta &&
       saved.meta.snapshot_sha256 &&
       keys.every(
         (k) => JSON.stringify(d.meta[k]) === JSON.stringify(saved.meta[k]),
@@ -330,7 +352,7 @@ async function selectRun(id) {
 function newRun() {
   if (!catalog.token) {
     modal(
-      `<h2>Run a new benchmark</h2><p>This public site uses recorded studies. Use the index lab to try different limits instantly, or run the full engine locally with Python 3.11+.</p><pre>python -m pip install https://github.com/sushantkumar31/QueryLens/releases/download/v2.1.0/querylens-2.1.0-py3-none-any.whl\nquerylens serve</pre><p>Open http://127.0.0.1:8765 and choose New benchmark.</p><button class="primary" id="try">Open index lab →</button>`,
+      `<h2>Run a new benchmark</h2><p>This public site uses recorded studies. Use the index lab to try different limits instantly, or run the full engine locally with Python 3.11+.</p><pre>python -m pip install git+https://github.com/sushantkumar31/QueryLens.git@v2.2.0\nquerylens serve</pre><p>Open http://127.0.0.1:8765 and choose New benchmark.</p><button class="primary" id="try">Open index lab →</button>`,
     );
     $("try").onclick = () => {
       $("modal").close();
