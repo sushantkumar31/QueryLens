@@ -15,7 +15,10 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install ".[test]"
-      - run: python -m pytest -q
+      - run: python -m coverage run --source=querylens -m pytest -q
+      - run: python -m coverage report --fail-under=90
+      - run: python -m pip wheel . --no-deps --wheel-dir dist
+      - run: python -c "import zipfile,glob; z=zipfile.ZipFile(glob.glob('dist/*.whl')[0]); assert all('querylens/web/'+n in z.namelist() for n in ['app.js','index.html','style.css'])"
       - run: python scripts/site.py
       - run: node --check src/querylens/web/app.js
       - run: querylens generate ci.db --orders 100
@@ -24,7 +27,7 @@ jobs:
       - run: python examples/library.py reports/books.db --seed 42
       - run: querylens run reports/books.db reports/custom --workload examples/library.json --repeats 3 --exhaustive
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/tags/v2.1.0'
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -39,7 +42,8 @@ jobs:
       - name: Build and verify the wheel
         run: |
           python -m pip wheel . --no-deps --wheel-dir dist
-          python -m pip install dist/querylens-2.1.0-py3-none-any.whl
+          python -m pip install dist/*.whl
+          test "v$(python -c 'from importlib.metadata import version; print(version("querylens"))')" = "$GITHUB_REF_NAME"
           python -c "from querylens.server import ASSETS,FILES; assert all((ASSETS/f).is_file() for f in FILES)"
           querylens --version
           cd dist
@@ -48,8 +52,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.1.0 --verify-tag --title "QueryLens 2.1.0" \
-            --notes-file docs/release-2.1.md dist/*.whl dist/SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "QueryLens $GITHUB_REF_NAME" \
+            --notes-file docs/release.md dist/*.whl dist/SHA256SUMS
   pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: test
