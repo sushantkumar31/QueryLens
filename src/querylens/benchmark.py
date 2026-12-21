@@ -9,6 +9,7 @@ from time import monotonic, perf_counter_ns
 
 from .database import deadline, readonly
 from .plans import explain, quote
+from .validation import canonical, effects
 
 
 def bootstrap_ci(baseline, current, *, paired=False, seed=42):
@@ -48,7 +49,7 @@ def summarize(samples):
     }
 
 
-def _authorize(write):
+def _authorize(write, tables):
     allowed = {sqlite3.SQLITE_READ, sqlite3.SQLITE_SELECT, sqlite3.SQLITE_RECURSIVE}
     if write:
         allowed.update(
@@ -61,26 +62,48 @@ def _authorize(write):
         )
 
     def check(action, first, second, schema, trigger):
-        if action == sqlite3.SQLITE_FUNCTION and second.lower() != "load_extension":
+        if action in (
+            sqlite3.SQLITE_INSERT,
+            sqlite3.SQLITE_UPDATE,
+            sqlite3.SQLITE_DELETE,
+        ):
+            if schema != "main":
+                return sqlite3.SQLITE_DENY
+            tables.add(first)
+        if action == sqlite3.SQLITE_FUNCTION and second.lower() not in {
+            "load_extension",
+            "random",
+            "randomblob",
+            "changes",
+            "total_changes",
+            "last_insert_rowid",
+            "current_timestamp",
+            "current_date",
+            "current_time",
+        }:
             return sqlite3.SQLITE_OK
         return sqlite3.SQLITE_OK if action in allowed else sqlite3.SQLITE_DENY
 
     return check
 
 
-def measure(db, op, repeats, warmup, expected, custom=False):
-    if custom:
-        db.set_authorizer(_authorize(op.write))
+def measure(db, op, repeats, warmup, expected, custom=False, max_rows=100000):
+    tables = set()
+    guard = _authorize(op.write, tables)
+    if custom or op.write:
+        db.set_authorizer(guard)
     try:
-        return _measure(db, op, repeats, warmup, expected, custom)
+        return _measure(
+            db, op, repeats, warmup, expected, custom, max_rows, tables, guard
+        )
     except sqlite3.Error as exc:
         raise ValueError(f"{op.id}: {exc}") from exc
     finally:
-        if custom:
+        if custom or op.write:
             db.set_authorizer(None)
 
 
-def _measure(db, op, repeats, warmup, expected, custom):
+def _measure(db, op, repeats, warmup, expected, custom, max_rows, tables, guard):
     deadline(db)
     plan = explain(db, op)
     samples = []
@@ -90,23 +113,36 @@ def _measure(db, op, repeats, warmup, expected, custom):
         try:
             start = perf_counter_ns()
             cur = db.execute(op.sql, op.params)
-            rows = cur.fetchall()
+            rows = cur.fetchmany(max_rows + 1) if custom else cur.fetchall()
             elapsed = perf_counter_ns() - start
+            if len(rows) > max_rows:
+                cur.close()
+                raise ValueError(f"{op.id}: result exceeds {max_rows} rows")
             if elapsed <= 0:
                 raise ValueError("Clock resolution insufficient for this query")
             if op.write:
                 if not custom and cur.rowcount != 1:
                     raise ValueError("Expected one changed row")
-                if custom:
-                    rows.append(db.execute("SELECT changes()").fetchone())
+                rows.sort(key=repr)
+                rows.append(cur.rowcount)
+                if i == 0:
+                    db.set_authorizer(None)
+                    try:
+                        state = effects(db, tables)
+                    finally:
+                        db.set_authorizer(guard)
+                    if expected.setdefault(("effects", op.id), state) != state:
+                        raise ValueError(f"Changed write effects for {op.id}")
         finally:
             if op.write and db.in_transaction:
                 db.execute("ROLLBACK TO trial")
                 db.execute("RELEASE trial")
-        if not op.write and "ORDER BY" not in op.sql.upper():
-            rows.sort(key=repr)
+        if not op.write:
+            rows = canonical(rows, op.sql, cur.description)
         if expected.setdefault(op.id, rows) != rows:
-            raise ValueError(f"Changed result for {op.id}")
+            raise ValueError(
+                f"Changed result for {op.id}. Check nondeterminism and LIMIT ties."
+            )
         if i >= warmup:
             samples.append(elapsed)
     return dict(plan=plan, **summarize(samples))
