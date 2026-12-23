@@ -2,7 +2,7 @@
 
 This historical record predates the [final audit](FINAL_AUDIT.md), which includes a live PostgreSQL suite, Docker and CPU inference.
 
-Windows 11, Python 3.12.10, SQLite 3.49.1, SQLGlot 30.41.0. The public CI configuration covers additional versions but no remote run occurred for this preview.
+Windows 11, Python 3.12.10, SQLite 3.49.1, SQLGlot 30.41.0. After this local validation, [GitHub Actions run 51301259003](https://github.com/sushantkumar31/QueryLens/actions/runs/51301259003) passed on main for Python 3.11 through 3.13 on Windows and Ubuntu.
 
 |Check|Recorded local outcome|
 |---|---|

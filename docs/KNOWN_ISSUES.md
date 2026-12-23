@@ -1,6 +1,6 @@
 # Validation limits
 
-- **Deployment**. Docker image, migration, proxy and restart smoke checks passed locally. No remote CI run, production traffic, host reboot, backup restore or failover test has been verified. The API uses a single scheduler and loopback HTTP.
+- **Deployment**. Docker image, migration, proxy and restart smoke checks passed locally. Hosted CI and static Pages deployment passed on a92cdbc. No production traffic, host reboot, backup restore or failover test has been verified. The API uses a single scheduler and loopback HTTP.
 - **PostgreSQL**. Live schema, plans, read-only adapter, migrations and PostgreSQL-backed API state were tested. PostgreSQL performance evidence uses disposable temporary tables. General PostgreSQL optimization and durable or concurrent PG workload benchmarking remain open.
 - **Concurrency**. Use one service process. The lock, rate limiter and scheduler are process-local. Memory sampling is best effort. The server assumes trusted inputs and an operator-managed storage quota. The service caps report size and job count. It has no UI to archive data. Cache invalidation across service instances, failover and load testing remain open.
 - **SQL**. Only a final redundant AND 1=1 on a narrow SQLite SELECT can be removed. Equivalence covers one snapshot and bindings. Join ordering estimates cardinality for connected inner joins. The index extractor can skip unsupported expressions and query shapes. It is not a complete optimizer.

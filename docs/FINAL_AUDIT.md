@@ -1,6 +1,6 @@
 # Engineering audit · QueryLens 3.0.0.dev0
 
-**Disposition: local development preview.** The audited branch starts at 9ef7317, the public main and v2.2.0 commit at inspection. The existing v1.1.0, v2.0.0, v2.1.0 and v2.2.0 tags remain unchanged. No release or deployment is implied by this report.
+**Disposition: development preview with a public static demo.** The audited branch starts at 9ef7317, the public main and v2.2.0 commit at inspection. The existing v1.1.0, v2.0.0, v2.1.0 and v2.2.0 tags remain unchanged. No release or deployment is implied by this report.
 
 The [requirements matrix](REQUIREMENTS_MATRIX.md) groups the master specification by module. This report supersedes earlier local check counts where a fresh check is recorded. [Raw measurements and reproduction instructions](../results/audit/README.md) are stored separately from the historical studies.
 
@@ -14,11 +14,11 @@ The rebuilt development wheel installed into a clean environment and passed thre
 |PostgreSQL suite|97 passed in 24.86 s on an isolated PostgreSQL 17.12 cluster. [91% coverage](../results/audit/live-coverage.txt), 203 of 2,301 statements missed.|Temporary login and loopback server. No dependency on a production database.|
 |Application state|Alembic upgrade and check, separate application and source databases, SELECT-only schema and parameterized plan, queued SQLite job and report retrieval all passed.|Metadata and workload sources have different roles. PostgreSQL benchmarking is a separate experiment.|
 |Browser|Headless Edge completed login, schema discovery, SQL inspection, synthetic and custom workloads, prediction, verification, export, monitoring and cited evidence. Eight views checked at 375 px.|Automation does not establish screen reader compatibility or broad browser support.|
-|Recruiter demo|All ten recorded studies listed. Profiles, plans, lab, compatible history, export dialog and 390 px width passed.|Static synthetic data only. No remote deployment.|
+|Recruiter demo|All ten recorded studies listed. Profiles, plans, lab, compatible history, export dialog and 390 px width passed.|Static synthetic data only. The API stays private.|
 |Docker|Docker Desktop engine 29.7.2 started. Built the image and executed the CLI in a container. Ran a fresh Compose project with PostgreSQL, migration, API and Nginx over loopback port 8080.|Validated health, unauthorized rejection, login, schema, benchmark, report, negative CREATE and DELETE privilege checks and identical report after API restart. Test containers stopped. Volumes preserved. No host restart, failover, TLS or sustained-load validation.|
 |Code and packages|Ruff passed. Scoped mypy passed on 24 modules. pip check passed. Pinned platform and ML lists had no reported advisory in pip-audit.|Imports skipped for mypy. Direct ML constraints are not the complete transitive environment. Images and native model libraries require separate assessment.|
 |History and security|No Gitleaks findings in 20 pre-upgrade commits. No historical paths matching private database or key extensions. Fixed CI and test credential constants were replaced with random per-run values.|See [security review](SECURITY_REVIEW.md). Automated scanning cannot prove the absence of every secret.|
-|Remote CI|Pending branch push approval.|The existing release and Pages jobs are restricted to tags and main respectively. A branch push should trigger tests only.|
+|Remote CI|[GitHub Actions run 51301259003](https://github.com/sushantkumar31/QueryLens/actions/runs/51301259003) passed on a92cdbc. Six OS and Python combinations, platform and Pages succeeded.|The release job was skipped because this was a main push without a version tag.|
 
 ## What reproduced
 
@@ -65,4 +65,4 @@ A real SmolLM2 135M Q4_K_M model ran locally with two CPU threads using llama.cp
 
 ## Acceptance limits
 
-The [known issues](KNOWN_ISSUES.md) govern deployment. A single trusted operator, local network boundary, one scheduler, small synthetic datasets, limited rewrites and manual model promotion remain explicit assumptions. No general PostgreSQL index recommender, arbitrary SQL sandbox, independent penetration test, high-availability deployment or production workload validation was demonstrated. The next release gate is remote CI after approval, followed by review of failures and unresolved deployment risks.
+The [known issues](KNOWN_ISSUES.md) govern deployment. A single trusted operator, local network boundary, one scheduler, small synthetic datasets, limited rewrites and manual model promotion remain explicit assumptions. No general PostgreSQL index recommender, arbitrary SQL sandbox, independent penetration test, high-availability deployment or production workload validation was demonstrated. Before a production release, validate recovery and workload limits and complete an independent security review.

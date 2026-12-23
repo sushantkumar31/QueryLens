@@ -26,8 +26,8 @@ Statuses describe the scope in each row. A local pass does not certify deploymen
 |18–19|Single laptop|External security review, multi-node scheduling and failover outstanding|deployment|Threat review only|Planned|SECURITY_REVIEW.md, DECISIONS.md|
 |20|Static demo and synthetic viewer|Eight console views, export, charts, plan and prediction|console|Edge smoke at desktop and mobile widths|Tested|scripts/console_smoke.cjs and console*.png|
 |21|Core CI and Pages|Containers, volumes, proxy, role separation and checks|compose.yaml, deployment|Image, grants, job and restart through Nginx passed|Tested|FINAL_AUDIT.md|
-|21|Python OS matrix|Platform CI and PostgreSQL service added|.github/workflows/tests.yml|Remote run needs publication approval|Blocked|FINAL_AUDIT.md|
+|21|Python OS matrix|Platform CI and PostgreSQL service added|.github/workflows/tests.yml|Run 51301259003 on a92cdbc including Pages|Verified|FINAL_AUDIT.md|
 |22|No lifecycle|Local MLflow, digest registry, validation gate, rollback, error and input monitoring|ml.py, ml_training.py, api.py|Refit, corrupt artifacts, drift and rollback|Tested|ML.md, test_ml_platform.py|
 |23–25|60 tests|Broader coverage, CPU-only checks, audit, pressure and limits|tests, requirements-platform.txt|Local validation|Tested|results/coverage.txt, FINAL_AUDIT.md|
 |29–31|v2.2 documentation|Architecture, deployment, API, case study, screenshots, wheel and limitations|docs, README, dist/preview|Local wheel smoke and static build|Tested|FINAL_AUDIT.md|
-|30–31|Stable legacy version|Production acceptance and stable release still pending|docs/KNOWN_ISSUES.md|Remote CI and external checks outstanding|Blocked|PROGRESS.md|
+|30–31|Stable legacy version|Production acceptance and stable release still pending|docs/KNOWN_ISSUES.md|Recovery, production load and external security review outstanding|Blocked|PROGRESS.md|
