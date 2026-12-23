@@ -15,10 +15,12 @@ for screenshot in ("console.png", "console-plan.png", "console-model.png"):
     shutil.copyfile(root / "docs" / screenshot, out / screenshot)
 index = out / "index.html"
 page = index.read_text(encoding="utf8")
-page = page.replace(
-    "QueryLens · SQLite performance", "QueryLens 3.0 preview · Recorded SQLite studies"
-)
-page = page.replace("QueryLens 2.2 · SQLite", "QueryLens 3.0 preview · SQLite")
+title = "QueryLens · SQLite performance"
+for marker in (title, '<div id="content">', "QueryLens 3.0 preview"):
+    if page.count(marker) != 1:
+        raise ValueError(f"Expected one dashboard marker: {marker}")
+page = page.replace(title, "QueryLens 3.0 preview · Recorded SQLite studies")
+
 page = page.replace(
     '<div id="content">',
     """<p class="eyebrow">Console screenshots ·
