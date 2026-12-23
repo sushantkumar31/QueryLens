@@ -4,7 +4,7 @@ QueryLens evaluates whether an index saves enough read time to justify its stora
 
 ## Engineering console · 3.0 development preview
 
-**Verified locally** with 97 passing tests and 91% statement coverage using a live PostgreSQL test source. A Docker Compose smoke test exercised the Nginx proxy, login, job execution and report persistence across an API restart. Hosted CI and production deployment are separate checks.
+**Verified locally** with 97 passing tests and 91% statement coverage using a live PostgreSQL test source. A Docker Compose smoke test exercised the Nginx proxy, login, job execution and report persistence across an API restart. [GitHub Actions run 51301259003](https://github.com/sushantkumar31/QueryLens/actions/runs/51301259003) passed on Windows and Ubuntu and deployed the [read-only demo](https://sushantkumar31.github.io/QueryLens/). The authenticated console runs locally.
 
 [Final audit](docs/FINAL_AUDIT.md) · [Reproduce the measurements](results/audit/README.md) · [Release notes](docs/release-3-preview.md) · [Resume bullets](docs/CASE_STUDY.md#evidence-backed-resume-bullets)
 
@@ -74,13 +74,13 @@ These figures come from one 10,000-order dataset. They use warm statement timing
 
 ## Try it
 
-The **[browser demo](https://sushantkumar31.github.io/QueryLens/)** explores nine recorded studies. Change the budget in [Index lab](https://sushantkumar31.github.io/QueryLens/#Lab), inspect [query plans](https://sushantkumar31.github.io/QueryLens/#Plans), or compare verified studies A and B in [History](https://sushantkumar31.github.io/QueryLens/#History). The lab ranks measured configurations. Changing a filter doesn’t run SQL or verify a new recommendation.
+The **[browser demo](https://sushantkumar31.github.io/QueryLens/)** explores ten recorded studies. Change the budget in [Index lab](https://sushantkumar31.github.io/QueryLens/#Lab), inspect [query plans](https://sushantkumar31.github.io/QueryLens/#Plans), or compare verified studies A and B in [History](https://sushantkumar31.github.io/QueryLens/#History). The lab ranks measured configurations. Changing a filter doesn’t run SQL or verify a new recommendation.
 
 For **fresh benchmarks**, use Python 3.11+ with SQLite 3.35+ in a virtual environment.
 
-Install directly from GitHub with `python -m pip install git+https://github.com/sushantkumar31/QueryLens.git@v2.2.0`, then run `querylens serve`.
+Install the stable 2.2 CLI directly from GitHub with `python -m pip install git+https://github.com/sushantkumar31/QueryLens.git@v2.2.0`, then run `querylens serve`.
 
-Alternatively, from a cloned checkout, run
+For the 3.0 preview, from a cloned checkout, run
 
 ```sh
 python -m pip install .
