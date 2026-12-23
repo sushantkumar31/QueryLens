@@ -12,6 +12,17 @@ dist/
 .ruff_cache/
 results/*/index.html
 results/*/*.csv
+results/audit/*/index.html
+results/audit/*/*.csv
 .coverage
 htmlcov/
+.env
+.env.*
+mlruns/
+*.prof
+*.joblib
+*.pkl
+.querylens/
+.mypy_cache/
+node_modules/
 

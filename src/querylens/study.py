@@ -31,6 +31,7 @@ def study(
     rounds=4,
     max_rows=100000,
     max_frequency=1000000,
+    model_registry=None,
 ):
     if (
         rounds not in range(4, 21, 2)
@@ -75,6 +76,7 @@ def study(
             custom,
             rounds,
             max_rows,
+            model_registry,
         )
         render(folder)
         folder.rename(out)
@@ -120,6 +122,7 @@ def _evaluate(
     custom,
     rounds,
     max_rows,
+    model_registry=None,
 ):
     ops = custom or workload(profile)
     with closing(readonly(path)) as db:
@@ -169,8 +172,15 @@ def _evaluate(
         ["custom"] if custom else (["mixed", "read", "write"] if suite else [profile])
     )
     results, workloads = {}, {}
+    predictive = {}
     for p in profiles:
         current = custom or workload(p)
+        if model_registry:
+            from .predictive import shortlist
+
+            predictive[p] = shortlist(
+                lab, current, extracted, counts, model_registry, budget, max_write, rounds
+            )
         workloads[p] = [asdict(op) for op in current]
         results[p] = evaluate(
             lab, current, budget, max_write, exhaustive, extracted=extracted
@@ -204,5 +214,7 @@ def _evaluate(
         "trials": list(lab.cache.values()),
         "ddl": [idx.ddl() for idx in pool],
     }
+    if predictive:
+        data["predictive"] = predictive
     (out / "results.json").write_text(json.dumps(data, indent=2), encoding="utf8")
     return data

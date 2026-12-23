@@ -1,0 +1,2845 @@
+{
+  "workers": 4,
+  "repeats": 100,
+  "warmup": 3,
+  "seed": 42,
+  "write_pct": 50,
+  "durable": true,
+  "journal": "WAL",
+  "synchronous": "FULL",
+  "sqlite": "3.49.1",
+  "python": "3.12.10",
+  "system": "Windows",
+  "dataset": [
+    42,
+    "uniform",
+    10000
+  ],
+  "read_ms": {
+    "n": 197,
+    "min": 0.0035,
+    "max": 0.1158,
+    "mean": 0.008046192893401015,
+    "median": 0.0068,
+    "stdev": 0.009318817270981829,
+    "p95": 0.0127,
+    "p99": 0.0598
+  },
+  "write_ms": {
+    "n": 203,
+    "min": 0.2286,
+    "max": 84.9977,
+    "mean": 1.101844827586207,
+    "median": 0.2709,
+    "stdev": 7.236375947467043,
+    "p95": 0.5141,
+    "p99": 23.5174
+  },
+  "throughput_ops_sec": 3993.578326318111,
+  "measured_seconds": 0.1001607999933185,
+  "experiment_seconds": 0.132717300002696,
+  "cpu_pct": 15.599915337180121,
+  "sampled_peak_rss_bytes": 43569152,
+  "raw": [
+    {
+      "worker": 0,
+      "iteration": 0,
+      "order_id": 1677,
+      "write": false,
+      "ms": 0.1158
+    },
+    {
+      "worker": 0,
+      "iteration": 1,
+      "order_id": 8933,
+      "write": true,
+      "ms": 84.9977
+    },
+    {
+      "worker": 0,
+      "iteration": 2,
+      "order_id": 9673,
+      "write": false,
+      "ms": 0.0297
+    },
+    {
+      "worker": 0,
+      "iteration": 3,
+      "order_id": 521,
+      "write": true,
+      "ms": 0.6007
+    },
+    {
+      "worker": 0,
+      "iteration": 4,
+      "order_id": 1533,
+      "write": true,
+      "ms": 0.5079
+    },
+    {
+      "worker": 0,
+      "iteration": 5,
+      "order_id": 3809,
+      "write": false,
+      "ms": 0.0136
+    },
+    {
+      "worker": 0,
+      "iteration": 6,
+      "order_id": 9861,
+      "write": true,
+      "ms": 0.5141
+    },
+    {
+      "worker": 0,
+      "iteration": 7,
+      "order_id": 9193,
+      "write": true,
+      "ms": 0.4778
+    },
+    {
+      "worker": 0,
+      "iteration": 8,
+      "order_id": 8929,
+      "write": false,
+      "ms": 0.0049
+    },
+    {
+      "worker": 0,
+      "iteration": 9,
+      "order_id": 3609,
+      "write": false,
+      "ms": 0.0092
+    },
+    {
+      "worker": 0,
+      "iteration": 10,
+      "order_id": 9653,
+      "write": true,
+      "ms": 0.3027
+    },
+    {
+      "worker": 0,
+      "iteration": 11,
+      "order_id": 105,
+      "write": false,
+      "ms": 0.0093
+    },
+    {
+      "worker": 0,
+      "iteration": 12,
+      "order_id": 2613,
+      "write": false,
+      "ms": 0.0069
+    },
+    {
+      "worker": 0,
+      "iteration": 13,
+      "order_id": 6925,
+      "write": true,
+      "ms": 0.2753
+    },
+    {
+      "worker": 0,
+      "iteration": 14,
+      "order_id": 4553,
+      "write": true,
+      "ms": 0.2715
+    },
+    {
+      "worker": 0,
+      "iteration": 15,
+      "order_id": 3525,
+      "write": false,
+      "ms": 0.0081
+    },
+    {
+      "worker": 0,
+      "iteration": 16,
+      "order_id": 5513,
+      "write": true,
+      "ms": 0.2566
+    },
+    {
+      "worker": 0,
+      "iteration": 17,
+      "order_id": 1517,
+      "write": true,
+      "ms": 0.259
+    },
+    {
+      "worker": 0,
+      "iteration": 18,
+      "order_id": 1585,
+      "write": true,
+      "ms": 0.2657
+    },
+    {
+      "worker": 0,
+      "iteration": 19,
+      "order_id": 5633,
+      "write": false,
+      "ms": 0.0088
+    },
+    {
+      "worker": 0,
+      "iteration": 20,
+      "order_id": 4333,
+      "write": true,
+      "ms": 0.2616
+    },
+    {
+      "worker": 0,
+      "iteration": 21,
+      "order_id": 7525,
+      "write": false,
+      "ms": 0.0116
+    },
+    {
+      "worker": 0,
+      "iteration": 22,
+      "order_id": 2045,
+      "write": true,
+      "ms": 0.2909
+    },
+    {
+      "worker": 0,
+      "iteration": 23,
+      "order_id": 1289,
+      "write": false,
+      "ms": 0.0086
+    },
+    {
+      "worker": 0,
+      "iteration": 24,
+      "order_id": 4801,
+      "write": false,
+      "ms": 0.0097
+    },
+    {
+      "worker": 0,
+      "iteration": 25,
+      "order_id": 5925,
+      "write": false,
+      "ms": 0.0068
+    },
+    {
+      "worker": 0,
+      "iteration": 26,
+      "order_id": 3149,
+      "write": false,
+      "ms": 0.006
+    },
+    {
+      "worker": 0,
+      "iteration": 27,
+      "order_id": 1137,
+      "write": true,
+      "ms": 0.2648
+    },
+    {
+      "worker": 0,
+      "iteration": 28,
+      "order_id": 3733,
+      "write": false,
+      "ms": 0.0043
+    },
+    {
+      "worker": 0,
+      "iteration": 29,
+      "order_id": 4741,
+      "write": true,
+      "ms": 0.443
+    },
+    {
+      "worker": 0,
+      "iteration": 30,
+      "order_id": 3813,
+      "write": true,
+      "ms": 0.2806
+    },
+    {
+      "worker": 0,
+      "iteration": 31,
+      "order_id": 6225,
+      "write": true,
+      "ms": 0.262
+    },
+    {
+      "worker": 0,
+      "iteration": 32,
+      "order_id": 7429,
+      "write": false,
+      "ms": 0.0083
+    },
+    {
+      "worker": 0,
+      "iteration": 33,
+      "order_id": 5977,
+      "write": true,
+      "ms": 0.3003
+    },
+    {
+      "worker": 0,
+      "iteration": 34,
+      "order_id": 6065,
+      "write": true,
+      "ms": 0.2807
+    },
+    {
+      "worker": 0,
+      "iteration": 35,
+      "order_id": 3433,
+      "write": false,
+      "ms": 0.009
+    },
+    {
+      "worker": 0,
+      "iteration": 36,
+      "order_id": 4373,
+      "write": false,
+      "ms": 0.0041
+    },
+    {
+      "worker": 0,
+      "iteration": 37,
+      "order_id": 1169,
+      "write": false,
+      "ms": 0.0039
+    },
+    {
+      "worker": 0,
+      "iteration": 38,
+      "order_id": 2801,
+      "write": false,
+      "ms": 0.0065
+    },
+    {
+      "worker": 0,
+      "iteration": 39,
+      "order_id": 4009,
+      "write": true,
+      "ms": 0.2642
+    },
+    {
+      "worker": 0,
+      "iteration": 40,
+      "order_id": 7573,
+      "write": true,
+      "ms": 0.2583
+    },
+    {
+      "worker": 0,
+      "iteration": 41,
+      "order_id": 4421,
+      "write": false,
+      "ms": 0.0042
+    },
+    {
+      "worker": 0,
+      "iteration": 42,
+      "order_id": 9125,
+      "write": true,
+      "ms": 0.278
+    },
+    {
+      "worker": 0,
+      "iteration": 43,
+      "order_id": 5313,
+      "write": false,
+      "ms": 0.0085
+    },
+    {
+      "worker": 0,
+      "iteration": 44,
+      "order_id": 917,
+      "write": true,
+      "ms": 0.2535
+    },
+    {
+      "worker": 0,
+      "iteration": 45,
+      "order_id": 525,
+      "write": true,
+      "ms": 0.2733
+    },
+    {
+      "worker": 0,
+      "iteration": 46,
+      "order_id": 6573,
+      "write": true,
+      "ms": 0.2971
+    },
+    {
+      "worker": 0,
+      "iteration": 47,
+      "order_id": 1085,
+      "write": true,
+      "ms": 0.2702
+    },
+    {
+      "worker": 0,
+      "iteration": 48,
+      "order_id": 9293,
+      "write": false,
+      "ms": 0.0097
+    },
+    {
+      "worker": 0,
+      "iteration": 49,
+      "order_id": 5153,
+      "write": true,
+      "ms": 0.3284
+    },
+    {
+      "worker": 0,
+      "iteration": 50,
+      "order_id": 8177,
+      "write": false,
+      "ms": 0.0095
+    },
+    {
+      "worker": 0,
+      "iteration": 51,
+      "order_id": 7517,
+      "write": true,
+      "ms": 0.2581
+    },
+    {
+      "worker": 0,
+      "iteration": 52,
+      "order_id": 4337,
+      "write": true,
+      "ms": 0.2909
+    },
+    {
+      "worker": 0,
+      "iteration": 53,
+      "order_id": 4041,
+      "write": false,
+      "ms": 0.0095
+    },
+    {
+      "worker": 0,
+      "iteration": 54,
+      "order_id": 9197,
+      "write": false,
+      "ms": 0.0042
+    },
+    {
+      "worker": 0,
+      "iteration": 55,
+      "order_id": 4305,
+      "write": false,
+      "ms": 0.0036
+    },
+    {
+      "worker": 0,
+      "iteration": 56,
+      "order_id": 9577,
+      "write": false,
+      "ms": 0.0038
+    },
+    {
+      "worker": 0,
+      "iteration": 57,
+      "order_id": 9561,
+      "write": false,
+      "ms": 0.0035
+    },
+    {
+      "worker": 0,
+      "iteration": 58,
+      "order_id": 5929,
+      "write": true,
+      "ms": 0.2622
+    },
+    {
+      "worker": 0,
+      "iteration": 59,
+      "order_id": 2265,
+      "write": false,
+      "ms": 0.0089
+    },
+    {
+      "worker": 0,
+      "iteration": 60,
+      "order_id": 8085,
+      "write": true,
+      "ms": 0.2628
+    },
+    {
+      "worker": 0,
+      "iteration": 61,
+      "order_id": 769,
+      "write": true,
+      "ms": 0.2447
+    },
+    {
+      "worker": 0,
+      "iteration": 62,
+      "order_id": 2505,
+      "write": false,
+      "ms": 0.0044
+    },
+    {
+      "worker": 0,
+      "iteration": 63,
+      "order_id": 2621,
+      "write": false,
+      "ms": 0.0036
+    },
+    {
+      "worker": 0,
+      "iteration": 64,
+      "order_id": 6917,
+      "write": false,
+      "ms": 0.0083
+    },
+    {
+      "worker": 0,
+      "iteration": 65,
+      "order_id": 1041,
+      "write": true,
+      "ms": 0.2436
+    },
+    {
+      "worker": 0,
+      "iteration": 66,
+      "order_id": 6253,
+      "write": false,
+      "ms": 0.0075
+    },
+    {
+      "worker": 0,
+      "iteration": 67,
+      "order_id": 7669,
+      "write": false,
+      "ms": 0.0081
+    },
+    {
+      "worker": 0,
+      "iteration": 68,
+      "order_id": 4117,
+      "write": false,
+      "ms": 0.0038
+    },
+    {
+      "worker": 0,
+      "iteration": 69,
+      "order_id": 189,
+      "write": false,
+      "ms": 0.0063
+    },
+    {
+      "worker": 0,
+      "iteration": 70,
+      "order_id": 1877,
+      "write": false,
+      "ms": 0.0065
+    },
+    {
+      "worker": 0,
+      "iteration": 71,
+      "order_id": 8797,
+      "write": false,
+      "ms": 0.0073
+    },
+    {
+      "worker": 0,
+      "iteration": 72,
+      "order_id": 4369,
+      "write": false,
+      "ms": 0.0037
+    },
+    {
+      "worker": 0,
+      "iteration": 73,
+      "order_id": 5573,
+      "write": true,
+      "ms": 0.3102
+    },
+    {
+      "worker": 0,
+      "iteration": 74,
+      "order_id": 4809,
+      "write": false,
+      "ms": 0.0043
+    },
+    {
+      "worker": 0,
+      "iteration": 75,
+      "order_id": 2589,
+      "write": false,
+      "ms": 0.0039
+    },
+    {
+      "worker": 0,
+      "iteration": 76,
+      "order_id": 53,
+      "write": false,
+      "ms": 0.0042
+    },
+    {
+      "worker": 0,
+      "iteration": 77,
+      "order_id": 4313,
+      "write": false,
+      "ms": 0.0038
+    },
+    {
+      "worker": 0,
+      "iteration": 78,
+      "order_id": 2925,
+      "write": false,
+      "ms": 0.011
+    },
+    {
+      "worker": 0,
+      "iteration": 79,
+      "order_id": 1741,
+      "write": false,
+      "ms": 0.0062
+    },
+    {
+      "worker": 0,
+      "iteration": 80,
+      "order_id": 4889,
+      "write": false,
+      "ms": 0.0061
+    },
+    {
+      "worker": 0,
+      "iteration": 81,
+      "order_id": 8317,
+      "write": false,
+      "ms": 0.0064
+    },
+    {
+      "worker": 0,
+      "iteration": 82,
+      "order_id": 3257,
+      "write": true,
+      "ms": 0.2542
+    },
+    {
+      "worker": 0,
+      "iteration": 83,
+      "order_id": 6125,
+      "write": false,
+      "ms": 0.0042
+    },
+    {
+      "worker": 0,
+      "iteration": 84,
+      "order_id": 2645,
+      "write": false,
+      "ms": 0.0081
+    },
+    {
+      "worker": 0,
+      "iteration": 85,
+      "order_id": 8689,
+      "write": true,
+      "ms": 0.3452
+    },
+    {
+      "worker": 0,
+      "iteration": 86,
+      "order_id": 9813,
+      "write": true,
+      "ms": 0.4725
+    },
+    {
+      "worker": 0,
+      "iteration": 87,
+      "order_id": 8005,
+      "write": true,
+      "ms": 0.2888
+    },
+    {
+      "worker": 0,
+      "iteration": 88,
+      "order_id": 1833,
+      "write": true,
+      "ms": 0.2617
+    },
+    {
+      "worker": 0,
+      "iteration": 89,
+      "order_id": 5037,
+      "write": true,
+      "ms": 0.2687
+    },
+    {
+      "worker": 0,
+      "iteration": 90,
+      "order_id": 949,
+      "write": true,
+      "ms": 0.2536
+    },
+    {
+      "worker": 0,
+      "iteration": 91,
+      "order_id": 9293,
+      "write": true,
+      "ms": 0.2504
+    },
+    {
+      "worker": 0,
+      "iteration": 92,
+      "order_id": 1401,
+      "write": false,
+      "ms": 0.0044
+    },
+    {
+      "worker": 0,
+      "iteration": 93,
+      "order_id": 7961,
+      "write": true,
+      "ms": 0.2474
+    },
+    {
+      "worker": 0,
+      "iteration": 94,
+      "order_id": 8725,
+      "write": false,
+      "ms": 0.0049
+    },
+    {
+      "worker": 0,
+      "iteration": 95,
+      "order_id": 2061,
+      "write": true,
+      "ms": 0.2456
+    },
+    {
+      "worker": 0,
+      "iteration": 96,
+      "order_id": 7785,
+      "write": false,
+      "ms": 0.0084
+    },
+    {
+      "worker": 0,
+      "iteration": 97,
+      "order_id": 2705,
+      "write": true,
+      "ms": 0.2461
+    },
+    {
+      "worker": 0,
+      "iteration": 98,
+      "order_id": 8645,
+      "write": false,
+      "ms": 0.0039
+    },
+    {
+      "worker": 0,
+      "iteration": 99,
+      "order_id": 6933,
+      "write": true,
+      "ms": 0.3103
+    },
+    {
+      "worker": 1,
+      "iteration": 0,
+      "order_id": 1578,
+      "write": false,
+      "ms": 0.0598
+    },
+    {
+      "worker": 1,
+      "iteration": 1,
+      "order_id": 9810,
+      "write": false,
+      "ms": 0.0352
+    },
+    {
+      "worker": 1,
+      "iteration": 2,
+      "order_id": 9978,
+      "write": true,
+      "ms": 55.0119
+    },
+    {
+      "worker": 1,
+      "iteration": 3,
+      "order_id": 8422,
+      "write": false,
+      "ms": 0.0158
+    },
+    {
+      "worker": 1,
+      "iteration": 4,
+      "order_id": 9446,
+      "write": true,
+      "ms": 0.3735
+    },
+    {
+      "worker": 1,
+      "iteration": 5,
+      "order_id": 8962,
+      "write": false,
+      "ms": 0.0105
+    },
+    {
+      "worker": 1,
+      "iteration": 6,
+      "order_id": 7110,
+      "write": false,
+      "ms": 0.0076
+    },
+    {
+      "worker": 1,
+      "iteration": 7,
+      "order_id": 2886,
+      "write": true,
+      "ms": 0.3038
+    },
+    {
+      "worker": 1,
+      "iteration": 8,
+      "order_id": 1758,
+      "write": true,
+      "ms": 0.3065
+    },
+    {
+      "worker": 1,
+      "iteration": 9,
+      "order_id": 6158,
+      "write": true,
+      "ms": 0.2707
+    },
+    {
+      "worker": 1,
+      "iteration": 10,
+      "order_id": 1570,
+      "write": true,
+      "ms": 0.4524
+    },
+    {
+      "worker": 1,
+      "iteration": 11,
+      "order_id": 8394,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 1,
+      "iteration": 12,
+      "order_id": 2110,
+      "write": false,
+      "ms": 0.0105
+    },
+    {
+      "worker": 1,
+      "iteration": 13,
+      "order_id": 6338,
+      "write": false,
+      "ms": 0.0076
+    },
+    {
+      "worker": 1,
+      "iteration": 14,
+      "order_id": 8302,
+      "write": true,
+      "ms": 0.2815
+    },
+    {
+      "worker": 1,
+      "iteration": 15,
+      "order_id": 9422,
+      "write": true,
+      "ms": 0.2669
+    },
+    {
+      "worker": 1,
+      "iteration": 16,
+      "order_id": 6174,
+      "write": true,
+      "ms": 0.2651
+    },
+    {
+      "worker": 1,
+      "iteration": 17,
+      "order_id": 802,
+      "write": false,
+      "ms": 0.0108
+    },
+    {
+      "worker": 1,
+      "iteration": 18,
+      "order_id": 1002,
+      "write": true,
+      "ms": 0.3249
+    },
+    {
+      "worker": 1,
+      "iteration": 19,
+      "order_id": 1006,
+      "write": true,
+      "ms": 0.2525
+    },
+    {
+      "worker": 1,
+      "iteration": 20,
+      "order_id": 4854,
+      "write": true,
+      "ms": 0.2577
+    },
+    {
+      "worker": 1,
+      "iteration": 21,
+      "order_id": 1262,
+      "write": false,
+      "ms": 0.0091
+    },
+    {
+      "worker": 1,
+      "iteration": 22,
+      "order_id": 1690,
+      "write": false,
+      "ms": 0.0043
+    },
+    {
+      "worker": 1,
+      "iteration": 23,
+      "order_id": 1002,
+      "write": true,
+      "ms": 0.2495
+    },
+    {
+      "worker": 1,
+      "iteration": 24,
+      "order_id": 7494,
+      "write": false,
+      "ms": 0.0109
+    },
+    {
+      "worker": 1,
+      "iteration": 25,
+      "order_id": 5426,
+      "write": true,
+      "ms": 0.262
+    },
+    {
+      "worker": 1,
+      "iteration": 26,
+      "order_id": 8666,
+      "write": false,
+      "ms": 0.0118
+    },
+    {
+      "worker": 1,
+      "iteration": 27,
+      "order_id": 7190,
+      "write": true,
+      "ms": 0.2816
+    },
+    {
+      "worker": 1,
+      "iteration": 28,
+      "order_id": 2070,
+      "write": true,
+      "ms": 0.266
+    },
+    {
+      "worker": 1,
+      "iteration": 29,
+      "order_id": 5234,
+      "write": true,
+      "ms": 0.259
+    },
+    {
+      "worker": 1,
+      "iteration": 30,
+      "order_id": 9690,
+      "write": true,
+      "ms": 0.2602
+    },
+    {
+      "worker": 1,
+      "iteration": 31,
+      "order_id": 6030,
+      "write": false,
+      "ms": 0.0092
+    },
+    {
+      "worker": 1,
+      "iteration": 32,
+      "order_id": 3046,
+      "write": false,
+      "ms": 0.0071
+    },
+    {
+      "worker": 1,
+      "iteration": 33,
+      "order_id": 9902,
+      "write": true,
+      "ms": 0.2631
+    },
+    {
+      "worker": 1,
+      "iteration": 34,
+      "order_id": 9042,
+      "write": false,
+      "ms": 0.0084
+    },
+    {
+      "worker": 1,
+      "iteration": 35,
+      "order_id": 1858,
+      "write": true,
+      "ms": 0.2654
+    },
+    {
+      "worker": 1,
+      "iteration": 36,
+      "order_id": 8110,
+      "write": false,
+      "ms": 0.0084
+    },
+    {
+      "worker": 1,
+      "iteration": 37,
+      "order_id": 5922,
+      "write": false,
+      "ms": 0.0063
+    },
+    {
+      "worker": 1,
+      "iteration": 38,
+      "order_id": 7110,
+      "write": true,
+      "ms": 0.2439
+    },
+    {
+      "worker": 1,
+      "iteration": 39,
+      "order_id": 7750,
+      "write": false,
+      "ms": 0.0093
+    },
+    {
+      "worker": 1,
+      "iteration": 40,
+      "order_id": 9862,
+      "write": false,
+      "ms": 0.0042
+    },
+    {
+      "worker": 1,
+      "iteration": 41,
+      "order_id": 1370,
+      "write": true,
+      "ms": 0.253
+    },
+    {
+      "worker": 1,
+      "iteration": 42,
+      "order_id": 2082,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 1,
+      "iteration": 43,
+      "order_id": 1414,
+      "write": false,
+      "ms": 0.0077
+    },
+    {
+      "worker": 1,
+      "iteration": 44,
+      "order_id": 2526,
+      "write": false,
+      "ms": 0.0066
+    },
+    {
+      "worker": 1,
+      "iteration": 45,
+      "order_id": 5038,
+      "write": true,
+      "ms": 0.2583
+    },
+    {
+      "worker": 1,
+      "iteration": 46,
+      "order_id": 8770,
+      "write": false,
+      "ms": 0.0091
+    },
+    {
+      "worker": 1,
+      "iteration": 47,
+      "order_id": 7258,
+      "write": false,
+      "ms": 0.0073
+    },
+    {
+      "worker": 1,
+      "iteration": 48,
+      "order_id": 622,
+      "write": true,
+      "ms": 0.2567
+    },
+    {
+      "worker": 1,
+      "iteration": 49,
+      "order_id": 42,
+      "write": true,
+      "ms": 0.3736
+    },
+    {
+      "worker": 1,
+      "iteration": 50,
+      "order_id": 2038,
+      "write": true,
+      "ms": 0.2887
+    },
+    {
+      "worker": 1,
+      "iteration": 51,
+      "order_id": 278,
+      "write": false,
+      "ms": 0.0096
+    },
+    {
+      "worker": 1,
+      "iteration": 52,
+      "order_id": 5530,
+      "write": true,
+      "ms": 0.2402
+    },
+    {
+      "worker": 1,
+      "iteration": 53,
+      "order_id": 8722,
+      "write": false,
+      "ms": 0.0044
+    },
+    {
+      "worker": 1,
+      "iteration": 54,
+      "order_id": 4242,
+      "write": false,
+      "ms": 0.0095
+    },
+    {
+      "worker": 1,
+      "iteration": 55,
+      "order_id": 7474,
+      "write": true,
+      "ms": 0.2502
+    },
+    {
+      "worker": 1,
+      "iteration": 56,
+      "order_id": 6318,
+      "write": true,
+      "ms": 0.2851
+    },
+    {
+      "worker": 1,
+      "iteration": 57,
+      "order_id": 546,
+      "write": true,
+      "ms": 0.3388
+    },
+    {
+      "worker": 1,
+      "iteration": 58,
+      "order_id": 3378,
+      "write": false,
+      "ms": 0.0107
+    },
+    {
+      "worker": 1,
+      "iteration": 59,
+      "order_id": 6630,
+      "write": true,
+      "ms": 0.292
+    },
+    {
+      "worker": 1,
+      "iteration": 60,
+      "order_id": 9430,
+      "write": false,
+      "ms": 0.005
+    },
+    {
+      "worker": 1,
+      "iteration": 61,
+      "order_id": 4266,
+      "write": false,
+      "ms": 0.0044
+    },
+    {
+      "worker": 1,
+      "iteration": 62,
+      "order_id": 9606,
+      "write": false,
+      "ms": 0.008
+    },
+    {
+      "worker": 1,
+      "iteration": 63,
+      "order_id": 5362,
+      "write": false,
+      "ms": 0.0077
+    },
+    {
+      "worker": 1,
+      "iteration": 64,
+      "order_id": 5686,
+      "write": true,
+      "ms": 0.2677
+    },
+    {
+      "worker": 1,
+      "iteration": 65,
+      "order_id": 3046,
+      "write": false,
+      "ms": 0.0047
+    },
+    {
+      "worker": 1,
+      "iteration": 66,
+      "order_id": 2914,
+      "write": true,
+      "ms": 0.2894
+    },
+    {
+      "worker": 1,
+      "iteration": 67,
+      "order_id": 838,
+      "write": false,
+      "ms": 0.0086
+    },
+    {
+      "worker": 1,
+      "iteration": 68,
+      "order_id": 3826,
+      "write": true,
+      "ms": 0.2598
+    },
+    {
+      "worker": 1,
+      "iteration": 69,
+      "order_id": 3638,
+      "write": true,
+      "ms": 0.3266
+    },
+    {
+      "worker": 1,
+      "iteration": 70,
+      "order_id": 3078,
+      "write": false,
+      "ms": 0.009
+    },
+    {
+      "worker": 1,
+      "iteration": 71,
+      "order_id": 3546,
+      "write": true,
+      "ms": 0.2478
+    },
+    {
+      "worker": 1,
+      "iteration": 72,
+      "order_id": 6374,
+      "write": true,
+      "ms": 0.2491
+    },
+    {
+      "worker": 1,
+      "iteration": 73,
+      "order_id": 994,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 1,
+      "iteration": 74,
+      "order_id": 8214,
+      "write": true,
+      "ms": 0.2286
+    },
+    {
+      "worker": 1,
+      "iteration": 75,
+      "order_id": 1574,
+      "write": true,
+      "ms": 0.2562
+    },
+    {
+      "worker": 1,
+      "iteration": 76,
+      "order_id": 390,
+      "write": false,
+      "ms": 0.0089
+    },
+    {
+      "worker": 1,
+      "iteration": 77,
+      "order_id": 8370,
+      "write": false,
+      "ms": 0.0042
+    },
+    {
+      "worker": 1,
+      "iteration": 78,
+      "order_id": 8282,
+      "write": true,
+      "ms": 0.25
+    },
+    {
+      "worker": 1,
+      "iteration": 79,
+      "order_id": 9486,
+      "write": true,
+      "ms": 0.2744
+    },
+    {
+      "worker": 1,
+      "iteration": 80,
+      "order_id": 4318,
+      "write": true,
+      "ms": 0.3448
+    },
+    {
+      "worker": 1,
+      "iteration": 81,
+      "order_id": 2130,
+      "write": false,
+      "ms": 0.0054
+    },
+    {
+      "worker": 1,
+      "iteration": 82,
+      "order_id": 6406,
+      "write": true,
+      "ms": 0.2681
+    },
+    {
+      "worker": 1,
+      "iteration": 83,
+      "order_id": 4082,
+      "write": true,
+      "ms": 0.2519
+    },
+    {
+      "worker": 1,
+      "iteration": 84,
+      "order_id": 1778,
+      "write": false,
+      "ms": 0.0045
+    },
+    {
+      "worker": 1,
+      "iteration": 85,
+      "order_id": 3598,
+      "write": true,
+      "ms": 0.2505
+    },
+    {
+      "worker": 1,
+      "iteration": 86,
+      "order_id": 9278,
+      "write": false,
+      "ms": 0.0085
+    },
+    {
+      "worker": 1,
+      "iteration": 87,
+      "order_id": 6806,
+      "write": true,
+      "ms": 0.2709
+    },
+    {
+      "worker": 1,
+      "iteration": 88,
+      "order_id": 6174,
+      "write": false,
+      "ms": 0.0042
+    },
+    {
+      "worker": 1,
+      "iteration": 89,
+      "order_id": 1730,
+      "write": true,
+      "ms": 0.6583
+    },
+    {
+      "worker": 1,
+      "iteration": 90,
+      "order_id": 3062,
+      "write": true,
+      "ms": 0.2611
+    },
+    {
+      "worker": 1,
+      "iteration": 91,
+      "order_id": 1906,
+      "write": true,
+      "ms": 0.2469
+    },
+    {
+      "worker": 1,
+      "iteration": 92,
+      "order_id": 5122,
+      "write": true,
+      "ms": 0.2515
+    },
+    {
+      "worker": 1,
+      "iteration": 93,
+      "order_id": 8818,
+      "write": true,
+      "ms": 0.2605
+    },
+    {
+      "worker": 1,
+      "iteration": 94,
+      "order_id": 8862,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 1,
+      "iteration": 95,
+      "order_id": 2482,
+      "write": false,
+      "ms": 0.0109
+    },
+    {
+      "worker": 1,
+      "iteration": 96,
+      "order_id": 3974,
+      "write": true,
+      "ms": 0.2644
+    },
+    {
+      "worker": 1,
+      "iteration": 97,
+      "order_id": 3874,
+      "write": true,
+      "ms": 0.2411
+    },
+    {
+      "worker": 1,
+      "iteration": 98,
+      "order_id": 1486,
+      "write": true,
+      "ms": 0.2429
+    },
+    {
+      "worker": 1,
+      "iteration": 99,
+      "order_id": 7846,
+      "write": false,
+      "ms": 0.0091
+    },
+    {
+      "worker": 2,
+      "iteration": 0,
+      "order_id": 6219,
+      "write": true,
+      "ms": 1.2879
+    },
+    {
+      "worker": 2,
+      "iteration": 1,
+      "order_id": 4747,
+      "write": true,
+      "ms": 0.3304
+    },
+    {
+      "worker": 2,
+      "iteration": 2,
+      "order_id": 3683,
+      "write": true,
+      "ms": 0.2756
+    },
+    {
+      "worker": 2,
+      "iteration": 3,
+      "order_id": 9319,
+      "write": true,
+      "ms": 0.2705
+    },
+    {
+      "worker": 2,
+      "iteration": 4,
+      "order_id": 1643,
+      "write": true,
+      "ms": 0.2566
+    },
+    {
+      "worker": 2,
+      "iteration": 5,
+      "order_id": 8419,
+      "write": false,
+      "ms": 0.0093
+    },
+    {
+      "worker": 2,
+      "iteration": 6,
+      "order_id": 4967,
+      "write": false,
+      "ms": 0.0067
+    },
+    {
+      "worker": 2,
+      "iteration": 7,
+      "order_id": 6203,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 2,
+      "iteration": 8,
+      "order_id": 6639,
+      "write": false,
+      "ms": 0.0064
+    },
+    {
+      "worker": 2,
+      "iteration": 9,
+      "order_id": 5343,
+      "write": true,
+      "ms": 0.256
+    },
+    {
+      "worker": 2,
+      "iteration": 10,
+      "order_id": 1207,
+      "write": true,
+      "ms": 0.3485
+    },
+    {
+      "worker": 2,
+      "iteration": 11,
+      "order_id": 4635,
+      "write": false,
+      "ms": 0.0074
+    },
+    {
+      "worker": 2,
+      "iteration": 12,
+      "order_id": 2607,
+      "write": true,
+      "ms": 0.3523
+    },
+    {
+      "worker": 2,
+      "iteration": 13,
+      "order_id": 8375,
+      "write": true,
+      "ms": 0.3527
+    },
+    {
+      "worker": 2,
+      "iteration": 14,
+      "order_id": 9643,
+      "write": true,
+      "ms": 0.3134
+    },
+    {
+      "worker": 2,
+      "iteration": 15,
+      "order_id": 4423,
+      "write": true,
+      "ms": 0.3221
+    },
+    {
+      "worker": 2,
+      "iteration": 16,
+      "order_id": 1767,
+      "write": false,
+      "ms": 0.0075
+    },
+    {
+      "worker": 2,
+      "iteration": 17,
+      "order_id": 4747,
+      "write": true,
+      "ms": 0.3008
+    },
+    {
+      "worker": 2,
+      "iteration": 18,
+      "order_id": 5647,
+      "write": true,
+      "ms": 0.2921
+    },
+    {
+      "worker": 2,
+      "iteration": 19,
+      "order_id": 1571,
+      "write": false,
+      "ms": 0.0048
+    },
+    {
+      "worker": 2,
+      "iteration": 20,
+      "order_id": 7803,
+      "write": true,
+      "ms": 0.302
+    },
+    {
+      "worker": 2,
+      "iteration": 21,
+      "order_id": 3091,
+      "write": true,
+      "ms": 0.7971
+    },
+    {
+      "worker": 2,
+      "iteration": 22,
+      "order_id": 4235,
+      "write": false,
+      "ms": 0.0083
+    },
+    {
+      "worker": 2,
+      "iteration": 23,
+      "order_id": 4063,
+      "write": false,
+      "ms": 0.0058
+    },
+    {
+      "worker": 2,
+      "iteration": 24,
+      "order_id": 807,
+      "write": true,
+      "ms": 0.4088
+    },
+    {
+      "worker": 2,
+      "iteration": 25,
+      "order_id": 7151,
+      "write": false,
+      "ms": 0.01
+    },
+    {
+      "worker": 2,
+      "iteration": 26,
+      "order_id": 619,
+      "write": false,
+      "ms": 0.0069
+    },
+    {
+      "worker": 2,
+      "iteration": 27,
+      "order_id": 5387,
+      "write": true,
+      "ms": 0.5347
+    },
+    {
+      "worker": 2,
+      "iteration": 28,
+      "order_id": 7715,
+      "write": false,
+      "ms": 0.0118
+    },
+    {
+      "worker": 2,
+      "iteration": 29,
+      "order_id": 7435,
+      "write": false,
+      "ms": 0.0071
+    },
+    {
+      "worker": 2,
+      "iteration": 30,
+      "order_id": 8859,
+      "write": true,
+      "ms": 0.2871
+    },
+    {
+      "worker": 2,
+      "iteration": 31,
+      "order_id": 3823,
+      "write": false,
+      "ms": 0.009
+    },
+    {
+      "worker": 2,
+      "iteration": 32,
+      "order_id": 7467,
+      "write": false,
+      "ms": 0.0042
+    },
+    {
+      "worker": 2,
+      "iteration": 33,
+      "order_id": 5667,
+      "write": false,
+      "ms": 0.0064
+    },
+    {
+      "worker": 2,
+      "iteration": 34,
+      "order_id": 715,
+      "write": true,
+      "ms": 0.2648
+    },
+    {
+      "worker": 2,
+      "iteration": 35,
+      "order_id": 2579,
+      "write": true,
+      "ms": 0.2609
+    },
+    {
+      "worker": 2,
+      "iteration": 36,
+      "order_id": 3659,
+      "write": true,
+      "ms": 0.2547
+    },
+    {
+      "worker": 2,
+      "iteration": 37,
+      "order_id": 9503,
+      "write": false,
+      "ms": 0.0084
+    },
+    {
+      "worker": 2,
+      "iteration": 38,
+      "order_id": 9895,
+      "write": false,
+      "ms": 0.0066
+    },
+    {
+      "worker": 2,
+      "iteration": 39,
+      "order_id": 9111,
+      "write": false,
+      "ms": 0.0066
+    },
+    {
+      "worker": 2,
+      "iteration": 40,
+      "order_id": 4615,
+      "write": true,
+      "ms": 0.2564
+    },
+    {
+      "worker": 2,
+      "iteration": 41,
+      "order_id": 9235,
+      "write": true,
+      "ms": 0.2626
+    },
+    {
+      "worker": 2,
+      "iteration": 42,
+      "order_id": 6627,
+      "write": true,
+      "ms": 0.2522
+    },
+    {
+      "worker": 2,
+      "iteration": 43,
+      "order_id": 5915,
+      "write": true,
+      "ms": 0.2954
+    },
+    {
+      "worker": 2,
+      "iteration": 44,
+      "order_id": 1843,
+      "write": true,
+      "ms": 0.2804
+    },
+    {
+      "worker": 2,
+      "iteration": 45,
+      "order_id": 9943,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 2,
+      "iteration": 46,
+      "order_id": 971,
+      "write": false,
+      "ms": 0.0079
+    },
+    {
+      "worker": 2,
+      "iteration": 47,
+      "order_id": 787,
+      "write": false,
+      "ms": 0.0042
+    },
+    {
+      "worker": 2,
+      "iteration": 48,
+      "order_id": 7767,
+      "write": true,
+      "ms": 0.2754
+    },
+    {
+      "worker": 2,
+      "iteration": 49,
+      "order_id": 2339,
+      "write": true,
+      "ms": 0.2772
+    },
+    {
+      "worker": 2,
+      "iteration": 50,
+      "order_id": 91,
+      "write": false,
+      "ms": 0.0089
+    },
+    {
+      "worker": 2,
+      "iteration": 51,
+      "order_id": 4811,
+      "write": false,
+      "ms": 0.0044
+    },
+    {
+      "worker": 2,
+      "iteration": 52,
+      "order_id": 1035,
+      "write": true,
+      "ms": 0.2658
+    },
+    {
+      "worker": 2,
+      "iteration": 53,
+      "order_id": 1219,
+      "write": true,
+      "ms": 0.2743
+    },
+    {
+      "worker": 2,
+      "iteration": 54,
+      "order_id": 7131,
+      "write": true,
+      "ms": 0.2637
+    },
+    {
+      "worker": 2,
+      "iteration": 55,
+      "order_id": 2923,
+      "write": false,
+      "ms": 0.0089
+    },
+    {
+      "worker": 2,
+      "iteration": 56,
+      "order_id": 8583,
+      "write": false,
+      "ms": 0.0068
+    },
+    {
+      "worker": 2,
+      "iteration": 57,
+      "order_id": 3159,
+      "write": true,
+      "ms": 0.3032
+    },
+    {
+      "worker": 2,
+      "iteration": 58,
+      "order_id": 4579,
+      "write": false,
+      "ms": 0.0043
+    },
+    {
+      "worker": 2,
+      "iteration": 59,
+      "order_id": 4303,
+      "write": true,
+      "ms": 0.2928
+    },
+    {
+      "worker": 2,
+      "iteration": 60,
+      "order_id": 8395,
+      "write": false,
+      "ms": 0.0048
+    },
+    {
+      "worker": 2,
+      "iteration": 61,
+      "order_id": 9827,
+      "write": true,
+      "ms": 0.2872
+    },
+    {
+      "worker": 2,
+      "iteration": 62,
+      "order_id": 8951,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 2,
+      "iteration": 63,
+      "order_id": 1071,
+      "write": true,
+      "ms": 0.3548
+    },
+    {
+      "worker": 2,
+      "iteration": 64,
+      "order_id": 8047,
+      "write": true,
+      "ms": 0.3717
+    },
+    {
+      "worker": 2,
+      "iteration": 65,
+      "order_id": 6575,
+      "write": false,
+      "ms": 0.0047
+    },
+    {
+      "worker": 2,
+      "iteration": 66,
+      "order_id": 4951,
+      "write": false,
+      "ms": 0.0045
+    },
+    {
+      "worker": 2,
+      "iteration": 67,
+      "order_id": 7371,
+      "write": true,
+      "ms": 0.2758
+    },
+    {
+      "worker": 2,
+      "iteration": 68,
+      "order_id": 5203,
+      "write": true,
+      "ms": 0.2786
+    },
+    {
+      "worker": 2,
+      "iteration": 69,
+      "order_id": 2159,
+      "write": true,
+      "ms": 0.3039
+    },
+    {
+      "worker": 2,
+      "iteration": 70,
+      "order_id": 2171,
+      "write": true,
+      "ms": 0.3135
+    },
+    {
+      "worker": 2,
+      "iteration": 71,
+      "order_id": 7235,
+      "write": false,
+      "ms": 0.0095
+    },
+    {
+      "worker": 2,
+      "iteration": 72,
+      "order_id": 5655,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 2,
+      "iteration": 73,
+      "order_id": 1379,
+      "write": true,
+      "ms": 0.2831
+    },
+    {
+      "worker": 2,
+      "iteration": 74,
+      "order_id": 9439,
+      "write": false,
+      "ms": 0.0049
+    },
+    {
+      "worker": 2,
+      "iteration": 75,
+      "order_id": 2187,
+      "write": true,
+      "ms": 0.5311
+    },
+    {
+      "worker": 2,
+      "iteration": 76,
+      "order_id": 8739,
+      "write": false,
+      "ms": 0.0094
+    },
+    {
+      "worker": 2,
+      "iteration": 77,
+      "order_id": 5931,
+      "write": true,
+      "ms": 0.2536
+    },
+    {
+      "worker": 2,
+      "iteration": 78,
+      "order_id": 567,
+      "write": false,
+      "ms": 0.004
+    },
+    {
+      "worker": 2,
+      "iteration": 79,
+      "order_id": 3839,
+      "write": false,
+      "ms": 0.0059
+    },
+    {
+      "worker": 2,
+      "iteration": 80,
+      "order_id": 7991,
+      "write": true,
+      "ms": 0.2489
+    },
+    {
+      "worker": 2,
+      "iteration": 81,
+      "order_id": 8263,
+      "write": true,
+      "ms": 0.3308
+    },
+    {
+      "worker": 2,
+      "iteration": 82,
+      "order_id": 6759,
+      "write": false,
+      "ms": 0.0045
+    },
+    {
+      "worker": 2,
+      "iteration": 83,
+      "order_id": 2287,
+      "write": false,
+      "ms": 0.0043
+    },
+    {
+      "worker": 2,
+      "iteration": 84,
+      "order_id": 4099,
+      "write": true,
+      "ms": 0.2782
+    },
+    {
+      "worker": 2,
+      "iteration": 85,
+      "order_id": 3799,
+      "write": false,
+      "ms": 0.0047
+    },
+    {
+      "worker": 2,
+      "iteration": 86,
+      "order_id": 5995,
+      "write": false,
+      "ms": 0.009
+    },
+    {
+      "worker": 2,
+      "iteration": 87,
+      "order_id": 1851,
+      "write": true,
+      "ms": 0.2501
+    },
+    {
+      "worker": 2,
+      "iteration": 88,
+      "order_id": 5331,
+      "write": false,
+      "ms": 0.0044
+    },
+    {
+      "worker": 2,
+      "iteration": 89,
+      "order_id": 2383,
+      "write": true,
+      "ms": 0.2443
+    },
+    {
+      "worker": 2,
+      "iteration": 90,
+      "order_id": 1295,
+      "write": false,
+      "ms": 0.0044
+    },
+    {
+      "worker": 2,
+      "iteration": 91,
+      "order_id": 6595,
+      "write": true,
+      "ms": 0.2497
+    },
+    {
+      "worker": 2,
+      "iteration": 92,
+      "order_id": 9423,
+      "write": false,
+      "ms": 0.0047
+    },
+    {
+      "worker": 2,
+      "iteration": 93,
+      "order_id": 8319,
+      "write": false,
+      "ms": 0.0043
+    },
+    {
+      "worker": 2,
+      "iteration": 94,
+      "order_id": 3599,
+      "write": true,
+      "ms": 0.2564
+    },
+    {
+      "worker": 2,
+      "iteration": 95,
+      "order_id": 2563,
+      "write": false,
+      "ms": 0.0042
+    },
+    {
+      "worker": 2,
+      "iteration": 96,
+      "order_id": 2419,
+      "write": false,
+      "ms": 0.0038
+    },
+    {
+      "worker": 2,
+      "iteration": 97,
+      "order_id": 83,
+      "write": true,
+      "ms": 0.2498
+    },
+    {
+      "worker": 2,
+      "iteration": 98,
+      "order_id": 5099,
+      "write": true,
+      "ms": 0.2566
+    },
+    {
+      "worker": 2,
+      "iteration": 99,
+      "order_id": 8779,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 3,
+      "iteration": 0,
+      "order_id": 5552,
+      "write": true,
+      "ms": 23.5174
+    },
+    {
+      "worker": 3,
+      "iteration": 1,
+      "order_id": 1188,
+      "write": false,
+      "ms": 0.0129
+    },
+    {
+      "worker": 3,
+      "iteration": 2,
+      "order_id": 184,
+      "write": true,
+      "ms": 0.3398
+    },
+    {
+      "worker": 3,
+      "iteration": 3,
+      "order_id": 4652,
+      "write": true,
+      "ms": 0.2623
+    },
+    {
+      "worker": 3,
+      "iteration": 4,
+      "order_id": 5100,
+      "write": false,
+      "ms": 0.0079
+    },
+    {
+      "worker": 3,
+      "iteration": 5,
+      "order_id": 588,
+      "write": false,
+      "ms": 0.0069
+    },
+    {
+      "worker": 3,
+      "iteration": 6,
+      "order_id": 1092,
+      "write": true,
+      "ms": 0.2781
+    },
+    {
+      "worker": 3,
+      "iteration": 7,
+      "order_id": 4452,
+      "write": false,
+      "ms": 0.0089
+    },
+    {
+      "worker": 3,
+      "iteration": 8,
+      "order_id": 2528,
+      "write": true,
+      "ms": 0.2592
+    },
+    {
+      "worker": 3,
+      "iteration": 9,
+      "order_id": 7020,
+      "write": true,
+      "ms": 0.2488
+    },
+    {
+      "worker": 3,
+      "iteration": 10,
+      "order_id": 6688,
+      "write": true,
+      "ms": 0.2535
+    },
+    {
+      "worker": 3,
+      "iteration": 11,
+      "order_id": 940,
+      "write": true,
+      "ms": 0.2469
+    },
+    {
+      "worker": 3,
+      "iteration": 12,
+      "order_id": 2824,
+      "write": true,
+      "ms": 0.2571
+    },
+    {
+      "worker": 3,
+      "iteration": 13,
+      "order_id": 4128,
+      "write": true,
+      "ms": 0.2547
+    },
+    {
+      "worker": 3,
+      "iteration": 14,
+      "order_id": 5244,
+      "write": true,
+      "ms": 0.2487
+    },
+    {
+      "worker": 3,
+      "iteration": 15,
+      "order_id": 6744,
+      "write": true,
+      "ms": 0.4789
+    },
+    {
+      "worker": 3,
+      "iteration": 16,
+      "order_id": 348,
+      "write": false,
+      "ms": 0.0112
+    },
+    {
+      "worker": 3,
+      "iteration": 17,
+      "order_id": 5384,
+      "write": true,
+      "ms": 0.368
+    },
+    {
+      "worker": 3,
+      "iteration": 18,
+      "order_id": 6340,
+      "write": false,
+      "ms": 0.0091
+    },
+    {
+      "worker": 3,
+      "iteration": 19,
+      "order_id": 8696,
+      "write": false,
+      "ms": 0.0096
+    },
+    {
+      "worker": 3,
+      "iteration": 20,
+      "order_id": 8800,
+      "write": false,
+      "ms": 0.0071
+    },
+    {
+      "worker": 3,
+      "iteration": 21,
+      "order_id": 4168,
+      "write": false,
+      "ms": 0.0103
+    },
+    {
+      "worker": 3,
+      "iteration": 22,
+      "order_id": 984,
+      "write": false,
+      "ms": 0.0048
+    },
+    {
+      "worker": 3,
+      "iteration": 23,
+      "order_id": 6124,
+      "write": true,
+      "ms": 0.2635
+    },
+    {
+      "worker": 3,
+      "iteration": 24,
+      "order_id": 5760,
+      "write": true,
+      "ms": 0.2733
+    },
+    {
+      "worker": 3,
+      "iteration": 25,
+      "order_id": 280,
+      "write": true,
+      "ms": 0.2899
+    },
+    {
+      "worker": 3,
+      "iteration": 26,
+      "order_id": 8192,
+      "write": false,
+      "ms": 0.0092
+    },
+    {
+      "worker": 3,
+      "iteration": 27,
+      "order_id": 6948,
+      "write": true,
+      "ms": 0.2534
+    },
+    {
+      "worker": 3,
+      "iteration": 28,
+      "order_id": 3440,
+      "write": false,
+      "ms": 0.0085
+    },
+    {
+      "worker": 3,
+      "iteration": 29,
+      "order_id": 6312,
+      "write": true,
+      "ms": 0.2431
+    },
+    {
+      "worker": 3,
+      "iteration": 30,
+      "order_id": 2352,
+      "write": false,
+      "ms": 0.0079
+    },
+    {
+      "worker": 3,
+      "iteration": 31,
+      "order_id": 7464,
+      "write": false,
+      "ms": 0.0081
+    },
+    {
+      "worker": 3,
+      "iteration": 32,
+      "order_id": 1416,
+      "write": false,
+      "ms": 0.0067
+    },
+    {
+      "worker": 3,
+      "iteration": 33,
+      "order_id": 6300,
+      "write": true,
+      "ms": 0.2513
+    },
+    {
+      "worker": 3,
+      "iteration": 34,
+      "order_id": 8444,
+      "write": false,
+      "ms": 0.0082
+    },
+    {
+      "worker": 3,
+      "iteration": 35,
+      "order_id": 476,
+      "write": false,
+      "ms": 0.0066
+    },
+    {
+      "worker": 3,
+      "iteration": 36,
+      "order_id": 8904,
+      "write": false,
+      "ms": 0.0065
+    },
+    {
+      "worker": 3,
+      "iteration": 37,
+      "order_id": 8532,
+      "write": false,
+      "ms": 0.0037
+    },
+    {
+      "worker": 3,
+      "iteration": 38,
+      "order_id": 4728,
+      "write": true,
+      "ms": 0.281
+    },
+    {
+      "worker": 3,
+      "iteration": 39,
+      "order_id": 4932,
+      "write": true,
+      "ms": 0.2683
+    },
+    {
+      "worker": 3,
+      "iteration": 40,
+      "order_id": 3000,
+      "write": true,
+      "ms": 0.2586
+    },
+    {
+      "worker": 3,
+      "iteration": 41,
+      "order_id": 4580,
+      "write": true,
+      "ms": 0.2389
+    },
+    {
+      "worker": 3,
+      "iteration": 42,
+      "order_id": 6576,
+      "write": true,
+      "ms": 0.2823
+    },
+    {
+      "worker": 3,
+      "iteration": 43,
+      "order_id": 52,
+      "write": false,
+      "ms": 0.0152
+    },
+    {
+      "worker": 3,
+      "iteration": 44,
+      "order_id": 9436,
+      "write": false,
+      "ms": 0.0113
+    },
+    {
+      "worker": 3,
+      "iteration": 45,
+      "order_id": 5936,
+      "write": false,
+      "ms": 0.0078
+    },
+    {
+      "worker": 3,
+      "iteration": 46,
+      "order_id": 4564,
+      "write": false,
+      "ms": 0.0052
+    },
+    {
+      "worker": 3,
+      "iteration": 47,
+      "order_id": 7196,
+      "write": true,
+      "ms": 0.3864
+    },
+    {
+      "worker": 3,
+      "iteration": 48,
+      "order_id": 5400,
+      "write": true,
+      "ms": 0.3997
+    },
+    {
+      "worker": 3,
+      "iteration": 49,
+      "order_id": 3972,
+      "write": false,
+      "ms": 0.0097
+    },
+    {
+      "worker": 3,
+      "iteration": 50,
+      "order_id": 8500,
+      "write": false,
+      "ms": 0.0047
+    },
+    {
+      "worker": 3,
+      "iteration": 51,
+      "order_id": 3688,
+      "write": false,
+      "ms": 0.0079
+    },
+    {
+      "worker": 3,
+      "iteration": 52,
+      "order_id": 456,
+      "write": true,
+      "ms": 0.2764
+    },
+    {
+      "worker": 3,
+      "iteration": 53,
+      "order_id": 372,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 3,
+      "iteration": 54,
+      "order_id": 4304,
+      "write": false,
+      "ms": 0.008
+    },
+    {
+      "worker": 3,
+      "iteration": 55,
+      "order_id": 1560,
+      "write": true,
+      "ms": 0.2601
+    },
+    {
+      "worker": 3,
+      "iteration": 56,
+      "order_id": 3516,
+      "write": true,
+      "ms": 0.2575
+    },
+    {
+      "worker": 3,
+      "iteration": 57,
+      "order_id": 1504,
+      "write": true,
+      "ms": 0.2481
+    },
+    {
+      "worker": 3,
+      "iteration": 58,
+      "order_id": 2168,
+      "write": false,
+      "ms": 0.0082
+    },
+    {
+      "worker": 3,
+      "iteration": 59,
+      "order_id": 9880,
+      "write": true,
+      "ms": 0.2537
+    },
+    {
+      "worker": 3,
+      "iteration": 60,
+      "order_id": 1356,
+      "write": false,
+      "ms": 0.0078
+    },
+    {
+      "worker": 3,
+      "iteration": 61,
+      "order_id": 7324,
+      "write": true,
+      "ms": 0.2566
+    },
+    {
+      "worker": 3,
+      "iteration": 62,
+      "order_id": 4548,
+      "write": true,
+      "ms": 0.2515
+    },
+    {
+      "worker": 3,
+      "iteration": 63,
+      "order_id": 6592,
+      "write": true,
+      "ms": 0.2368
+    },
+    {
+      "worker": 3,
+      "iteration": 64,
+      "order_id": 2672,
+      "write": false,
+      "ms": 0.0095
+    },
+    {
+      "worker": 3,
+      "iteration": 65,
+      "order_id": 8612,
+      "write": true,
+      "ms": 0.3136
+    },
+    {
+      "worker": 3,
+      "iteration": 66,
+      "order_id": 1184,
+      "write": true,
+      "ms": 0.2722
+    },
+    {
+      "worker": 3,
+      "iteration": 67,
+      "order_id": 9668,
+      "write": false,
+      "ms": 0.0151
+    },
+    {
+      "worker": 3,
+      "iteration": 68,
+      "order_id": 6800,
+      "write": true,
+      "ms": 0.2935
+    },
+    {
+      "worker": 3,
+      "iteration": 69,
+      "order_id": 5268,
+      "write": true,
+      "ms": 0.2888
+    },
+    {
+      "worker": 3,
+      "iteration": 70,
+      "order_id": 7176,
+      "write": false,
+      "ms": 0.0049
+    },
+    {
+      "worker": 3,
+      "iteration": 71,
+      "order_id": 3536,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 3,
+      "iteration": 72,
+      "order_id": 8528,
+      "write": false,
+      "ms": 0.0043
+    },
+    {
+      "worker": 3,
+      "iteration": 73,
+      "order_id": 20,
+      "write": false,
+      "ms": 0.0047
+    },
+    {
+      "worker": 3,
+      "iteration": 74,
+      "order_id": 6764,
+      "write": false,
+      "ms": 0.0048
+    },
+    {
+      "worker": 3,
+      "iteration": 75,
+      "order_id": 548,
+      "write": false,
+      "ms": 0.0039
+    },
+    {
+      "worker": 3,
+      "iteration": 76,
+      "order_id": 7656,
+      "write": false,
+      "ms": 0.0127
+    },
+    {
+      "worker": 3,
+      "iteration": 77,
+      "order_id": 9632,
+      "write": false,
+      "ms": 0.0046
+    },
+    {
+      "worker": 3,
+      "iteration": 78,
+      "order_id": 932,
+      "write": true,
+      "ms": 0.2836
+    },
+    {
+      "worker": 3,
+      "iteration": 79,
+      "order_id": 9416,
+      "write": true,
+      "ms": 0.2774
+    },
+    {
+      "worker": 3,
+      "iteration": 80,
+      "order_id": 3696,
+      "write": true,
+      "ms": 0.289
+    },
+    {
+      "worker": 3,
+      "iteration": 81,
+      "order_id": 808,
+      "write": true,
+      "ms": 0.2989
+    },
+    {
+      "worker": 3,
+      "iteration": 82,
+      "order_id": 6068,
+      "write": false,
+      "ms": 0.0095
+    },
+    {
+      "worker": 3,
+      "iteration": 83,
+      "order_id": 4624,
+      "write": true,
+      "ms": 0.2694
+    },
+    {
+      "worker": 3,
+      "iteration": 84,
+      "order_id": 7376,
+      "write": false,
+      "ms": 0.0049
+    },
+    {
+      "worker": 3,
+      "iteration": 85,
+      "order_id": 6244,
+      "write": false,
+      "ms": 0.0043
+    },
+    {
+      "worker": 3,
+      "iteration": 86,
+      "order_id": 872,
+      "write": false,
+      "ms": 0.0041
+    },
+    {
+      "worker": 3,
+      "iteration": 87,
+      "order_id": 6628,
+      "write": false,
+      "ms": 0.0039
+    },
+    {
+      "worker": 3,
+      "iteration": 88,
+      "order_id": 7588,
+      "write": false,
+      "ms": 0.0087
+    },
+    {
+      "worker": 3,
+      "iteration": 89,
+      "order_id": 6192,
+      "write": false,
+      "ms": 0.0042
+    },
+    {
+      "worker": 3,
+      "iteration": 90,
+      "order_id": 716,
+      "write": true,
+      "ms": 0.3001
+    },
+    {
+      "worker": 3,
+      "iteration": 91,
+      "order_id": 4032,
+      "write": true,
+      "ms": 0.3285
+    },
+    {
+      "worker": 3,
+      "iteration": 92,
+      "order_id": 1024,
+      "write": true,
+      "ms": 0.2762
+    },
+    {
+      "worker": 3,
+      "iteration": 93,
+      "order_id": 5944,
+      "write": false,
+      "ms": 0.0048
+    },
+    {
+      "worker": 3,
+      "iteration": 94,
+      "order_id": 4360,
+      "write": true,
+      "ms": 0.2839
+    },
+    {
+      "worker": 3,
+      "iteration": 95,
+      "order_id": 9076,
+      "write": true,
+      "ms": 0.2667
+    },
+    {
+      "worker": 3,
+      "iteration": 96,
+      "order_id": 6372,
+      "write": true,
+      "ms": 0.309
+    },
+    {
+      "worker": 3,
+      "iteration": 97,
+      "order_id": 3608,
+      "write": true,
+      "ms": 0.5445
+    },
+    {
+      "worker": 3,
+      "iteration": 98,
+      "order_id": 6660,
+      "write": true,
+      "ms": 0.3788
+    },
+    {
+      "worker": 3,
+      "iteration": 99,
+      "order_id": 2192,
+      "write": false,
+      "ms": 0.0065
+    }
+  ]
+}

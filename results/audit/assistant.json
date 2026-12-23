@@ -1,0 +1,120 @@
+{
+  "cases": [
+    {
+      "question": "orders columns",
+      "mode": "local selection",
+      "target": "schema/orders",
+      "sources": [
+        "plan/1"
+      ],
+      "hit": false,
+      "grounded": true,
+      "ms": 2164.9629000021378
+    },
+    {
+      "question": "plan scan",
+      "mode": "local selection",
+      "target": "plan/1",
+      "sources": [
+        "docs/ANALYSIS/8"
+      ],
+      "hit": false,
+      "grounded": true,
+      "ms": 1707.3244999919552
+    },
+    {
+      "question": "rewrite skipped",
+      "mode": "local selection",
+      "target": "rewrite",
+      "sources": [
+        "docs/ANALYSIS/6"
+      ],
+      "hit": false,
+      "grounded": true,
+      "ms": 2112.379099999089
+    },
+    {
+      "question": "index recommendation",
+      "mode": "local selection",
+      "target": "verification/mixed",
+      "sources": [
+        "verification/mixed"
+      ],
+      "hit": true,
+      "grounded": true,
+      "ms": 1357.864299992798
+    },
+    {
+      "question": "greedy latency",
+      "mode": "local selection",
+      "target": "results/mixed/greedy",
+      "sources": [
+        "docs/engineering/11"
+      ],
+      "hit": false,
+      "grounded": true,
+      "ms": 1044.1573999996763
+    },
+    {
+      "question": "lunar eclipse",
+      "mode": "extractive",
+      "target": null,
+      "sources": [],
+      "hit": true,
+      "grounded": true,
+      "ms": 15.908500005025417
+    }
+  ],
+  "peak_python_bytes": 8913382,
+  "model": "SmolLM2-135M-Instruct-Q4_K_M",
+  "sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+  "backend": "llama-cpp-python 0.3.2",
+  "outputs": [
+    {
+      "candidates": 3,
+      "generated": "{\"choice\":1}",
+      "usage": {
+        "prompt_tokens": 204,
+        "completion_tokens": 8,
+        "total_tokens": 212
+      }
+    },
+    {
+      "candidates": 3,
+      "generated": "{\"choice\":1}",
+      "usage": {
+        "prompt_tokens": 352,
+        "completion_tokens": 8,
+        "total_tokens": 360
+      }
+    },
+    {
+      "candidates": 3,
+      "generated": "{\"choice\":1}",
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 8,
+        "total_tokens": 389
+      }
+    },
+    {
+      "candidates": 3,
+      "generated": "{\"choice\":0}",
+      "usage": {
+        "prompt_tokens": 197,
+        "completion_tokens": 7,
+        "total_tokens": 204
+      }
+    },
+    {
+      "candidates": 3,
+      "generated": "{\"choice\":1}",
+      "usage": {
+        "prompt_tokens": 204,
+        "completion_tokens": 8,
+        "total_tokens": 212
+      }
+    }
+  ],
+  "rss_bytes": 258404352
+}

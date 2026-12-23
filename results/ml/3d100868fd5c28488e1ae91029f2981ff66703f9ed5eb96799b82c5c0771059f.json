@@ -1,0 +1,7714 @@
+[
+  {
+    "actual_ns": 140900,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 0,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      272700,
+      162400,
+      138800,
+      134300,
+      140900
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 170000,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 0,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      192100,
+      170000,
+      169400,
+      164500,
+      818400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 155100,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 0,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      167400,
+      155100,
+      128500,
+      126500,
+      178600
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 176000,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      202700,
+      207800,
+      167000,
+      176000,
+      165900
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 151300,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 0,
+      "joins": 1,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      498700,
+      175600,
+      151300,
+      149300,
+      150400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 17800,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      131000,
+      20700,
+      17800,
+      15700,
+      15400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 17400,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      22700,
+      18200,
+      17400,
+      16600,
+      16000
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 159700,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 0,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      170400,
+      167400,
+      156000,
+      159700,
+      155800
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 31700,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      31700,
+      27600,
+      28800,
+      73100,
+      35300
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 171700,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      200200,
+      175200,
+      165100,
+      171700,
+      164400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 154200,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      156800,
+      159400,
+      150000,
+      150000,
+      154200
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 15900,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      135200,
+      20400,
+      15900,
+      13900,
+      14000
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 16100,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      22100,
+      17400,
+      16100,
+      15500,
+      15400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 290000,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      290000,
+      277600,
+      268900,
+      589200,
+      305300
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 19500,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      26600,
+      20700,
+      19500,
+      17800,
+      16900
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 269200,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      322400,
+      269200,
+      251400,
+      254100,
+      431900
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 139200,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      149700,
+      146100,
+      139200,
+      137500,
+      139200
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 21500,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      140400,
+      26300,
+      21500,
+      19600,
+      19500
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 132400,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 0,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      197000,
+      132500,
+      119700,
+      122300,
+      132400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 232800,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      202400,
+      192800,
+      1194900,
+      232800,
+      257200
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 121800,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 0,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      125200,
+      155000,
+      121800,
+      119400,
+      121600
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 204300,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      226100,
+      204300,
+      199800,
+      196300,
+      208000
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 148300,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      149200,
+      148300,
+      140700,
+      153000,
+      143500
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 20600,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      154900,
+      25700,
+      20600,
+      18900,
+      18600
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 130600,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 0,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      229200,
+      156000,
+      126200,
+      125900,
+      130600
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 13700,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      16800,
+      16000,
+      13700,
+      13200,
+      12900
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 169000,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 0,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      305400,
+      183500,
+      169000,
+      166600,
+      168600
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 17800,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      75900,
+      29100,
+      17800,
+      16300,
+      13000
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 20200,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 2,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      27800,
+      21300,
+      20200,
+      19200,
+      18800
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 26600,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      139400,
+      26600,
+      24000,
+      19500,
+      30800
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 16600,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      21600,
+      17600,
+      16600,
+      15500,
+      15000
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 262600,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      306300,
+      262600,
+      261500,
+      264800,
+      257800
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 19400,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      25400,
+      19500,
+      19400,
+      18600,
+      18500
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 255600,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      253900,
+      255200,
+      419900,
+      295800,
+      255600
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 142500,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      144300,
+      144100,
+      139700,
+      138800,
+      142500
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 26300,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      210000,
+      36000,
+      23000,
+      21700,
+      26300
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 18600,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      24000,
+      19800,
+      18600,
+      18100,
+      18000
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 224000,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      233300,
+      224000,
+      213000,
+      212800,
+      229400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 36200,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      36200,
+      72800,
+      38900,
+      32200,
+      31600
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 212700,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      212700,
+      203900,
+      197200,
+      361500,
+      243800
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 166500,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      166500,
+      164500,
+      152300,
+      969700,
+      175100
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 24600,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      151500,
+      30100,
+      23100,
+      21200,
+      24600
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 17000,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      22400,
+      19000,
+      17000,
+      16100,
+      16400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 14900,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      17500,
+      15400,
+      14900,
+      14300,
+      13800
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 29300,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      35900,
+      31300,
+      29300,
+      27400,
+      27500
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 16400,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      20000,
+      18300,
+      16400,
+      16000,
+      15700
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 19500,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      22800,
+      20500,
+      19500,
+      18700,
+      18500
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 25200,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      197700,
+      34200,
+      23600,
+      20900,
+      25200
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 17700,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      24100,
+      19500,
+      17500,
+      17700,
+      17100
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 254400,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      212300,
+      208400,
+      1220300,
+      406700,
+      254400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 18700,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      25300,
+      20300,
+      18700,
+      18400,
+      18100
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 246000,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      246000,
+      252500,
+      223800,
+      226500,
+      308300
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 154400,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      155900,
+      156400,
+      151800,
+      147100,
+      154400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 40000,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      2184400,
+      94500,
+      39400,
+      33600,
+      40000
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 19600,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      27000,
+      23300,
+      19600,
+      18300,
+      18200
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 18100,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      22400,
+      18800,
+      18100,
+      16600,
+      15600
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 19700,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 21.000000000000004,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      26700,
+      21100,
+      19700,
+      19300,
+      19400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 17300,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      89200,
+      26000,
+      17300,
+      16100,
+      16100
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 21300,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 4,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      26500,
+      22200,
+      21300,
+      20200,
+      20300
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 33700,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      175300,
+      64100,
+      33600,
+      29500,
+      33700
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 174000,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 0,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      178500,
+      174000,
+      157200,
+      176500,
+      158700
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 14500,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      18400,
+      15700,
+      14500,
+      14400,
+      14100
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 135400,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 1200,
+      "search": 0,
+      "selectivity": 0.0175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      145400,
+      144800,
+      131600,
+      130100,
+      135400
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 15900,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      19200,
+      18900,
+      15900,
+      15100,
+      15100
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 19300,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      23400,
+      20800,
+      19200,
+      18400,
+      19300
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 45100,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 1200,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0008333333333333334,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      201400,
+      45100,
+      85400,
+      33400,
+      39800
+    ],
+    "snapshot": "sales-42",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 497300,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 0,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      497300,
+      549400,
+      489400,
+      479500,
+      510100
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 646100,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 0,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      673600,
+      651300,
+      615800,
+      633800,
+      646100
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 619400,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 0,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      528200,
+      559300,
+      671000,
+      710200,
+      619400
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 661200,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      2129400,
+      661200,
+      1925600,
+      617300,
+      571500
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 591700,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 0,
+      "joins": 1,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 1,
+      "selectivity": 0.006,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      532400,
+      1427900,
+      580000,
+      591700,
+      1068600
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 19100,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00022222222222222223,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      117200,
+      21100,
+      19100,
+      15400,
+      14900
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 24100,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      33300,
+      25400,
+      24100,
+      23100,
+      23500
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 726600,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 0,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      603500,
+      1047000,
+      685000,
+      1170600,
+      726600
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 67900,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      86000,
+      70200,
+      67900,
+      64500,
+      64900
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 648000,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      648000,
+      621300,
+      655400,
+      612100,
+      670100
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 560600,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 1,
+      "selectivity": 0.006,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      562100,
+      554300,
+      596000,
+      560600,
+      552900
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 18300,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00022222222222222223,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      142500,
+      23900,
+      18300,
+      16000,
+      15200
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 24800,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      31000,
+      25900,
+      24000,
+      22900,
+      24800
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 1205300,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1424400,
+      1205300,
+      1176500,
+      1495600,
+      1062200
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 39200,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      34500,
+      539500,
+      80400,
+      39200,
+      29700
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 1155800,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1249500,
+      1155800,
+      1111000,
+      1138500,
+      1958100
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 544300,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 1,
+      "selectivity": 0.006,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      556900,
+      544300,
+      526200,
+      567400,
+      539700
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 25600,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00022222222222222223,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      160600,
+      34500,
+      25600,
+      24200,
+      24500
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 450600,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 0,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      451100,
+      1070800,
+      450600,
+      420300,
+      436300
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 946800,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      946800,
+      904000,
+      1188200,
+      954600,
+      900400
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 460900,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 0,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      488800,
+      460800,
+      469600,
+      448800,
+      460900
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 74200,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      81100,
+      74200,
+      70100,
+      71000,
+      625000
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 511700,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 1,
+      "selectivity": 0.006,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      632100,
+      511700,
+      530900,
+      488300,
+      489000
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 25200,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00022222222222222223,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      162200,
+      29900,
+      22100,
+      25200,
+      20400
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 440300,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 0,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      602400,
+      440300,
+      427200,
+      417200,
+      2328700
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 16600,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      19900,
+      18900,
+      16600,
+      15900,
+      15200
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 443300,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 0,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1645000,
+      477300,
+      443300,
+      424100,
+      418500
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 19900,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      18900,
+      15400,
+      210500,
+      35300,
+      19900
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 43400,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 2,
+      "lookup_rows": 27.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.006,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      160700,
+      43400,
+      69300,
+      34800,
+      33300
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 21500,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00022222222222222223,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      145400,
+      26700,
+      21500,
+      19600,
+      18600
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 21100,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      28600,
+      22300,
+      21100,
+      20400,
+      20100
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 1180800,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1033400,
+      1889300,
+      1701600,
+      1030900,
+      1180800
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 29700,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      33500,
+      29300,
+      66800,
+      29700,
+      28900
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 1470000,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      3570700,
+      1470000,
+      1033400,
+      1867200,
+      1116700
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 852400,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 1,
+      "selectivity": 0.006,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      852400,
+      832200,
+      642900,
+      1389800,
+      989600
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 27400,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00022222222222222223,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      167600,
+      31700,
+      25900,
+      21300,
+      27400
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 23500,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      29900,
+      25300,
+      23500,
+      22900,
+      23400
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 1013200,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1013200,
+      938700,
+      1918900,
+      962200,
+      2015400
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 63800,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      75400,
+      67200,
+      63800,
+      61900,
+      61900
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 71500,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      81100,
+      76700,
+      71500,
+      71400,
+      71200
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 582900,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 1,
+      "selectivity": 0.006,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1662800,
+      620500,
+      541400,
+      582900,
+      541300
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 27900,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00022222222222222223,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      143200,
+      64400,
+      27900,
+      22100,
+      25100
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 22600,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      501300,
+      30800,
+      22600,
+      21400,
+      21300
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 16100,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      19500,
+      17200,
+      16100,
+      15700,
+      15500
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 58700,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      67300,
+      63000,
+      58700,
+      55900,
+      55800
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 16500,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      22500,
+      17700,
+      16500,
+      15900,
+      15900
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 40600,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 27.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.006,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      47500,
+      67100,
+      40600,
+      35500,
+      34400
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 27100,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00022222222222222223,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      173200,
+      37100,
+      23400,
+      21000,
+      27100
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 21700,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      37400,
+      23200,
+      21700,
+      20900,
+      20600
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 1496000,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1934400,
+      1029700,
+      2120100,
+      1496000,
+      946100
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 28700,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      33200,
+      28700,
+      26200,
+      25800,
+      114000
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 68500,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      80600,
+      74700,
+      68500,
+      67900,
+      67800
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 515800,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 1,
+      "selectivity": 0.006,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      515800,
+      516900,
+      537100,
+      498800,
+      496300
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 31100,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00022222222222222223,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      156800,
+      38500,
+      28400,
+      27700,
+      31100
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 24000,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      28800,
+      25600,
+      24000,
+      23800,
+      22800
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 17800,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      21800,
+      19100,
+      17800,
+      16600,
+      16700
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 28400,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 87.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      32700,
+      28500,
+      28100,
+      28400,
+      26600
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 14800,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      17800,
+      16400,
+      14400,
+      14100,
+      14800
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 37700,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 4,
+      "lookup_rows": 27.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.006,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      44900,
+      37700,
+      34700,
+      37800,
+      33200
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 31500,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00022222222222222223,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      157600,
+      39100,
+      28500,
+      27500,
+      31500
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 582000,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 0,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      776500,
+      582000,
+      584800,
+      527400,
+      557400
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 18800,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      26600,
+      21000,
+      18600,
+      18800,
+      18400
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 532200,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 4500,
+      "search": 0,
+      "selectivity": 0.019333333333333334,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      542000,
+      512600,
+      504000,
+      532200,
+      727800
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 19600,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 9.0,
+      "predicates": 2,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.002,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      27500,
+      21900,
+      19400,
+      18000,
+      19600
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 39300,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 27.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.006,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      54900,
+      42700,
+      39300,
+      38500,
+      37600
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 49800,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 4500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00022222222222222223,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      178400,
+      181200,
+      49800,
+      31700,
+      33500
+    ],
+    "snapshot": "sales-43",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 902900,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 0,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      895000,
+      966800,
+      878200,
+      936000,
+      902900
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 1434400,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 0,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1474400,
+      1461000,
+      1434400,
+      1417400,
+      1404700
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 951400,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 0,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      951400,
+      928100,
+      973600,
+      899000,
+      1368100
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 1254800,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1456300,
+      1260700,
+      1212500,
+      1168800,
+      1254800
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 1120800,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 0,
+      "joins": 1,
+      "key_columns": 0,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 1,
+      "selectivity": 0.00675,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1075400,
+      1120800,
+      1096100,
+      1132200,
+      1125000
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 17800,
+    "config": [],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 0,
+      "joins": 0,
+      "key_columns": 0,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.000125,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      117000,
+      20400,
+      17800,
+      17300,
+      15000
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 29200,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      36500,
+      30700,
+      29200,
+      28000,
+      28400
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 1327000,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 0,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1588900,
+      1267600,
+      1327000,
+      1239700,
+      2134600
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 123600,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      205900,
+      142300,
+      123600,
+      106300,
+      104300
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 1459700,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1459700,
+      1132100,
+      1661100,
+      2008000,
+      1224500
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 990500,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 1,
+      "selectivity": 0.00675,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      992300,
+      940600,
+      990500,
+      937000,
+      1013500
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 17100,
+    "config": [
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.000125,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      154500,
+      22500,
+      17100,
+      15600,
+      14400
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 30500,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      39600,
+      33400,
+      30500,
+      29400,
+      29100
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 2056800,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      2056800,
+      2055800,
+      1945500,
+      2072200,
+      2123800
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 40700,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      47100,
+      40700,
+      41600,
+      38700,
+      39300
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 2297100,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      3032400,
+      2297100,
+      2090400,
+      2782600,
+      2123000
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 1011800,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 1,
+      "selectivity": 0.00675,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1048700,
+      986500,
+      996200,
+      1015600,
+      1011800
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 24100,
+    "config": [
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.000125,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      163100,
+      37000,
+      24100,
+      21500,
+      20100
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 918000,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 0,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      941000,
+      862000,
+      918000,
+      910000,
+      920300
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 2141600,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      2098100,
+      2154000,
+      2141600,
+      2208800,
+      2036700
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 911100,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 0,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      962600,
+      911100,
+      829400,
+      804200,
+      1330000
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 56600,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      77600,
+      64500,
+      56600,
+      55000,
+      51900
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 1029000,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 1,
+      "selectivity": 0.00675,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1022400,
+      1153200,
+      1002900,
+      1433000,
+      1029000
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 23700,
+    "config": [
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.000125,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      146700,
+      28400,
+      23700,
+      20800,
+      20800
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 862900,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 0,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      860300,
+      899400,
+      855300,
+      862900,
+      894200
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 20100,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      25500,
+      21400,
+      19100,
+      20100,
+      18700
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 896700,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 0,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1247800,
+      842900,
+      896700,
+      837800,
+      952400
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 16700,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      22100,
+      17600,
+      15500,
+      16700,
+      15600
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 61200,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 1,
+      "joins": 1,
+      "key_columns": 2,
+      "lookup_rows": 54.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00675,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      71100,
+      62400,
+      60200,
+      61200,
+      60500
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 52100,
+    "config": [
+      "ql_sales_bucket_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.000125,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      262100,
+      52100,
+      174700,
+      30600,
+      23400
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 28900,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      30300,
+      28200,
+      28500,
+      29100,
+      28900
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 2855000,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      3895700,
+      1967600,
+      2645000,
+      2855000,
+      4394400
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 42200,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      55100,
+      45400,
+      42100,
+      42200,
+      41300
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 2488900,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      3538100,
+      2330700,
+      2488900,
+      2302000,
+      3610200
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 1027200,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 1,
+      "selectivity": 0.00675,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1027200,
+      872100,
+      2423100,
+      1731000,
+      903200
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 23800,
+    "config": [
+      "ql_sales_region",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.000125,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      149600,
+      32100,
+      22600,
+      20500,
+      23800
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 28700,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      38000,
+      30100,
+      28700,
+      26400,
+      27300
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 1758600,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1819900,
+      1699700,
+      1652700,
+      1758600,
+      2097600
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 111200,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      132600,
+      127400,
+      106400,
+      99500,
+      111200
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 49500,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      65500,
+      54500,
+      49500,
+      47200,
+      47700
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 1035300,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 1,
+      "selectivity": 0.00675,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1404500,
+      1035300,
+      1337200,
+      993400,
+      1032500
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 27900,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.000125,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      152100,
+      34700,
+      23800,
+      21300,
+      27900
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 29400,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      33200,
+      29800,
+      29400,
+      28100,
+      27300
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 20400,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      33900,
+      21800,
+      20400,
+      20300,
+      19300
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 108700,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      134800,
+      116100,
+      108700,
+      103100,
+      108700
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 19900,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      31000,
+      21600,
+      19900,
+      18000,
+      18300
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 62900,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 54.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00675,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      78400,
+      64400,
+      62900,
+      57500,
+      57400
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 28900,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.000125,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      164200,
+      36700,
+      25300,
+      23100,
+      28900
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 28800,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      43700,
+      30500,
+      28800,
+      28200,
+      27700
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 1942800,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      3292800,
+      1942800,
+      1928000,
+      2129100,
+      1852300
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 38100,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      47700,
+      41500,
+      38000,
+      37600,
+      38100
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 53100,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      62000,
+      53100,
+      48300,
+      98000,
+      49000
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 1088700,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 1,
+      "selectivity": 0.00675,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1129200,
+      1088700,
+      1352800,
+      1024500,
+      977600
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 37300,
+    "config": [
+      "ql_sales_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.000125,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      167100,
+      41400,
+      31600,
+      37300,
+      37300
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 29300,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      34800,
+      30100,
+      29300,
+      29200,
+      28900
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 19000,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      22400,
+      19700,
+      19000,
+      18500,
+      17800
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 44400,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 147.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      645400,
+      67600,
+      44400,
+      39100,
+      39500
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 27800,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      39100,
+      21100,
+      445100,
+      27800,
+      17800
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 211000,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 4,
+      "lookup_rows": 54.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00675,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      113000,
+      156900,
+      510800,
+      604000,
+      211000
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 48200,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_region_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.000125,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      190900,
+      54800,
+      48200,
+      32600,
+      42600
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 1294600,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 0,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      869200,
+      1455400,
+      1294600,
+      1267400,
+      1295900
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-0"
+  },
+  {
+    "actual_ns": 27100,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      28100,
+      21900,
+      85100,
+      27100,
+      22000
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-1"
+  },
+  {
+    "actual_ns": 1367400,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 24,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 8000,
+      "search": 0,
+      "selectivity": 0.018375,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1695500,
+      1454600,
+      1244200,
+      1367400,
+      1017900
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-2"
+  },
+  {
+    "actual_ns": 20300,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 16,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 14.0,
+      "predicates": 2,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00175,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      29900,
+      24100,
+      20300,
+      19600,
+      20100
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "train-3"
+  },
+  {
+    "actual_ns": 99600,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 10,
+      "indexes": 2,
+      "joins": 1,
+      "key_columns": 3,
+      "lookup_rows": 54.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.00675,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      99600,
+      75700,
+      328800,
+      140500,
+      93400
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "joined"
+  },
+  {
+    "actual_ns": 39300,
+    "config": [
+      "ql_sales_bucket_price",
+      "ql_sales_price"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 5,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 1.0,
+      "predicates": 1,
+      "rows": 8000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.000125,
+      "temp_sort": 0,
+      "write": 1
+    },
+    "samples": [
+      170600,
+      43900,
+      31200,
+      29700,
+      39300
+    ],
+    "snapshot": "sales-44",
+    "split": "train",
+    "template": "update-train"
+  },
+  {
+    "actual_ns": 61700,
+    "config": [
+      "ql_events_source"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 76.0,
+      "predicates": 1,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.021714285714285714,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      90200,
+      63200,
+      61700,
+      59000,
+      57200
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-0"
+  },
+  {
+    "actual_ns": 506400,
+    "config": [
+      "ql_events_source"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 3500,
+      "scan_rows": 3500,
+      "search": 0,
+      "selectivity": 0.0017142857142857142,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      495000,
+      502800,
+      793400,
+      514400,
+      506400
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-1"
+  },
+  {
+    "actual_ns": 18000,
+    "config": [
+      "ql_events_source_duration"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 76.0,
+      "predicates": 1,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.021714285714285714,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      26500,
+      20400,
+      16900,
+      16600,
+      18000
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-0"
+  },
+  {
+    "actual_ns": 905600,
+    "config": [
+      "ql_events_source_duration"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 6.0,
+      "predicates": 2,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0017142857142857142,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      937700,
+      1001400,
+      889600,
+      905600,
+      824100
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-1"
+  },
+  {
+    "actual_ns": 25500,
+    "config": [
+      "ql_events_duration"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 76.0,
+      "predicates": 1,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.021714285714285714,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      37700,
+      25500,
+      21800,
+      26100,
+      22000
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-0"
+  },
+  {
+    "actual_ns": 852300,
+    "config": [
+      "ql_events_duration"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 6.0,
+      "predicates": 2,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0017142857142857142,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      806500,
+      934100,
+      852300,
+      790800,
+      868200
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-1"
+  },
+  {
+    "actual_ns": 447800,
+    "config": [
+      "ql_events_bucket_duration"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 76.0,
+      "predicates": 1,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.021714285714285714,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      485700,
+      430100,
+      451700,
+      416800,
+      447800
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-0"
+  },
+  {
+    "actual_ns": 18600,
+    "config": [
+      "ql_events_bucket_duration"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 6.0,
+      "predicates": 2,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0017142857142857142,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      31900,
+      21100,
+      18600,
+      17700,
+      17600
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-1"
+  },
+  {
+    "actual_ns": 17800,
+    "config": [
+      "ql_events_source",
+      "ql_events_source_duration"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 76.0,
+      "predicates": 1,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.021714285714285714,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      24300,
+      20200,
+      17800,
+      16500,
+      16100
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-0"
+  },
+  {
+    "actual_ns": 1004300,
+    "config": [
+      "ql_events_source",
+      "ql_events_source_duration"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 6.0,
+      "predicates": 2,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0017142857142857142,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      1997300,
+      1046000,
+      945100,
+      1004300,
+      903100
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-1"
+  },
+  {
+    "actual_ns": 61800,
+    "config": [
+      "ql_events_duration",
+      "ql_events_source"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 76.0,
+      "predicates": 1,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.021714285714285714,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      76300,
+      66400,
+      61800,
+      60300,
+      58700
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-0"
+  },
+  {
+    "actual_ns": 787500,
+    "config": [
+      "ql_events_duration",
+      "ql_events_source"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 6.0,
+      "predicates": 2,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0017142857142857142,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      823200,
+      757100,
+      787500,
+      834700,
+      749100
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-1"
+  },
+  {
+    "actual_ns": 61900,
+    "config": [
+      "ql_events_bucket_duration",
+      "ql_events_source"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 76.0,
+      "predicates": 1,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.021714285714285714,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      246500,
+      80100,
+      61900,
+      61100,
+      60800
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-0"
+  },
+  {
+    "actual_ns": 17600,
+    "config": [
+      "ql_events_bucket_duration",
+      "ql_events_source"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 6.0,
+      "predicates": 2,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0017142857142857142,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      22200,
+      17900,
+      17000,
+      17600,
+      16900
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-1"
+  },
+  {
+    "actual_ns": 16600,
+    "config": [
+      "ql_events_duration",
+      "ql_events_source_duration"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 76.0,
+      "predicates": 1,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.021714285714285714,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      29400,
+      17800,
+      16600,
+      16000,
+      15400
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-0"
+  },
+  {
+    "actual_ns": 793500,
+    "config": [
+      "ql_events_duration",
+      "ql_events_source_duration"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 6.0,
+      "predicates": 2,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0017142857142857142,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      847800,
+      791700,
+      990100,
+      793500,
+      791500
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-1"
+  },
+  {
+    "actual_ns": 17600,
+    "config": [
+      "ql_events_bucket_duration",
+      "ql_events_source_duration"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 76.0,
+      "predicates": 1,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.021714285714285714,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      26500,
+      18900,
+      17300,
+      16000,
+      17600
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-0"
+  },
+  {
+    "actual_ns": 18800,
+    "config": [
+      "ql_events_bucket_duration",
+      "ql_events_source_duration"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 6.0,
+      "predicates": 2,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0017142857142857142,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      23300,
+      18500,
+      18800,
+      16600,
+      29200
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-1"
+  },
+  {
+    "actual_ns": 22200,
+    "config": [
+      "ql_events_bucket_duration",
+      "ql_events_duration"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 76.0,
+      "predicates": 1,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.021714285714285714,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      32400,
+      24200,
+      22200,
+      21400,
+      20900
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-0"
+  },
+  {
+    "actual_ns": 16600,
+    "config": [
+      "ql_events_bucket_duration",
+      "ql_events_duration"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 6.0,
+      "predicates": 2,
+      "rows": 3500,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0017142857142857142,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      20100,
+      17800,
+      15700,
+      15700,
+      16600
+    ],
+    "snapshot": "events-52",
+    "split": "validation",
+    "template": "validation-1"
+  },
+  {
+    "actual_ns": 96700,
+    "config": [
+      "ql_books_genre"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 129.0,
+      "predicates": 1,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0215,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      118600,
+      96700,
+      92600,
+      135100,
+      91700
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-0"
+  },
+  {
+    "actual_ns": 4415300,
+    "config": [
+      "ql_books_genre"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 2,
+      "rows": 6000,
+      "scan_rows": 6000,
+      "search": 0,
+      "selectivity": 0.0031666666666666666,
+      "temp_sort": 1,
+      "write": 0
+    },
+    "samples": [
+      4415300,
+      905200,
+      6557700,
+      941700,
+      5121000
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-1"
+  },
+  {
+    "actual_ns": 39200,
+    "config": [
+      "ql_books_genre_pages"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 129.0,
+      "predicates": 1,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0215,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      49100,
+      42100,
+      38300,
+      37300,
+      39200
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-0"
+  },
+  {
+    "actual_ns": 5816700,
+    "config": [
+      "ql_books_genre_pages"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 19.0,
+      "predicates": 2,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0031666666666666666,
+      "temp_sort": 1,
+      "write": 0
+    },
+    "samples": [
+      7336900,
+      1579600,
+      1630100,
+      8604900,
+      5816700
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-1"
+  },
+  {
+    "actual_ns": 697500,
+    "config": [
+      "ql_books_pages"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 6000,
+      "scan_rows": 6000,
+      "search": 0,
+      "selectivity": 0.0215,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      5052900,
+      697500,
+      668400,
+      8651200,
+      616700
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-0"
+  },
+  {
+    "actual_ns": 5383600,
+    "config": [
+      "ql_books_pages"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 1,
+      "lookup_rows": 19.0,
+      "predicates": 2,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0031666666666666666,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      7801900,
+      1282000,
+      6128800,
+      5071500,
+      5383600
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-1"
+  },
+  {
+    "actual_ns": 650000,
+    "config": [
+      "ql_books_bucket_pages"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 6000,
+      "scan_rows": 6000,
+      "search": 0,
+      "selectivity": 0.0215,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      650000,
+      1150700,
+      604500,
+      564900,
+      5860700
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-0"
+  },
+  {
+    "actual_ns": 20600,
+    "config": [
+      "ql_books_bucket_pages"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 1,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 19.0,
+      "predicates": 2,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0031666666666666666,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      31200,
+      23600,
+      20600,
+      20500,
+      20600
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-1"
+  },
+  {
+    "actual_ns": 37300,
+    "config": [
+      "ql_books_genre",
+      "ql_books_genre_pages"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 129.0,
+      "predicates": 1,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0215,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      2522900,
+      58900,
+      37300,
+      35500,
+      33500
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-0"
+  },
+  {
+    "actual_ns": 3958500,
+    "config": [
+      "ql_books_genre",
+      "ql_books_genre_pages"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 19.0,
+      "predicates": 2,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0031666666666666666,
+      "temp_sort": 1,
+      "write": 0
+    },
+    "samples": [
+      8958100,
+      1483400,
+      5051000,
+      1454800,
+      3958500
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-1"
+  },
+  {
+    "actual_ns": 107100,
+    "config": [
+      "ql_books_genre",
+      "ql_books_pages"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 129.0,
+      "predicates": 1,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0215,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      157200,
+      102400,
+      94500,
+      219800,
+      107100
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-0"
+  },
+  {
+    "actual_ns": 3618500,
+    "config": [
+      "ql_books_genre",
+      "ql_books_pages"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 2,
+      "lookup_rows": 19.0,
+      "predicates": 2,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0031666666666666666,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      4036900,
+      5557900,
+      3618500,
+      1397600,
+      2252900
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-1"
+  },
+  {
+    "actual_ns": 87100,
+    "config": [
+      "ql_books_bucket_pages",
+      "ql_books_genre"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 129.0,
+      "predicates": 1,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0215,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      110700,
+      95000,
+      87100,
+      82900,
+      80900
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-0"
+  },
+  {
+    "actual_ns": 20700,
+    "config": [
+      "ql_books_bucket_pages",
+      "ql_books_genre"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 19.0,
+      "predicates": 2,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0031666666666666666,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      28000,
+      22600,
+      20700,
+      20400,
+      20500
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-1"
+  },
+  {
+    "actual_ns": 38600,
+    "config": [
+      "ql_books_genre_pages",
+      "ql_books_pages"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 129.0,
+      "predicates": 1,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0215,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      48400,
+      40400,
+      38600,
+      36900,
+      38100
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-0"
+  },
+  {
+    "actual_ns": 2634300,
+    "config": [
+      "ql_books_genre_pages",
+      "ql_books_pages"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 19.0,
+      "predicates": 2,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0031666666666666666,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      2634300,
+      2594600,
+      4364900,
+      1645400,
+      2894300
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-1"
+  },
+  {
+    "actual_ns": 41400,
+    "config": [
+      "ql_books_bucket_pages",
+      "ql_books_genre_pages"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 129.0,
+      "predicates": 1,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0215,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      51100,
+      41900,
+      41400,
+      37800,
+      36000
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-0"
+  },
+  {
+    "actual_ns": 24500,
+    "config": [
+      "ql_books_bucket_pages",
+      "ql_books_genre_pages"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 4,
+      "lookup_rows": 19.0,
+      "predicates": 2,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0031666666666666666,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      41500,
+      24500,
+      23600,
+      29000,
+      22500
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-1"
+  },
+  {
+    "actual_ns": 738000,
+    "config": [
+      "ql_books_bucket_pages",
+      "ql_books_pages"
+    ],
+    "features": {
+      "covering": 0,
+      "distinct_keys": 50,
+      "frequency": 40,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 0.0,
+      "predicates": 1,
+      "rows": 6000,
+      "scan_rows": 6000,
+      "search": 0,
+      "selectivity": 0.0215,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      679300,
+      2773500,
+      1373700,
+      738000,
+      655300
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-0"
+  },
+  {
+    "actual_ns": 22600,
+    "config": [
+      "ql_books_bucket_pages",
+      "ql_books_pages"
+    ],
+    "features": {
+      "covering": 1,
+      "distinct_keys": 50,
+      "frequency": 32,
+      "indexes": 2,
+      "joins": 0,
+      "key_columns": 3,
+      "lookup_rows": 19.0,
+      "predicates": 2,
+      "rows": 6000,
+      "scan_rows": 0,
+      "search": 1,
+      "selectivity": 0.0031666666666666666,
+      "temp_sort": 0,
+      "write": 0
+    },
+    "samples": [
+      27700,
+      23800,
+      22600,
+      21700,
+      21600
+    ],
+    "snapshot": "books-62",
+    "split": "test",
+    "template": "test-1"
+  }
+]

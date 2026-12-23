@@ -16,10 +16,12 @@ const fmt = (x) => Number(x).toFixed(2),
     String(s)
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;");
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
 const label = (m) =>
   `${m.counts.orders.toLocaleString("en-US")} orders · ${m.distribution} · ${m.time.slice(0, 16).replace("T", " ")} UTC`;
-const option = (k, s) => `<option value="${k}">${esc(s)}</option>`;
+const option = (k, s) => `<option value="${esc(k)}">${esc(s)}</option>`;
 const table = (headers, rows) =>
   `<div class="scroll"><table><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const card = (title, value, detail, color = "") =>
@@ -163,7 +165,7 @@ function overview() {
        b = config.queries[op.id],
        gain = 100 * (1 - b.median / a.median);
      return [
-       `<button data-query="${op.id}">${op.id} ↗</button>`,
+       `<button data-query="${esc(op.id)}">${esc(op.id)} ↗</button>`,
        op.frequency,
        fmt(a.median / 1000),
        fmt(b.median / 1000),

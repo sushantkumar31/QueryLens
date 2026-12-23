@@ -1,0 +1,2298 @@
+{
+  "clusters": [
+    {
+      "cluster": 0,
+      "count": 122,
+      "median_ns": 42000.0
+    },
+    {
+      "cluster": 1,
+      "count": 35,
+      "median_ns": 591700.0
+    },
+    {
+      "cluster": 2,
+      "count": 41,
+      "median_ns": 28700.0
+    }
+  ],
+  "dataset": "3d100868fd5c28488e1ae91029f2981ff66703f9ed5eb96799b82c5c0771059f",
+  "examples": [
+    {
+      "actual_ns": 96700,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 228107.4973320389,
+        "indexes": 27894.844452885547,
+        "joins": 22217.805933045165,
+        "key_columns": -53110.450922645505,
+        "lookup_rows": -261167.74565429872,
+        "predicates": -86625.65003700822,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": 60238.885896504806,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "selectivity"
+      ],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 40,
+        "indexes": 1,
+        "joins": 0,
+        "key_columns": 1,
+        "lookup_rows": 129.0,
+        "predicates": 1,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0215,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 544141.6190672657
+    },
+    {
+      "actual_ns": 4415300,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 131212.27722639404,
+        "indexes": 27894.844452885547,
+        "joins": 22217.805933045165,
+        "key_columns": -53110.450922645505,
+        "lookup_rows": 54219.07102113498,
+        "predicates": 173251.3000740165,
+        "rows": 88435.28387375054,
+        "scan_rows": 336093.13633111375,
+        "search": -361525.4567072424,
+        "selectivity": -17925.92918191551,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "temp_sort"
+      ],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 32,
+        "indexes": 1,
+        "joins": 0,
+        "key_columns": 1,
+        "lookup_rows": 0.0,
+        "predicates": 2,
+        "rows": 6000,
+        "scan_rows": 6000,
+        "search": 0,
+        "selectivity": 0.0031666666666666666,
+        "temp_sort": 1,
+        "write": 0
+      },
+      "predicted_ns": 936310.8249200099
+    },
+    {
+      "actual_ns": 39200,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": -412924.40667672316,
+        "distinct_keys": 0.0,
+        "frequency": 228107.4973320389,
+        "indexes": 27894.844452885547,
+        "joins": 22217.805933045165,
+        "key_columns": -8170.838603483919,
+        "lookup_rows": -261167.74565429872,
+        "predicates": -86625.65003700822,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": 60238.885896504806,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "selectivity"
+      ],
+      "features": {
+        "covering": 1,
+        "distinct_keys": 50,
+        "frequency": 40,
+        "indexes": 1,
+        "joins": 0,
+        "key_columns": 2,
+        "lookup_rows": 129.0,
+        "predicates": 1,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0215,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 9229.936904220202
+    },
+    {
+      "actual_ns": 5816700,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 131212.27722639404,
+        "indexes": 27894.844452885547,
+        "joins": 22217.805933045165,
+        "key_columns": -8170.838603483919,
+        "lookup_rows": 7766.749185218382,
+        "predicates": 173251.3000740165,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": -17925.92918191551,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "temp_sort"
+      ],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 32,
+        "indexes": 1,
+        "joins": 0,
+        "key_columns": 2,
+        "lookup_rows": 19.0,
+        "predicates": 2,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0031666666666666666,
+        "temp_sort": 1,
+        "write": 0
+      },
+      "predicted_ns": 942832.6411529038
+    },
+    {
+      "actual_ns": 697500,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 228107.4973320389,
+        "indexes": 27894.844452885547,
+        "joins": 22217.805933045165,
+        "key_columns": -53110.450922645505,
+        "lookup_rows": 54219.07102113498,
+        "predicates": -86625.65003700822,
+        "rows": 88435.28387375054,
+        "scan_rows": 336093.13633111375,
+        "search": -361525.4567072424,
+        "selectivity": 60238.885896504806,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "selectivity"
+      ],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 40,
+        "indexes": 1,
+        "joins": 0,
+        "key_columns": 1,
+        "lookup_rows": 0.0,
+        "predicates": 1,
+        "rows": 6000,
+        "scan_rows": 6000,
+        "search": 0,
+        "selectivity": 0.0215,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 851493.9099930504
+    },
+    {
+      "actual_ns": 5383600,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 131212.27722639404,
+        "indexes": 27894.844452885547,
+        "joins": 22217.805933045165,
+        "key_columns": -53110.450922645505,
+        "lookup_rows": 7766.749185218382,
+        "predicates": 173251.3000740165,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": -17925.92918191551,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 32,
+        "indexes": 1,
+        "joins": 0,
+        "key_columns": 1,
+        "lookup_rows": 19.0,
+        "predicates": 2,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0031666666666666666,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 897893.0288337423
+    },
+    {
+      "actual_ns": 650000,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 228107.4973320389,
+        "indexes": 27894.844452885547,
+        "joins": 22217.805933045165,
+        "key_columns": -8170.838603483919,
+        "lookup_rows": 54219.07102113498,
+        "predicates": -86625.65003700822,
+        "rows": 88435.28387375054,
+        "scan_rows": 336093.13633111375,
+        "search": -361525.4567072424,
+        "selectivity": 60238.885896504806,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "selectivity"
+      ],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 40,
+        "indexes": 1,
+        "joins": 0,
+        "key_columns": 2,
+        "lookup_rows": 0.0,
+        "predicates": 1,
+        "rows": 6000,
+        "scan_rows": 6000,
+        "search": 0,
+        "selectivity": 0.0215,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 896433.522312212
+    },
+    {
+      "actual_ns": 20600,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": -412924.40667672316,
+        "distinct_keys": 0.0,
+        "frequency": 131212.27722639404,
+        "indexes": 27894.844452885547,
+        "joins": 22217.805933045165,
+        "key_columns": -8170.838603483919,
+        "lookup_rows": 7766.749185218382,
+        "predicates": 173251.3000740165,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": -17925.92918191551,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [],
+      "features": {
+        "covering": 1,
+        "distinct_keys": 50,
+        "frequency": 32,
+        "indexes": 1,
+        "joins": 0,
+        "key_columns": 2,
+        "lookup_rows": 19.0,
+        "predicates": 2,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0031666666666666666,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 362981.34667069686
+    },
+    {
+      "actual_ns": 37300,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": -412924.40667672316,
+        "distinct_keys": 0.0,
+        "frequency": 228107.4973320389,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": 36768.77371567767,
+        "lookup_rows": -261167.74565429872,
+        "predicates": -86625.65003700822,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": 60238.885896504806,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "selectivity"
+      ],
+      "features": {
+        "covering": 1,
+        "distinct_keys": 50,
+        "frequency": 40,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 3,
+        "lookup_rows": 129.0,
+        "predicates": 1,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0215,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 1.0
+    },
+    {
+      "actual_ns": 3958500,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 131212.27722639404,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": 36768.77371567767,
+        "lookup_rows": 7766.749185218382,
+        "predicates": 173251.3000740165,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": -17925.92918191551,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "temp_sort"
+      ],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 32,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 3,
+        "lookup_rows": 19.0,
+        "predicates": 2,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0031666666666666666,
+        "temp_sort": 1,
+        "write": 0
+      },
+      "predicted_ns": 926403.5956757172
+    },
+    {
+      "actual_ns": 107100,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 228107.4973320389,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": -8170.838603483919,
+        "lookup_rows": -261167.74565429872,
+        "predicates": -86625.65003700822,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": 60238.885896504806,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "selectivity"
+      ],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 40,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 2,
+        "lookup_rows": 129.0,
+        "predicates": 1,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0215,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 527712.573590079
+    },
+    {
+      "actual_ns": 3618500,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 131212.27722639404,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": -8170.838603483919,
+        "lookup_rows": 7766.749185218382,
+        "predicates": 173251.3000740165,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": -17925.92918191551,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 32,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 2,
+        "lookup_rows": 19.0,
+        "predicates": 2,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0031666666666666666,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 881463.9833565556
+    },
+    {
+      "actual_ns": 87100,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 228107.4973320389,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": 36768.77371567767,
+        "lookup_rows": -261167.74565429872,
+        "predicates": -86625.65003700822,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": 60238.885896504806,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "selectivity"
+      ],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 40,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 3,
+        "lookup_rows": 129.0,
+        "predicates": 1,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0215,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 572652.1859092405
+    },
+    {
+      "actual_ns": 20700,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": -412924.40667672316,
+        "distinct_keys": 0.0,
+        "frequency": 131212.27722639404,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": 36768.77371567767,
+        "lookup_rows": 7766.749185218382,
+        "predicates": 173251.3000740165,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": -17925.92918191551,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [],
+      "features": {
+        "covering": 1,
+        "distinct_keys": 50,
+        "frequency": 32,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 3,
+        "lookup_rows": 19.0,
+        "predicates": 2,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0031666666666666666,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 346552.30119351024
+    },
+    {
+      "actual_ns": 38600,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": -412924.40667672316,
+        "distinct_keys": 0.0,
+        "frequency": 228107.4973320389,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": 36768.77371567767,
+        "lookup_rows": -261167.74565429872,
+        "predicates": -86625.65003700822,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": 60238.885896504806,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "selectivity"
+      ],
+      "features": {
+        "covering": 1,
+        "distinct_keys": 50,
+        "frequency": 40,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 3,
+        "lookup_rows": 129.0,
+        "predicates": 1,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0215,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 1.0
+    },
+    {
+      "actual_ns": 2634300,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 131212.27722639404,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": 36768.77371567767,
+        "lookup_rows": 7766.749185218382,
+        "predicates": 173251.3000740165,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": -17925.92918191551,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 32,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 3,
+        "lookup_rows": 19.0,
+        "predicates": 2,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0031666666666666666,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 926403.5956757172
+    },
+    {
+      "actual_ns": 41400,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": -412924.40667672316,
+        "distinct_keys": 0.0,
+        "frequency": 228107.4973320389,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": 81708.38603483926,
+        "lookup_rows": -261167.74565429872,
+        "predicates": -86625.65003700822,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": 60238.885896504806,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "selectivity"
+      ],
+      "features": {
+        "covering": 1,
+        "distinct_keys": 50,
+        "frequency": 40,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 4,
+        "lookup_rows": 129.0,
+        "predicates": 1,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0215,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 37740.50374619517
+    },
+    {
+      "actual_ns": 24500,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": -412924.40667672316,
+        "distinct_keys": 0.0,
+        "frequency": 131212.27722639404,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": 81708.38603483926,
+        "lookup_rows": 7766.749185218382,
+        "predicates": 173251.3000740165,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": -17925.92918191551,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [],
+      "features": {
+        "covering": 1,
+        "distinct_keys": 50,
+        "frequency": 32,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 4,
+        "lookup_rows": 19.0,
+        "predicates": 2,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0031666666666666666,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 391491.91351267183
+    },
+    {
+      "actual_ns": 738000,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": 166926.88780548383,
+        "distinct_keys": 0.0,
+        "frequency": 228107.4973320389,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": 36768.77371567767,
+        "lookup_rows": 54219.07102113498,
+        "predicates": -86625.65003700822,
+        "rows": 88435.28387375054,
+        "scan_rows": 336093.13633111375,
+        "search": -361525.4567072424,
+        "selectivity": 60238.885896504806,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [
+        "selectivity"
+      ],
+      "features": {
+        "covering": 0,
+        "distinct_keys": 50,
+        "frequency": 40,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 3,
+        "lookup_rows": 0.0,
+        "predicates": 1,
+        "rows": 6000,
+        "scan_rows": 6000,
+        "search": 0,
+        "selectivity": 0.0215,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 880004.4768350254
+    },
+    {
+      "actual_ns": 22600,
+      "bias_ns": 328412.1212121212,
+      "contributions": {
+        "covering": -412924.40667672316,
+        "distinct_keys": 0.0,
+        "frequency": 131212.27722639404,
+        "indexes": -33473.81334346266,
+        "joins": 22217.805933045165,
+        "key_columns": 36768.77371567767,
+        "lookup_rows": 7766.749185218382,
+        "predicates": 173251.3000740165,
+        "rows": 88435.28387375054,
+        "scan_rows": -81955.91189563018,
+        "search": 64558.117269150425,
+        "selectivity": -17925.92918191551,
+        "temp_sort": 0.0,
+        "write": 40209.9338018678
+      },
+      "drift": [],
+      "features": {
+        "covering": 1,
+        "distinct_keys": 50,
+        "frequency": 32,
+        "indexes": 2,
+        "joins": 0,
+        "key_columns": 3,
+        "lookup_rows": 19.0,
+        "predicates": 2,
+        "rows": 6000,
+        "scan_rows": 0,
+        "search": 1,
+        "selectivity": 0.0031666666666666666,
+        "temp_sort": 0,
+        "write": 0
+      },
+      "predicted_ns": 346552.30119351024
+    }
+  ],
+  "feature_importance": {
+    "covering": 262541.7797331909,
+    "distinct_keys": 0.0,
+    "frequency": 147748.11181306138,
+    "indexes": 40230.516798388424,
+    "joins": 49680.52437718714,
+    "key_columns": 50035.96337292675,
+    "lookup_rows": 100930.54276137777,
+    "predicates": 122507.16913172246,
+    "rows": 171306.66739870526,
+    "scan_rows": 170292.33176806616,
+    "search": 152772.38896439807,
+    "selectivity": 34144.84373874861,
+    "temp_sort": 0.0,
+    "write": 89912.14535174298
+  },
+  "models": [
+    {
+      "abs_error_quantiles_ns": [
+        53050.0,
+        4463280.000000001,
+        5356405.0,
+        5767850.0
+      ],
+      "inference_us": 9.384999793837778,
+      "mae_ns": 1388150.0,
+      "name": "median",
+      "params": "DummyRegressor(strategy='median')",
+      "peak_python_bytes": 13072,
+      "r2": -0.4773956810473148,
+      "rmse_ns": 2416333.109382893,
+      "train_ms": 12.78479999746196,
+      "tuning": [
+        {
+          "params": "DummyRegressor(strategy='median')",
+          "peak_python_bytes": 13072,
+          "train_ms": 12.78479999746196,
+          "validation_mae_ns": 264675.0
+        }
+      ],
+      "validation_mae_ns": 264675.0
+    },
+    {
+      "abs_error_quantiles_ns": [
+        373411.97521525115,
+        3616035.55584684,
+        4425844.884818894,
+        4748769.694192696
+      ],
+      "inference_us": 30.155000058584847,
+      "mae_ns": 1188309.8646344952,
+      "name": "linear",
+      "params": "LinearRegression()",
+      "peak_python_bytes": 43836,
+      "r2": 0.05874765283173544,
+      "rmse_ns": 1928685.5572822446,
+      "train_ms": 88.16610000212677,
+      "tuning": [
+        {
+          "params": "LinearRegression()",
+          "peak_python_bytes": 43836,
+          "train_ms": 88.16610000212677,
+          "validation_mae_ns": 229497.21153351353
+        }
+      ],
+      "validation_mae_ns": 229497.21153351353
+    },
+    {
+      "abs_error_quantiles_ns": [
+        354686.63009168435,
+        3579660.9546886184,
+        4505114.9905503,
+        4873867.358847097
+      ],
+      "inference_us": 31.61999993608333,
+      "mae_ns": 1184016.80200061,
+      "name": "ridge",
+      "params": "Ridge(alpha=10)",
+      "peak_python_bytes": 43270,
+      "r2": 0.0287735108233953,
+      "rmse_ns": 1959154.3448076562,
+      "train_ms": 37.52139999414794,
+      "tuning": [
+        {
+          "params": "Ridge(alpha=0.1)",
+          "peak_python_bytes": 43478,
+          "train_ms": 50.89370000496274,
+          "validation_mae_ns": 228287.9236324871
+        },
+        {
+          "params": "Ridge(alpha=1)",
+          "peak_python_bytes": 43316,
+          "train_ms": 41.870699998980854,
+          "validation_mae_ns": 219816.9537704865
+        },
+        {
+          "params": "Ridge(alpha=10)",
+          "peak_python_bytes": 43270,
+          "train_ms": 37.52139999414794,
+          "validation_mae_ns": 197978.55287812074
+        },
+        {
+          "params": "Ridge(alpha=100)",
+          "peak_python_bytes": 43316,
+          "train_ms": 40.96739999658894,
+          "validation_mae_ns": 208712.75360763844
+        }
+      ],
+      "validation_mae_ns": 197978.55287812074
+    },
+    {
+      "abs_error_quantiles_ns": [
+        49713.72549019608,
+        3689442.5000000014,
+        4582567.5,
+        4994012.5
+      ],
+      "inference_us": 33.570000232430175,
+      "mae_ns": 1077042.3970588236,
+      "name": "tree",
+      "params": "DecisionTreeRegressor(max_depth=3, random_state=42)",
+      "peak_python_bytes": 45385,
+      "r2": -0.007827486821722074,
+      "rmse_ns": 1995728.6486475023,
+      "train_ms": 81.21310000569792,
+      "tuning": [
+        {
+          "params": "DecisionTreeRegressor(max_depth=3, random_state=42)",
+          "peak_python_bytes": 45385,
+          "train_ms": 81.21310000569792,
+          "validation_mae_ns": 64893.627450980384
+        },
+        {
+          "params": "DecisionTreeRegressor(max_depth=6, random_state=42)",
+          "peak_python_bytes": 43782,
+          "train_ms": 51.19160000322154,
+          "validation_mae_ns": 96320.50865800866
+        }
+      ],
+      "validation_mae_ns": 64893.627450980384
+    },
+    {
+      "abs_error_quantiles_ns": [
+        40249.44101071247,
+        3796728.6219187756,
+        4704333.084354117,
+        5115778.084354117
+      ],
+      "inference_us": 1818.4000000474043,
+      "mae_ns": 1117648.4567197259,
+      "name": "forest",
+      "params": "RandomForestRegressor(max_depth=3, n_estimators=32, n_jobs=1, random_state=42)",
+      "peak_python_bytes": 85987,
+      "r2": -0.07191315783671715,
+      "rmse_ns": 2058202.935224606,
+      "train_ms": 2454.8243999961414,
+      "tuning": [
+        {
+          "params": "RandomForestRegressor(max_depth=3, n_estimators=32, n_jobs=1, random_state=42)",
+          "peak_python_bytes": 85987,
+          "train_ms": 2454.8243999961414,
+          "validation_mae_ns": 83088.31083496235
+        },
+        {
+          "params": "RandomForestRegressor(max_depth=6, n_estimators=32, n_jobs=1, random_state=42)",
+          "peak_python_bytes": 83737,
+          "train_ms": 1599.9078000022564,
+          "validation_mae_ns": 135280.06150309023
+        }
+      ],
+      "validation_mae_ns": 83088.31083496235
+    },
+    {
+      "abs_error_quantiles_ns": [
+        176003.06863323646,
+        3711723.9188998924,
+        4707121.637495682,
+        5118566.637495682
+      ],
+      "inference_us": 175.40000008011702,
+      "mae_ns": 1168436.1624854305,
+      "name": "boosting",
+      "params": "GradientBoostingRegressor(max_depth=2, n_estimators=32, random_state=42)",
+      "peak_python_bytes": 74591,
+      "r2": -0.06756382510284742,
+      "rmse_ns": 2054023.0684188397,
+      "train_ms": 579.3587999942247,
+      "tuning": [
+        {
+          "params": "GradientBoostingRegressor(max_depth=2, n_estimators=32, random_state=42)",
+          "peak_python_bytes": 74591,
+          "train_ms": 579.3587999942247,
+          "validation_mae_ns": 161246.60200301063
+        },
+        {
+          "params": "GradientBoostingRegressor(n_estimators=32, random_state=42)",
+          "peak_python_bytes": 72546,
+          "train_ms": 503.5587999955169,
+          "validation_mae_ns": 222609.93740809732
+        }
+      ],
+      "validation_mae_ns": 161246.60200301063
+    }
+  ],
+  "optimization": [
+    {
+      "bytes": 69632,
+      "control_ns": 63886300,
+      "elapsed_ms": 282.44789999735076,
+      "evaluations": 2,
+      "indexes": [
+        "ql_trips_route"
+      ],
+      "name": "heuristic",
+      "plan_estimates": 0,
+      "prediction_error_ns": null,
+      "trials": [
+        {
+          "bytes": 0,
+          "indexes": [],
+          "weighted_ns": 106769800
+        },
+        {
+          "bytes": 69632,
+          "indexes": [
+            "ql_trips_route"
+          ],
+          "weighted_ns": 71295900
+        }
+      ],
+      "verification": {
+        "candidate_ns": {
+          "max": 61600500,
+          "mean": 46919025,
+          "median": 45122200.0,
+          "min": 35831200,
+          "ops_s": 21.31331586707098,
+          "p95": 61600500,
+          "samples": [
+            35831200,
+            61600500,
+            48251800,
+            41992600
+          ],
+          "stdev": 11023180.483077468
+        },
+        "ci95_high_pct": 59.62522465674703,
+        "ci95_low_pct": 12.90334895216227,
+        "indexes": [
+          "ql_trips_route"
+        ],
+        "median_gain_pct": 45.37567262905664,
+        "pairs": [
+          {
+            "baseline_first": true,
+            "baseline_ns": 88746500,
+            "bytes": 69632,
+            "candidate_ns": 35831200,
+            "improvement_pct": 59.62522465674703,
+            "passed": true,
+            "raw_ns": [
+              {
+                "search-0": [
+                  1921000,
+                  800800,
+                  784700,
+                  1883500,
+                  785800
+                ],
+                "search-1": [
+                  1944000,
+                  1770000,
+                  1312900,
+                  1894400,
+                  1421300
+                ],
+                "update-search": [
+                  135300,
+                  19800,
+                  14800,
+                  14900,
+                  13800
+                ]
+              },
+              {
+                "search-0": [
+                  115000,
+                  98400,
+                  91000,
+                  91200,
+                  87600
+                ],
+                "search-1": [
+                  1276200,
+                  1224300,
+                  993400,
+                  1003100,
+                  953400
+                ],
+                "update-search": [
+                  115000,
+                  21500,
+                  16800,
+                  14800,
+                  15900
+                ]
+              }
+            ],
+            "write_pct": 12.751677852348994
+          },
+          {
+            "baseline_first": false,
+            "baseline_ns": 70726600,
+            "bytes": 69632,
+            "candidate_ns": 61600500,
+            "improvement_pct": 12.90334895216227,
+            "passed": true,
+            "raw_ns": [
+              {
+                "search-0": [
+                  2963400,
+                  816100,
+                  1950900,
+                  774600,
+                  712400
+                ],
+                "search-1": [
+                  1187300,
+                  1121100,
+                  3238100,
+                  1215300,
+                  1125700
+                ],
+                "update-search": [
+                  113800,
+                  51000,
+                  17800,
+                  15400,
+                  13500
+                ]
+              },
+              {
+                "search-0": [
+                  109800,
+                  94100,
+                  90400,
+                  88200,
+                  85700
+                ],
+                "search-1": [
+                  1017600,
+                  1809000,
+                  948800,
+                  2544700,
+                  2206800
+                ],
+                "update-search": [
+                  132900,
+                  25200,
+                  19300,
+                  17200,
+                  17000
+                ]
+              }
+            ],
+            "write_pct": 8.426966292134832
+          },
+          {
+            "baseline_first": true,
+            "baseline_ns": 107173800,
+            "bytes": 69632,
+            "candidate_ns": 48251800,
+            "improvement_pct": 54.9779890234367,
+            "passed": true,
+            "raw_ns": [
+              {
+                "search-0": [
+                  1809100,
+                  832400,
+                  2679400,
+                  840500,
+                  2995800
+                ],
+                "search-1": [
+                  1085400,
+                  4260800,
+                  893100,
+                  2360200,
+                  997800
+                ],
+                "update-search": [
+                  106200,
+                  19000,
+                  15400,
+                  13600,
+                  13400
+                ]
+              },
+              {
+                "search-0": [
+                  188500,
+                  118700,
+                  106000,
+                  100700,
+                  99400
+                ],
+                "search-1": [
+                  1107400,
+                  1697300,
+                  1376400,
+                  1152500,
+                  1371900
+                ],
+                "update-search": [
+                  132600,
+                  22200,
+                  71000,
+                  21600,
+                  16700
+                ]
+              }
+            ],
+            "write_pct": 44.15584415584416
+          },
+          {
+            "baseline_first": false,
+            "baseline_ns": 65381900,
+            "bytes": 69632,
+            "candidate_ns": 41992600,
+            "improvement_pct": 35.77335623467657,
+            "passed": true,
+            "raw_ns": [
+              {
+                "search-0": [
+                  780400,
+                  808400,
+                  735800,
+                  751800,
+                  1251100
+                ],
+                "search-1": [
+                  1011100,
+                  995900,
+                  2901400,
+                  1194700,
+                  1064200
+                ],
+                "update-search": [
+                  121800,
+                  22300,
+                  15600,
+                  15200,
+                  52400
+                ]
+              },
+              {
+                "search-0": [
+                  117900,
+                  102700,
+                  98200,
+                  91300,
+                  87500
+                ],
+                "search-1": [
+                  922000,
+                  1371600,
+                  1024000,
+                  1652200,
+                  1186800
+                ],
+                "update-search": [
+                  124200,
+                  22600,
+                  17400,
+                  15700,
+                  14900
+                ]
+              }
+            ],
+            "write_pct": -21.973094170403588
+          }
+        ],
+        "required": 3,
+        "status": "accepted"
+      },
+      "weighted_ns": 38077400,
+      "write_pct": -14.28571428571429
+    },
+    {
+      "bytes": 69632,
+      "control_ns": 71442800,
+      "elapsed_ms": 1084.0652999977465,
+      "evaluations": 8,
+      "indexes": [
+        "ql_trips_route"
+      ],
+      "name": "greedy",
+      "plan_estimates": 0,
+      "prediction_error_ns": null,
+      "trials": [
+        {
+          "bytes": 0,
+          "indexes": [],
+          "weighted_ns": 80927700
+        },
+        {
+          "bytes": 69632,
+          "indexes": [
+            "ql_trips_route"
+          ],
+          "weighted_ns": 38388200
+        },
+        {
+          "bytes": 90112,
+          "indexes": [
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 65852000
+        },
+        {
+          "bytes": 73728,
+          "indexes": [
+            "ql_trips_distance"
+          ],
+          "weighted_ns": 89089300
+        },
+        {
+          "bytes": 90112,
+          "indexes": [
+            "ql_trips_bucket_distance"
+          ],
+          "weighted_ns": 31825900
+        },
+        {
+          "bytes": 159744,
+          "indexes": [
+            "ql_trips_route",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 56827800
+        },
+        {
+          "bytes": 143360,
+          "indexes": [
+            "ql_trips_distance",
+            "ql_trips_route"
+          ],
+          "weighted_ns": 77672600
+        },
+        {
+          "bytes": 159744,
+          "indexes": [
+            "ql_trips_bucket_distance",
+            "ql_trips_route"
+          ],
+          "weighted_ns": 5426800
+        }
+      ],
+      "verification": {
+        "candidate_ns": {
+          "max": 44937200,
+          "mean": 41079625,
+          "median": 40646700.0,
+          "min": 38087900,
+          "ops_s": 24.342968077240236,
+          "p95": 44937200,
+          "samples": [
+            42170500,
+            44937200,
+            38087900,
+            39122900
+          ],
+          "stdev": 3101079.6156338844
+        },
+        "ci95_high_pct": 66.88946851042847,
+        "ci95_low_pct": 35.54986995889787,
+        "indexes": [
+          "ql_trips_route"
+        ],
+        "median_gain_pct": 50.69039163573113,
+        "pairs": [
+          {
+            "baseline_first": true,
+            "baseline_ns": 127362800,
+            "bytes": 69632,
+            "candidate_ns": 42170500,
+            "improvement_pct": 66.88946851042847,
+            "passed": true,
+            "raw_ns": [
+              {
+                "search-0": [
+                  776200,
+                  1239200,
+                  766900,
+                  1583400,
+                  798100
+                ],
+                "search-1": [
+                  3039200,
+                  878500,
+                  3053800,
+                  2979900,
+                  1080500
+                ],
+                "update-search": [
+                  115500,
+                  22100,
+                  16400,
+                  15200,
+                  15600
+                ]
+              },
+              {
+                "search-0": [
+                  122300,
+                  102000,
+                  94100,
+                  94300,
+                  92200
+                ],
+                "search-1": [
+                  1196500,
+                  1252300,
+                  1333300,
+                  1178200,
+                  1074200
+                ],
+                "update-search": [
+                  183900,
+                  59400,
+                  22100,
+                  17600,
+                  16500
+                ]
+              }
+            ],
+            "write_pct": 34.75609756097561
+          },
+          {
+            "baseline_first": false,
+            "baseline_ns": 77955100,
+            "bytes": 69632,
+            "candidate_ns": 44937200,
+            "improvement_pct": 42.35502231412698,
+            "passed": true,
+            "raw_ns": [
+              {
+                "search-0": [
+                  7919900,
+                  1119100,
+                  791000,
+                  6292600,
+                  825900
+                ],
+                "search-1": [
+                  1034800,
+                  7007400,
+                  992400,
+                  7582100,
+                  1002700
+                ],
+                "update-search": [
+                  106400,
+                  18400,
+                  15500,
+                  13800,
+                  12900
+                ]
+              },
+              {
+                "search-0": [
+                  175500,
+                  134500,
+                  162200,
+                  87900,
+                  81700
+                ],
+                "search-1": [
+                  1233600,
+                  1113800,
+                  2052300,
+                  1012200,
+                  3574900
+                ],
+                "update-search": [
+                  101600,
+                  19500,
+                  16400,
+                  15000,
+                  13900
+                ]
+              }
+            ],
+            "write_pct": 5.806451612903226
+          },
+          {
+            "baseline_first": true,
+            "baseline_ns": 59096700,
+            "bytes": 69632,
+            "candidate_ns": 38087900,
+            "improvement_pct": 35.54986995889787,
+            "passed": true,
+            "raw_ns": [
+              {
+                "search-0": [
+                  724200,
+                  4892500,
+                  724600,
+                  691500,
+                  5151600
+                ],
+                "search-1": [
+                  4955100,
+                  938600,
+                  880600,
+                  875200,
+                  4397200
+                ],
+                "update-search": [
+                  108000,
+                  19000,
+                  15500,
+                  14000,
+                  14400
+                ]
+              },
+              {
+                "search-0": [
+                  355200,
+                  156800,
+                  113200,
+                  100900,
+                  92300
+                ],
+                "search-1": [
+                  870100,
+                  2393700,
+                  1046200,
+                  3148300,
+                  979000
+                ],
+                "update-search": [
+                  108500,
+                  24900,
+                  16300,
+                  14300,
+                  14900
+                ]
+              }
+            ],
+            "write_pct": 5.161290322580645
+          },
+          {
+            "baseline_first": false,
+            "baseline_ns": 95481700,
+            "bytes": 69632,
+            "candidate_ns": 39122900,
+            "improvement_pct": 59.02576095733528,
+            "passed": true,
+            "raw_ns": [
+              {
+                "search-0": [
+                  1023500,
+                  816300,
+                  1980300,
+                  791600,
+                  1346200
+                ],
+                "search-1": [
+                  1708600,
+                  1702100,
+                  1023700,
+                  2600400,
+                  1119700
+                ],
+                "update-search": [
+                  111400,
+                  20000,
+                  14900,
+                  13800,
+                  14700
+                ]
+              },
+              {
+                "search-0": [
+                  104700,
+                  95900,
+                  90100,
+                  86600,
+                  82700
+                ],
+                "search-1": [
+                  1702400,
+                  1107200,
+                  972700,
+                  1718900,
+                  876500
+                ],
+                "update-search": [
+                  120700,
+                  23900,
+                  17700,
+                  17300,
+                  16200
+                ]
+              }
+            ],
+            "write_pct": 18.79194630872483
+          }
+        ],
+        "required": 3,
+        "status": "accepted"
+      },
+      "weighted_ns": 39721500,
+      "write_pct": 9.615384615384626
+    },
+    {
+      "bytes": 0,
+      "control_ns": 97583300,
+      "elapsed_ms": 2654.6430999951554,
+      "evaluations": 11,
+      "indexes": [],
+      "name": "exhaustive",
+      "plan_estimates": 0,
+      "prediction_error_ns": null,
+      "trials": [
+        {
+          "bytes": 0,
+          "indexes": [],
+          "weighted_ns": 151681400
+        },
+        {
+          "bytes": 69632,
+          "indexes": [
+            "ql_trips_route"
+          ],
+          "weighted_ns": 131714800
+        },
+        {
+          "bytes": 90112,
+          "indexes": [
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 280741800
+        },
+        {
+          "bytes": 73728,
+          "indexes": [
+            "ql_trips_distance"
+          ],
+          "weighted_ns": 159778400
+        },
+        {
+          "bytes": 90112,
+          "indexes": [
+            "ql_trips_bucket_distance"
+          ],
+          "weighted_ns": 57746600
+        },
+        {
+          "bytes": 159744,
+          "indexes": [
+            "ql_trips_route",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 142079400
+        },
+        {
+          "bytes": 143360,
+          "indexes": [
+            "ql_trips_distance",
+            "ql_trips_route"
+          ],
+          "weighted_ns": 67515400
+        },
+        {
+          "bytes": 159744,
+          "indexes": [
+            "ql_trips_bucket_distance",
+            "ql_trips_route"
+          ],
+          "weighted_ns": 5117400
+        },
+        {
+          "bytes": 163840,
+          "indexes": [
+            "ql_trips_distance",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 85904100
+        },
+        {
+          "bytes": 180224,
+          "indexes": [
+            "ql_trips_bucket_distance",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 2415300
+        },
+        {
+          "bytes": 163840,
+          "indexes": [
+            "ql_trips_bucket_distance",
+            "ql_trips_distance"
+          ],
+          "weighted_ns": 33263100
+        }
+      ],
+      "verification": {
+        "candidate_ns": {
+          "max": 127430400,
+          "mean": 110712700,
+          "median": 106726000.0,
+          "min": 101968400,
+          "ops_s": 9.032387431613536,
+          "p95": 127430400,
+          "samples": [
+            101968400,
+            105974000,
+            127430400,
+            107478000
+          ],
+          "stdev": 11385119.492272943
+        },
+        "ci95_high_pct": 29.52076705588765,
+        "ci95_low_pct": -43.24200932485415,
+        "indexes": [],
+        "median_gain_pct": -8.463175039007641,
+        "pairs": [
+          {
+            "baseline_first": true,
+            "baseline_ns": 71186100,
+            "bytes": 143360,
+            "candidate_ns": 101968400,
+            "improvement_pct": -43.24200932485415,
+            "passed": false,
+            "raw_ns": [
+              {
+                "search-0": [
+                  774700,
+                  773700,
+                  2946900,
+                  769000,
+                  3704200
+                ],
+                "search-1": [
+                  1206500,
+                  3545100,
+                  1253800,
+                  4274900,
+                  982700
+                ],
+                "update-search": [
+                  115800,
+                  20600,
+                  15300,
+                  14400,
+                  13400
+                ]
+              },
+              {
+                "search-0": [
+                  168600,
+                  114100,
+                  99700,
+                  146900,
+                  91300
+                ],
+                "search-1": [
+                  3371200,
+                  3041200,
+                  3284000,
+                  1944100,
+                  2632900
+                ],
+                "update-search": [
+                  120400,
+                  23800,
+                  17200,
+                  16200,
+                  16100
+                ]
+              }
+            ],
+            "write_pct": 12.418300653594772
+          },
+          {
+            "baseline_first": false,
+            "baseline_ns": 93736700,
+            "bytes": 143360,
+            "candidate_ns": 105974000,
+            "improvement_pct": -13.054972065370341,
+            "passed": false,
+            "raw_ns": [
+              {
+                "search-0": [
+                  944800,
+                  2548200,
+                  863200,
+                  753300,
+                  1662800
+                ],
+                "search-1": [
+                  1786800,
+                  1746100,
+                  999600,
+                  2688800,
+                  1002000
+                ],
+                "update-search": [
+                  104500,
+                  18900,
+                  13900,
+                  13800,
+                  12900
+                ]
+              },
+              {
+                "search-0": [
+                  113000,
+                  99500,
+                  91700,
+                  89600,
+                  87400
+                ],
+                "search-1": [
+                  1742800,
+                  4607900,
+                  2502700,
+                  3194500,
+                  3974700
+                ],
+                "update-search": [
+                  137300,
+                  22700,
+                  16400,
+                  15800,
+                  15200
+                ]
+              }
+            ],
+            "write_pct": 17.985611510791365
+          },
+          {
+            "baseline_first": true,
+            "baseline_ns": 180805600,
+            "bytes": 143360,
+            "candidate_ns": 127430400,
+            "improvement_pct": 29.52076705588765,
+            "passed": true,
+            "raw_ns": [
+              {
+                "search-0": [
+                  4039500,
+                  936700,
+                  3695700,
+                  759800,
+                  3210100
+                ],
+                "search-1": [
+                  916500,
+                  4571900,
+                  919600,
+                  3401400,
+                  1634300
+                ],
+                "update-search": [
+                  109200,
+                  38700,
+                  20800,
+                  14600,
+                  13400
+                ]
+              },
+              {
+                "search-0": [
+                  101800,
+                  84900,
+                  497900,
+                  128800,
+                  94100
+                ],
+                "search-1": [
+                  5992600,
+                  1557400,
+                  4627100,
+                  3581300,
+                  3852200
+                ],
+                "update-search": [
+                  132600,
+                  20900,
+                  17600,
+                  17400,
+                  15400
+                ]
+              }
+            ],
+            "write_pct": -15.384615384615385
+          },
+          {
+            "baseline_first": false,
+            "baseline_ns": 103472200,
+            "bytes": 143360,
+            "candidate_ns": 107478000,
+            "improvement_pct": -3.8713780126449424,
+            "passed": false,
+            "raw_ns": [
+              {
+                "search-0": [
+                  1116400,
+                  831400,
+                  707500,
+                  2068600,
+                  738600
+                ],
+                "search-1": [
+                  2199200,
+                  980600,
+                  2192100,
+                  1112800,
+                  2980500
+                ],
+                "update-search": [
+                  95800,
+                  17800,
+                  13800,
+                  12400,
+                  11700
+                ]
+              },
+              {
+                "search-0": [
+                  3768000,
+                  158300,
+                  143900,
+                  96200,
+                  88300
+                ],
+                "search-1": [
+                  1432600,
+                  1831700,
+                  3176500,
+                  3714700,
+                  3537000
+                ],
+                "update-search": [
+                  297700,
+                  21300,
+                  14800,
+                  13500,
+                  13100
+                ]
+              }
+            ],
+            "write_pct": 7.246376811594203
+          }
+        ],
+        "required": 3,
+        "status": "inconclusive"
+      },
+      "weighted_ns": 61523400,
+      "write_pct": 395.54140127388536
+    },
+    {
+      "bytes": 0,
+      "control_ns": 71164500,
+      "elapsed_ms": 1143.3793999967747,
+      "evaluations": 4,
+      "indexes": [],
+      "name": "ml",
+      "plan_estimates": 11,
+      "prediction_error_ns": 79603802.500607,
+      "trials": [
+        {
+          "bytes": 0,
+          "indexes": [],
+          "weighted_ns": 103182000
+        },
+        {
+          "bytes": 180224,
+          "indexes": [
+            "ql_trips_bucket_distance",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 2437100
+        },
+        {
+          "bytes": 159744,
+          "indexes": [
+            "ql_trips_route",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 85754100
+        },
+        {
+          "bytes": 163840,
+          "indexes": [
+            "ql_trips_distance",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 110541600
+        }
+      ],
+      "verification": {
+        "candidate_ns": {
+          "max": 104158000,
+          "mean": 89342725,
+          "median": 88946150.0,
+          "min": 75320600,
+          "ops_s": 11.192853139413423,
+          "p95": 104158000,
+          "samples": [
+            104158000,
+            75320600,
+            99863400,
+            78028900
+          ],
+          "stdev": 14773846.276754292
+        },
+        "ci95_high_pct": -2.85027483137805,
+        "ci95_low_pct": -61.22406333924108,
+        "indexes": [],
+        "median_gain_pct": -10.62346911962327,
+        "pairs": [
+          {
+            "baseline_first": true,
+            "baseline_ns": 64604500,
+            "bytes": 159744,
+            "candidate_ns": 104158000,
+            "improvement_pct": -61.22406333924108,
+            "passed": false,
+            "raw_ns": [
+              {
+                "search-0": [
+                  802200,
+                  781900,
+                  1841400,
+                  845600,
+                  777700
+                ],
+                "search-1": [
+                  2051100,
+                  994500,
+                  2272200,
+                  950100,
+                  1013500
+                ],
+                "update-search": [
+                  112600,
+                  21200,
+                  16900,
+                  14300,
+                  15200
+                ]
+              },
+              {
+                "search-0": [
+                  51200,
+                  43200,
+                  41000,
+                  40000,
+                  40400
+                ],
+                "search-1": [
+                  4007900,
+                  3096600,
+                  3199500,
+                  1840700,
+                  4032700
+                ],
+                "update-search": [
+                  125100,
+                  3232000,
+                  26800,
+                  17300,
+                  16400
+                ]
+              }
+            ],
+            "write_pct": 58.57988165680474
+          },
+          {
+            "baseline_first": false,
+            "baseline_ns": 66448700,
+            "bytes": 159744,
+            "candidate_ns": 75320600,
+            "improvement_pct": -13.351502738202553,
+            "passed": false,
+            "raw_ns": [
+              {
+                "search-0": [
+                  808500,
+                  773500,
+                  1450600,
+                  770600,
+                  1286600
+                ],
+                "search-1": [
+                  2434300,
+                  1063600,
+                  976900,
+                  1680000,
+                  999400
+                ],
+                "update-search": [
+                  103200,
+                  17700,
+                  14700,
+                  13900,
+                  13400
+                ]
+              },
+              {
+                "search-0": [
+                  48200,
+                  43200,
+                  41500,
+                  37800,
+                  39700
+                ],
+                "search-1": [
+                  2347900,
+                  2029300,
+                  2299300,
+                  2178600,
+                  2829900
+                ],
+                "update-search": [
+                  115700,
+                  22100,
+                  16600,
+                  16000,
+                  15300
+                ]
+              }
+            ],
+            "write_pct": 12.92517006802721
+          },
+          {
+            "baseline_first": true,
+            "baseline_ns": 97095900,
+            "bytes": 159744,
+            "candidate_ns": 99863400,
+            "improvement_pct": -2.85027483137805,
+            "passed": false,
+            "raw_ns": [
+              {
+                "search-0": [
+                  717700,
+                  3063000,
+                  1606100,
+                  777100,
+                  3640500
+                ],
+                "search-1": [
+                  1023200,
+                  898200,
+                  1904600,
+                  992200,
+                  2374800
+                ],
+                "update-search": [
+                  156800,
+                  21900,
+                  28700,
+                  16900,
+                  14200
+                ]
+              },
+              {
+                "search-0": [
+                  46400,
+                  37900,
+                  37500,
+                  36900,
+                  37800
+                ],
+                "search-1": [
+                  3070700,
+                  3677300,
+                  3997800,
+                  1889100,
+                  2378100
+                ],
+                "update-search": [
+                  140900,
+                  21700,
+                  17800,
+                  16200,
+                  14900
+                ]
+              }
+            ],
+            "write_pct": -18.72146118721461
+          },
+          {
+            "baseline_first": false,
+            "baseline_ns": 72319000,
+            "bytes": 159744,
+            "candidate_ns": 78028900,
+            "improvement_pct": -7.895435501043986,
+            "passed": false,
+            "raw_ns": [
+              {
+                "search-0": [
+                  932900,
+                  778300,
+                  1737600,
+                  1012300,
+                  1727800
+                ],
+                "search-1": [
+                  950000,
+                  990000,
+                  964600,
+                  2053400,
+                  1026600
+                ],
+                "update-search": [
+                  139200,
+                  104400,
+                  29400,
+                  15900,
+                  20100
+                ]
+              },
+              {
+                "search-0": [
+                  46300,
+                  136700,
+                  43600,
+                  37100,
+                  139100
+                ],
+                "search-1": [
+                  2377700,
+                  1886400,
+                  3966100,
+                  3520300,
+                  2065500
+                ],
+                "update-search": [
+                  126300,
+                  21600,
+                  18100,
+                  15300,
+                  14300
+                ]
+              }
+            ],
+            "write_pct": -38.435374149659864
+          }
+        ],
+        "required": 3,
+        "status": "inconclusive"
+      },
+      "weighted_ns": 154235600,
+      "write_pct": -11.351351351351347
+    }
+  ],
+  "pca_variance": [
+    0.24531288974745,
+    0.2294218704674485,
+    0.14638127535420004,
+    0.10946521330703521,
+    0.095088570535575,
+    0.08522454703969402,
+    0.03916074209090292,
+    0.016530906572108317,
+    0.014390510952053279,
+    0.011070219467494,
+    0.007531192451398338,
+    0.00042206201464041807
+  ],
+  "sklearn": "1.10.0",
+  "split_sizes": {
+    "test": 20,
+    "train": 198,
+    "validation": 20
+  },
+  "sqlite": "3.49.1",
+  "train_latency_quantiles_ns": [
+    13700.0,
+    23550.0,
+    48850.0,
+    448775.0,
+    2855000.0
+  ],
+  "version": "f84f88dd65a71d9101bb56969d4f2bad84f92cc965d509b1e04c49769d0f9377"
+}
