@@ -1,0 +1,2791 @@
+{
+  "started": "2026-12-23T09:20:58.674101+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "psycopg": "3.3.10",
+  "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "logical_cpus": 12,
+  "memory_bytes": 8259358720,
+  "read_sql": "SELECT count(*), sum(amount) FROM {} WHERE bucket=%s AND amount >= %s",
+  "write_sql": "INSERT INTO {} SELECT %s, n FROM generate_series(1,32) n RETURNING bucket, amount",
+  "repeats": 24,
+  "warmup": 4,
+  "profiles_read_insert_batches": {
+    "read": [
+      100,
+      1
+    ],
+    "mixed": [
+      1,
+      1
+    ],
+    "write": [
+      1,
+      100
+    ]
+  },
+  "cases": [
+    {
+      "size": 2000,
+      "seed": 13,
+      "skewed": false,
+      "parameters": [
+        [
+          66,
+          39
+        ],
+        [
+          50,
+          846
+        ],
+        [
+          93,
+          571
+        ],
+        [
+          11,
+          737
+        ],
+        [
+          81,
+          24
+        ],
+        [
+          38,
+          634
+        ],
+        [
+          46,
+          134
+        ],
+        [
+          35,
+          439
+        ],
+        [
+          29,
+          17
+        ],
+        [
+          66,
+          191
+        ],
+        [
+          10,
+          940
+        ],
+        [
+          98,
+          794
+        ],
+        [
+          60,
+          579
+        ],
+        [
+          18,
+          46
+        ],
+        [
+          32,
+          30
+        ],
+        [
+          26,
+          49
+        ],
+        [
+          25,
+          508
+        ],
+        [
+          83,
+          95
+        ],
+        [
+          83,
+          855
+        ],
+        [
+          56,
+          285
+        ],
+        [
+          70,
+          121
+        ],
+        [
+          92,
+          120
+        ],
+        [
+          19,
+          508
+        ],
+        [
+          26,
+          926
+        ]
+      ],
+      "timings_ns": {
+        "baseline": {
+          "read": {
+            "min": 265100,
+            "max": 743600,
+            "mean": 394179.1666666667,
+            "median": 368650.0,
+            "p95": 679100,
+            "stdev": 123813.09890373041,
+            "ops_s": 2536.9174339080155,
+            "samples": [
+              383000,
+              354600,
+              347100,
+              416900,
+              435900,
+              477500,
+              383500,
+              743600,
+              492500,
+              307200,
+              273400,
+              330800,
+              462100,
+              679100,
+              442300,
+              515400,
+              382700,
+              330600,
+              303200,
+              271300,
+              274800,
+              297800,
+              289900,
+              265100
+            ]
+          },
+          "write": {
+            "min": 157300,
+            "max": 1251100,
+            "mean": 280233.3333333333,
+            "median": 245300.0,
+            "p95": 357900,
+            "stdev": 214516.21539330462,
+            "ops_s": 3568.454859046033,
+            "samples": [
+              317700,
+              212500,
+              246400,
+              1251100,
+              230200,
+              326200,
+              247700,
+              357900,
+              246000,
+              186700,
+              317100,
+              200500,
+              276600,
+              283400,
+              257900,
+              241400,
+              273100,
+              244600,
+              181000,
+              158000,
+              157300,
+              176900,
+              161500,
+              173900
+            ]
+          }
+        },
+        "candidate": {
+          "read": {
+            "min": 177900,
+            "max": 539700,
+            "mean": 301429.1666666667,
+            "median": 277850.0,
+            "p95": 526600,
+            "stdev": 97096.48934309429,
+            "ops_s": 3317.528993821102,
+            "samples": [
+              539700,
+              465400,
+              244600,
+              242900,
+              267400,
+              296300,
+              281400,
+              291500,
+              274300,
+              256700,
+              232800,
+              255500,
+              350400,
+              296500,
+              420600,
+              526600,
+              308100,
+              281800,
+              195900,
+              194500,
+              269600,
+              219000,
+              344900,
+              177900
+            ]
+          },
+          "write": {
+            "min": 176200,
+            "max": 1491500,
+            "mean": 396908.3333333333,
+            "median": 277600.0,
+            "p95": 914700,
+            "stdev": 298579.59526756837,
+            "ops_s": 2519.473430053119,
+            "samples": [
+              914700,
+              286300,
+              221100,
+              1491500,
+              538900,
+              578000,
+              268900,
+              697200,
+              522600,
+              228000,
+              327100,
+              206200,
+              333300,
+              264500,
+              232800,
+              525000,
+              247200,
+              348700,
+              296100,
+              198100,
+              219700,
+              216400,
+              187300,
+              176200
+            ]
+          }
+        }
+      },
+      "plans": {
+        "baseline": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 40.05,
+          "Total Cost": 40.06,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "baseline",
+              "Alias": "baseline",
+              "Startup Cost": 0.0,
+              "Total Cost": 40.0,
+              "Plan Rows": 10,
+              "Plan Width": 4,
+              "Filter": "((amount >= '500'::smallint) AND (bucket = '1'::smallint))"
+            }
+          ]
+        },
+        "candidate": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 19.61,
+          "Total Cost": 19.62,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "candidate",
+              "Alias": "candidate",
+              "Startup Cost": 4.38,
+              "Total Cost": 19.56,
+              "Plan Rows": 10,
+              "Plan Width": 4,
+              "Recheck Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))",
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "trial_idx",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 4.38,
+                  "Plan Rows": 10,
+                  "Plan Width": 0,
+                  "Index Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "index_bytes": 65536,
+      "budget_feasible": {
+        "65536": true,
+        "1048576": true
+      },
+      "write_overhead_pct": 13.167549938850387,
+      "read": {
+        "improvement_pct": 24.630408246304082,
+        "ci95_low_pct": 13.57421875,
+        "ci95_high_pct": 35.03238186615496
+      },
+      "profiles": {
+        "read": {
+          "improvement_pct": 24.057071559079223,
+          "ci95_low_pct": 12.934582636846141,
+          "ci95_high_pct": 35.16939676222381
+        },
+        "mixed": {
+          "improvement_pct": 8.47554503143627,
+          "ci95_low_pct": -14.40917258492342,
+          "ci95_high_pct": 15.727805317710681
+        },
+        "write": {
+          "improvement_pct": -13.036158761855198,
+          "ci95_low_pct": -64.32928107714535,
+          "ci95_high_pct": 3.9877607788595273
+        }
+      }
+    },
+    {
+      "size": 2000,
+      "seed": 13,
+      "skewed": true,
+      "parameters": [
+        [
+          0,
+          574
+        ],
+        [
+          0,
+          934
+        ],
+        [
+          0,
+          421
+        ],
+        [
+          0,
+          64
+        ],
+        [
+          0,
+          657
+        ],
+        [
+          0,
+          284
+        ],
+        [
+          0,
+          181
+        ],
+        [
+          0,
+          264
+        ],
+        [
+          0,
+          237
+        ],
+        [
+          0,
+          937
+        ],
+        [
+          0,
+          37
+        ],
+        [
+          0,
+          236
+        ],
+        [
+          0,
+          364
+        ],
+        [
+          0,
+          876
+        ],
+        [
+          0,
+          602
+        ],
+        [
+          0,
+          877
+        ],
+        [
+          97,
+          51
+        ],
+        [
+          0,
+          336
+        ],
+        [
+          0,
+          247
+        ],
+        [
+          0,
+          442
+        ],
+        [
+          0,
+          180
+        ],
+        [
+          0,
+          772
+        ],
+        [
+          0,
+          339
+        ],
+        [
+          0,
+          112
+        ]
+      ],
+      "timings_ns": {
+        "baseline": {
+          "read": {
+            "min": 246800,
+            "max": 367400,
+            "mean": 305345.8333333333,
+            "median": 294500.0,
+            "p95": 366000,
+            "stdev": 38964.48750120915,
+            "ops_s": 3274.975096543537,
+            "samples": [
+              278000,
+              246800,
+              277900,
+              345700,
+              335800,
+              343900,
+              367400,
+              345100,
+              345700,
+              251700,
+              320600,
+              294100,
+              294900,
+              254500,
+              278500,
+              366000,
+              278800,
+              293500,
+              309900,
+              347000,
+              345500,
+              253100,
+              278000,
+              275900
+            ]
+          },
+          "write": {
+            "min": 134300,
+            "max": 866100,
+            "mean": 207550,
+            "median": 168500.0,
+            "p95": 290600,
+            "stdev": 145558.25369037408,
+            "ops_s": 4818.11611659841,
+            "samples": [
+              157300,
+              148800,
+              155700,
+              866100,
+              176600,
+              193000,
+              230000,
+              181600,
+              175600,
+              290600,
+              263400,
+              161400,
+              152800,
+              150400,
+              152800,
+              202200,
+              154500,
+              185600,
+              152700,
+              220200,
+              185600,
+              142600,
+              147400,
+              134300
+            ]
+          }
+        },
+        "candidate": {
+          "read": {
+            "min": 200100,
+            "max": 385900,
+            "mean": 298475,
+            "median": 302300.0,
+            "p95": 373300,
+            "stdev": 48476.15505272311,
+            "ops_s": 3350.3643521232934,
+            "samples": [
+              280900,
+              304100,
+              287300,
+              307500,
+              276200,
+              385900,
+              373300,
+              335000,
+              328000,
+              204500,
+              345100,
+              338500,
+              300900,
+              213600,
+              260500,
+              283100,
+              200100,
+              317100,
+              299200,
+              298300,
+              337000,
+              244700,
+              303700,
+              338900
+            ]
+          },
+          "write": {
+            "min": 167200,
+            "max": 983700,
+            "mean": 260795.83333333334,
+            "median": 198400.0,
+            "p95": 460000,
+            "stdev": 172640.53753181887,
+            "ops_s": 3834.417088718825,
+            "samples": [
+              182400,
+              197500,
+              176700,
+              983700,
+              192500,
+              323200,
+              212800,
+              218600,
+              200500,
+              199300,
+              308500,
+              190200,
+              194400,
+              183100,
+              197400,
+              441000,
+              187800,
+              227700,
+              183600,
+              200000,
+              253000,
+              460000,
+              178000,
+              167200
+            ]
+          }
+        }
+      },
+      "plans": {
+        "baseline": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 40.01,
+          "Total Cost": 40.02,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "baseline",
+              "Alias": "baseline",
+              "Startup Cost": 0.0,
+              "Total Cost": 40.0,
+              "Plan Rows": 2,
+              "Plan Width": 4,
+              "Filter": "((amount >= '500'::smallint) AND (bucket = '1'::smallint))"
+            }
+          ]
+        },
+        "candidate": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 10.22,
+          "Total Cost": 10.23,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "candidate",
+              "Alias": "candidate",
+              "Startup Cost": 4.3,
+              "Total Cost": 10.21,
+              "Plan Rows": 2,
+              "Plan Width": 4,
+              "Recheck Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))",
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "trial_idx",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 4.3,
+                  "Plan Rows": 2,
+                  "Plan Width": 0,
+                  "Index Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "index_bytes": 57344,
+      "budget_feasible": {
+        "65536": true,
+        "1048576": true
+      },
+      "write_overhead_pct": 17.744807121661733,
+      "read": {
+        "improvement_pct": -2.6485568760611145,
+        "ci95_low_pct": -9.244604316546763,
+        "ci95_high_pct": 11.167361524717094
+      },
+      "profiles": {
+        "read": {
+          "improvement_pct": -2.732790445535027,
+          "ci95_low_pct": -9.30533788474062,
+          "ci95_high_pct": 10.595812971691293
+        },
+        "mixed": {
+          "improvement_pct": -7.008601465434849,
+          "ci95_low_pct": -17.030870620881025,
+          "ci95_high_pct": 5.255735238811583
+        },
+        "write": {
+          "improvement_pct": -17.032131812066464,
+          "ci95_low_pct": -28.566384634149472,
+          "ci95_high_pct": -7.6406152267004535
+        }
+      }
+    },
+    {
+      "size": 2000,
+      "seed": 42,
+      "skewed": false,
+      "parameters": [
+        [
+          31,
+          151
+        ],
+        [
+          16,
+          640
+        ],
+        [
+          34,
+          140
+        ],
+        [
+          77,
+          894
+        ],
+        [
+          34,
+          947
+        ],
+        [
+          52,
+          105
+        ],
+        [
+          58,
+          152
+        ],
+        [
+          12,
+          320
+        ],
+        [
+          74,
+          676
+        ],
+        [
+          39,
+          509
+        ],
+        [
+          86,
+          817
+        ],
+        [
+          22,
+          112
+        ],
+        [
+          41,
+          958
+        ],
+        [
+          30,
+          177
+        ],
+        [
+          82,
+          746
+        ],
+        [
+          31,
+          824
+        ],
+        [
+          9,
+          724
+        ],
+        [
+          14,
+          696
+        ],
+        [
+          6,
+          250
+        ],
+        [
+          41,
+          88
+        ],
+        [
+          54,
+          527
+        ],
+        [
+          33,
+          598
+        ],
+        [
+          16,
+          899
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "timings_ns": {
+        "baseline": {
+          "read": {
+            "min": 222700,
+            "max": 647000,
+            "mean": 312904.1666666667,
+            "median": 291650.0,
+            "p95": 448200,
+            "stdev": 90326.89174984605,
+            "ops_s": 3195.866679095037,
+            "samples": [
+              259100,
+              299600,
+              247300,
+              291800,
+              338100,
+              292300,
+              281600,
+              257000,
+              246400,
+              241900,
+              222700,
+              286200,
+              255700,
+              298600,
+              275500,
+              448200,
+              369300,
+              435300,
+              348500,
+              291500,
+              302600,
+              296600,
+              276900,
+              647000
+            ]
+          },
+          "write": {
+            "min": 138500,
+            "max": 1175100,
+            "mean": 230870.83333333334,
+            "median": 172050.0,
+            "p95": 331200,
+            "stdev": 207002.95834720033,
+            "ops_s": 4331.426302586222,
+            "samples": [
+              199100,
+              214200,
+              142100,
+              1175100,
+              179400,
+              162800,
+              163500,
+              147600,
+              148300,
+              138500,
+              259300,
+              161000,
+              151600,
+              153800,
+              153600,
+              271900,
+              235000,
+              259400,
+              200400,
+              172200,
+              179200,
+              171900,
+              169800,
+              331200
+            ]
+          }
+        },
+        "candidate": {
+          "read": {
+            "min": 159100,
+            "max": 366100,
+            "mean": 225562.5,
+            "median": 223100.0,
+            "p95": 327400,
+            "stdev": 51762.885919311455,
+            "ops_s": 4433.361041839845,
+            "samples": [
+              242100,
+              246600,
+              159100,
+              283200,
+              190700,
+              183100,
+              209400,
+              182700,
+              170300,
+              189400,
+              172100,
+              167300,
+              233500,
+              202700,
+              177400,
+              366100,
+              268600,
+              224700,
+              221500,
+              255700,
+              236200,
+              243500,
+              327400,
+              260200
+            ]
+          },
+          "write": {
+            "min": 163300,
+            "max": 954100,
+            "mean": 290887.5,
+            "median": 216350.0,
+            "p95": 492000,
+            "stdev": 175876.17757091642,
+            "ops_s": 3437.755145889734,
+            "samples": [
+              193700,
+              250400,
+              435900,
+              954100,
+              186400,
+              492000,
+              174100,
+              451100,
+              464200,
+              167200,
+              235800,
+              163300,
+              184700,
+              179300,
+              216500,
+              411400,
+              279400,
+              268900,
+              216200,
+              204800,
+              194800,
+              189400,
+              253000,
+              214700
+            ]
+          }
+        }
+      },
+      "plans": {
+        "baseline": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 40.02,
+          "Total Cost": 40.03,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "baseline",
+              "Alias": "baseline",
+              "Startup Cost": 0.0,
+              "Total Cost": 40.0,
+              "Plan Rows": 5,
+              "Plan Width": 4,
+              "Filter": "((amount >= '500'::smallint) AND (bucket = '1'::smallint))"
+            }
+          ]
+        },
+        "candidate": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 16.04,
+          "Total Cost": 16.05,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "candidate",
+              "Alias": "candidate",
+              "Startup Cost": 4.33,
+              "Total Cost": 16.02,
+              "Plan Rows": 5,
+              "Plan Width": 4,
+              "Recheck Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))",
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "trial_idx",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 4.33,
+                  "Plan Rows": 5,
+                  "Plan Width": 0,
+                  "Index Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "index_bytes": 65536,
+      "budget_feasible": {
+        "65536": true,
+        "1048576": true
+      },
+      "write_overhead_pct": 25.748328974135415,
+      "read": {
+        "improvement_pct": 23.504200240013716,
+        "ci95_low_pct": 15.562403697996919,
+        "ci95_high_pct": 34.2046044659858
+      },
+      "profiles": {
+        "read": {
+          "improvement_pct": 23.17959635527548,
+          "ci95_low_pct": 15.524519199707106,
+          "ci95_high_pct": 33.89535458538721
+        },
+        "mixed": {
+          "improvement_pct": 2.570777741620567,
+          "ci95_low_pct": -19.598428633784373,
+          "ci95_high_pct": 10.543794105437941
+        },
+        "write": {
+          "improvement_pct": -24.775059217500385,
+          "ci95_low_pct": -54.81934622671342,
+          "ci95_high_pct": -7.740057811206251
+        }
+      }
+    },
+    {
+      "size": 2000,
+      "seed": 42,
+      "skewed": true,
+      "parameters": [
+        [
+          21,
+          376
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          11,
+          670
+        ],
+        [
+          0,
+          191
+        ],
+        [
+          0,
+          277
+        ],
+        [
+          0,
+          852
+        ],
+        [
+          0,
+          990
+        ],
+        [
+          0,
+          76
+        ],
+        [
+          0,
+          146
+        ],
+        [
+          0,
+          787
+        ],
+        [
+          0,
+          152
+        ],
+        [
+          0,
+          90
+        ],
+        [
+          58,
+          851
+        ],
+        [
+          0,
+          791
+        ],
+        [
+          0,
+          97
+        ],
+        [
+          63,
+          555
+        ],
+        [
+          0,
+          271
+        ],
+        [
+          0,
+          361
+        ],
+        [
+          0,
+          482
+        ],
+        [
+          78,
+          226
+        ],
+        [
+          0,
+          439
+        ],
+        [
+          11,
+          629
+        ],
+        [
+          0,
+          237
+        ],
+        [
+          0,
+          843
+        ]
+      ],
+      "timings_ns": {
+        "baseline": {
+          "read": {
+            "min": 202500,
+            "max": 734000,
+            "mean": 353112.5,
+            "median": 326350.0,
+            "p95": 502100,
+            "stdev": 115566.25922707342,
+            "ops_s": 2831.9586534036603,
+            "samples": [
+              409000,
+              362400,
+              734000,
+              431200,
+              435100,
+              455000,
+              339600,
+              350900,
+              307000,
+              468700,
+              381800,
+              381900,
+              281000,
+              283200,
+              299700,
+              502100,
+              313100,
+              261600,
+              278100,
+              240500,
+              279200,
+              222000,
+              255100,
+              202500
+            ]
+          },
+          "write": {
+            "min": 125100,
+            "max": 1138200,
+            "mean": 238429.16666666666,
+            "median": 197450.0,
+            "p95": 321900,
+            "stdev": 200822.5335511034,
+            "ops_s": 4194.117749855827,
+            "samples": [
+              240400,
+              206600,
+              312600,
+              1138200,
+              198500,
+              316100,
+              224700,
+              225100,
+              280100,
+              203900,
+              321900,
+              182000,
+              204600,
+              163600,
+              151900,
+              196400,
+              147000,
+              159100,
+              133100,
+              130200,
+              139500,
+              127100,
+              125100,
+              194600
+            ]
+          }
+        },
+        "candidate": {
+          "read": {
+            "min": 148300,
+            "max": 718600,
+            "mean": 326004.1666666667,
+            "median": 285850.0,
+            "p95": 531700,
+            "stdev": 129613.90316986652,
+            "ops_s": 3067.445456985468,
+            "samples": [
+              256400,
+              441800,
+              718600,
+              487900,
+              300700,
+              262500,
+              261900,
+              442600,
+              339600,
+              390500,
+              352100,
+              392700,
+              199800,
+              265500,
+              531700,
+              326600,
+              282700,
+              289000,
+              258600,
+              177000,
+              263500,
+              148300,
+              266200,
+              167900
+            ]
+          },
+          "write": {
+            "min": 144500,
+            "max": 1231100,
+            "mean": 276600,
+            "median": 216850.0,
+            "p95": 769600,
+            "stdev": 237840.81450305844,
+            "ops_s": 3615.3289949385394,
+            "samples": [
+              245700,
+              218500,
+              769600,
+              1231100,
+              223800,
+              189300,
+              229400,
+              223800,
+              215000,
+              243200,
+              366100,
+              227200,
+              185600,
+              187000,
+              226800,
+              288700,
+              180200,
+              215200,
+              162200,
+              188100,
+              152500,
+              144500,
+              164000,
+              160900
+            ]
+          }
+        }
+      },
+      "plans": {
+        "baseline": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 40.02,
+          "Total Cost": 40.02,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "baseline",
+              "Alias": "baseline",
+              "Startup Cost": 0.0,
+              "Total Cost": 40.0,
+              "Plan Rows": 3,
+              "Plan Width": 4,
+              "Filter": "((amount >= '500'::smallint) AND (bucket = '1'::smallint))"
+            }
+          ]
+        },
+        "candidate": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 12.47,
+          "Total Cost": 12.48,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "candidate",
+              "Alias": "candidate",
+              "Startup Cost": 4.31,
+              "Total Cost": 12.46,
+              "Plan Rows": 3,
+              "Plan Width": 4,
+              "Recheck Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))",
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "trial_idx",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 4.31,
+                  "Plan Rows": 3,
+                  "Plan Width": 0,
+                  "Index Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "index_bytes": 57344,
+      "budget_feasible": {
+        "65536": true,
+        "1048576": true
+      },
+      "write_overhead_pct": 9.825272220815396,
+      "read": {
+        "improvement_pct": 12.409989275317912,
+        "ci95_low_pct": -6.9749458707083205,
+        "ci95_high_pct": 25.45380100996315
+      },
+      "profiles": {
+        "read": {
+          "improvement_pct": 12.30361188086232,
+          "ci95_low_pct": -7.382502431785512,
+          "ci95_high_pct": 25.4242601486556
+        },
+        "mixed": {
+          "improvement_pct": 10.804821840099276,
+          "ci95_low_pct": -11.807860262008735,
+          "ci95_high_pct": 18.23850350740452
+        },
+        "write": {
+          "improvement_pct": -9.162642973047852,
+          "ci95_low_pct": -26.7700784090628,
+          "ci95_high_pct": 5.559870582182293
+        }
+      }
+    },
+    {
+      "size": 20000,
+      "seed": 13,
+      "skewed": false,
+      "parameters": [
+        [
+          27,
+          821
+        ],
+        [
+          44,
+          647
+        ],
+        [
+          49,
+          536
+        ],
+        [
+          60,
+          108
+        ],
+        [
+          99,
+          996
+        ],
+        [
+          25,
+          20
+        ],
+        [
+          66,
+          96
+        ],
+        [
+          76,
+          4
+        ],
+        [
+          80,
+          240
+        ],
+        [
+          41,
+          425
+        ],
+        [
+          32,
+          944
+        ],
+        [
+          39,
+          130
+        ],
+        [
+          1,
+          147
+        ],
+        [
+          32,
+          75
+        ],
+        [
+          1,
+          27
+        ],
+        [
+          68,
+          178
+        ],
+        [
+          60,
+          346
+        ],
+        [
+          35,
+          465
+        ],
+        [
+          34,
+          322
+        ],
+        [
+          53,
+          643
+        ],
+        [
+          52,
+          580
+        ],
+        [
+          14,
+          594
+        ],
+        [
+          13,
+          690
+        ],
+        [
+          25,
+          946
+        ]
+      ],
+      "timings_ns": {
+        "baseline": {
+          "read": {
+            "min": 1075700,
+            "max": 2259400,
+            "mean": 1458325,
+            "median": 1421850.0,
+            "p95": 1702900,
+            "stdev": 245445.67848498886,
+            "ops_s": 685.7182041040235,
+            "samples": [
+              1282500,
+              1359300,
+              1680300,
+              1467400,
+              1561100,
+              1371000,
+              1696500,
+              1266000,
+              1652800,
+              1376300,
+              1254400,
+              1269800,
+              2259400,
+              1287400,
+              1470400,
+              1224000,
+              1576400,
+              1628500,
+              1506800,
+              1203900,
+              1702900,
+              1502200,
+              1324800,
+              1075700
+            ]
+          },
+          "write": {
+            "min": 191900,
+            "max": 1698200,
+            "mean": 344325,
+            "median": 270950.0,
+            "p95": 521600,
+            "stdev": 299946.2767114196,
+            "ops_s": 2904.2329194801423,
+            "samples": [
+              280200,
+              225900,
+              271300,
+              1698200,
+              494500,
+              292100,
+              245600,
+              202300,
+              295700,
+              279500,
+              307400,
+              265700,
+              375200,
+              242200,
+              259200,
+              236200,
+              270600,
+              327800,
+              197000,
+              201700,
+              521600,
+              341400,
+              240600,
+              191900
+            ]
+          }
+        },
+        "candidate": {
+          "read": {
+            "min": 236400,
+            "max": 1068500,
+            "mean": 482304.1666666667,
+            "median": 390250.0,
+            "p95": 938200,
+            "stdev": 217647.93565510228,
+            "ops_s": 2073.380387549351,
+            "samples": [
+              344400,
+              938200,
+              318000,
+              513100,
+              534300,
+              723600,
+              394400,
+              592600,
+              432300,
+              1068500,
+              236400,
+              370000,
+              648700,
+              742700,
+              351500,
+              365300,
+              287600,
+              328400,
+              447300,
+              652900,
+              266600,
+              368700,
+              263700,
+              386100
+            ]
+          },
+          "write": {
+            "min": 172900,
+            "max": 5799300,
+            "mean": 612033.3333333334,
+            "median": 400150.0,
+            "p95": 802500,
+            "stdev": 1120119.0017007187,
+            "ops_s": 1633.8979358422744,
+            "samples": [
+              243900,
+              430600,
+              231200,
+              5799300,
+              480500,
+              383500,
+              219300,
+              211900,
+              278800,
+              447900,
+              248300,
+              176500,
+              425900,
+              802500,
+              549400,
+              172900,
+              689300,
+              732400,
+              207100,
+              267400,
+              416800,
+              198300,
+              515200,
+              559900
+            ]
+          }
+        }
+      },
+      "plans": {
+        "baseline": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 444.5,
+          "Total Cost": 444.51,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "baseline",
+              "Alias": "baseline",
+              "Startup Cost": 0.0,
+              "Total Cost": 444.0,
+              "Plan Rows": 100,
+              "Plan Width": 4,
+              "Filter": "((amount >= '500'::smallint) AND (bucket = '1'::smallint))"
+            }
+          ]
+        },
+        "candidate": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 133.31,
+          "Total Cost": 133.32,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "candidate",
+              "Alias": "candidate",
+              "Startup Cost": 5.31,
+              "Total Cost": 132.81,
+              "Plan Rows": 100,
+              "Plan Width": 4,
+              "Recheck Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))",
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "trial_idx",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 5.29,
+                  "Plan Rows": 100,
+                  "Plan Width": 0,
+                  "Index Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "index_bytes": 458752,
+      "budget_feasible": {
+        "65536": false,
+        "1048576": true
+      },
+      "write_overhead_pct": 47.684074552500455,
+      "read": {
+        "improvement_pct": 72.55336357562331,
+        "ci95_low_pct": 60.693003751931144,
+        "ci95_high_pct": 76.38203830632247
+      },
+      "profiles": {
+        "read": {
+          "improvement_pct": 72.36087117959585,
+          "ci95_low_pct": 58.58929225325304,
+          "ci95_high_pct": 76.20074430897141
+        },
+        "mixed": {
+          "improvement_pct": 49.34806498559505,
+          "ci95_low_pct": 39.08909496419768,
+          "ci95_high_pct": 62.786125132057755
+        },
+        "write": {
+          "improvement_pct": -41.03542936321843,
+          "ci95_low_pct": -74.58401050963964,
+          "ci95_high_pct": 14.30321719139329
+        }
+      }
+    },
+    {
+      "size": 20000,
+      "seed": 13,
+      "skewed": true,
+      "parameters": [
+        [
+          0,
+          951
+        ],
+        [
+          0,
+          140
+        ],
+        [
+          0,
+          474
+        ],
+        [
+          2,
+          466
+        ],
+        [
+          0,
+          954
+        ],
+        [
+          0,
+          307
+        ],
+        [
+          0,
+          377
+        ],
+        [
+          0,
+          993
+        ],
+        [
+          0,
+          636
+        ],
+        [
+          0,
+          35
+        ],
+        [
+          97,
+          279
+        ],
+        [
+          0,
+          645
+        ],
+        [
+          0,
+          804
+        ],
+        [
+          0,
+          688
+        ],
+        [
+          0,
+          954
+        ],
+        [
+          0,
+          931
+        ],
+        [
+          0,
+          829
+        ],
+        [
+          0,
+          841
+        ],
+        [
+          0,
+          125
+        ],
+        [
+          0,
+          138
+        ],
+        [
+          93,
+          676
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          323
+        ],
+        [
+          0,
+          590
+        ]
+      ],
+      "timings_ns": {
+        "baseline": {
+          "read": {
+            "min": 968500,
+            "max": 2077300,
+            "mean": 1350779.1666666667,
+            "median": 1313100.0,
+            "p95": 1625000,
+            "stdev": 235092.87337628685,
+            "ops_s": 740.3134610579696,
+            "samples": [
+              1106000,
+              1471500,
+              1466500,
+              1074900,
+              1031200,
+              1270400,
+              1336200,
+              968500,
+              1315700,
+              1565400,
+              1288700,
+              1394600,
+              1432100,
+              1283400,
+              1204000,
+              1310500,
+              1316600,
+              1182700,
+              1618400,
+              1558500,
+              1285500,
+              1625000,
+              2077300,
+              1235100
+            ]
+          },
+          "write": {
+            "min": 130200,
+            "max": 755800,
+            "mean": 255045.83333333334,
+            "median": 232600.0,
+            "p95": 577500,
+            "stdev": 143585.82944241632,
+            "ops_s": 3920.863897011975,
+            "samples": [
+              174900,
+              184600,
+              233700,
+              755800,
+              150300,
+              130200,
+              131300,
+              136300,
+              154100,
+              190100,
+              326900,
+              280400,
+              231500,
+              268700,
+              190800,
+              282500,
+              269900,
+              245000,
+              184900,
+              243700,
+              259300,
+              360300,
+              577500,
+              158400
+            ]
+          }
+        },
+        "candidate": {
+          "read": {
+            "min": 249000,
+            "max": 1962000,
+            "mean": 946070.8333333334,
+            "median": 867250.0,
+            "p95": 1670900,
+            "stdev": 535806.3597973388,
+            "ops_s": 1057.0033075395165,
+            "samples": [
+              319100,
+              1580800,
+              1227500,
+              263100,
+              380600,
+              1425300,
+              1351100,
+              406700,
+              731400,
+              1670900,
+              249000,
+              1025000,
+              620900,
+              1014700,
+              399900,
+              670500,
+              610400,
+              783700,
+              1517800,
+              1566100,
+              347900,
+              1962000,
+              1630500,
+              950800
+            ]
+          },
+          "write": {
+            "min": 174200,
+            "max": 934800,
+            "mean": 318212.5,
+            "median": 255100.0,
+            "p95": 642000,
+            "stdev": 171526.4241590275,
+            "ops_s": 3142.5541108535963,
+            "samples": [
+              505200,
+              261300,
+              248900,
+              934800,
+              187600,
+              174200,
+              185400,
+              210300,
+              211500,
+              226900,
+              336400,
+              428800,
+              193900,
+              238000,
+              344800,
+              241900,
+              270800,
+              283500,
+              330300,
+              372800,
+              642000,
+              336500,
+              248500,
+              222800
+            ]
+          }
+        }
+      },
+      "plans": {
+        "baseline": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 444.1,
+          "Total Cost": 444.11,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "baseline",
+              "Alias": "baseline",
+              "Startup Cost": 0.0,
+              "Total Cost": 444.0,
+              "Plan Rows": 20,
+              "Plan Width": 4,
+              "Filter": "((amount >= '500'::smallint) AND (bucket = '1'::smallint))"
+            }
+          ]
+        },
+        "candidate": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 58.93,
+          "Total Cost": 58.94,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "candidate",
+              "Alias": "candidate",
+              "Startup Cost": 4.49,
+              "Total Cost": 58.83,
+              "Plan Rows": 20,
+              "Plan Width": 4,
+              "Recheck Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))",
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "trial_idx",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 4.49,
+                  "Plan Rows": 20,
+                  "Plan Width": 0,
+                  "Index Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "index_bytes": 245760,
+      "budget_feasible": {
+        "65536": false,
+        "1048576": true
+      },
+      "write_overhead_pct": 9.673258813413588,
+      "read": {
+        "improvement_pct": 33.954001980047224,
+        "ci95_low_pct": 3.509953599760515,
+        "ci95_high_pct": 60.17307541702561
+      },
+      "profiles": {
+        "read": {
+          "improvement_pct": 33.87115168370609,
+          "ci95_low_pct": 3.442321682107015,
+          "ci95_high_pct": 60.04709536243998
+        },
+        "mixed": {
+          "improvement_pct": 25.41280075483566,
+          "ci95_low_pct": 5.700507776322933,
+          "ci95_high_pct": 42.17727357726111
+        },
+        "write": {
+          "improvement_pct": -9.616419728604209,
+          "ci95_low_pct": -52.15307001028365,
+          "ci95_high_pct": 4.009066057114615
+        }
+      }
+    },
+    {
+      "size": 20000,
+      "seed": 42,
+      "skewed": false,
+      "parameters": [
+        [
+          75,
+          500
+        ],
+        [
+          11,
+          884
+        ],
+        [
+          30,
+          165
+        ],
+        [
+          91,
+          712
+        ],
+        [
+          2,
+          309
+        ],
+        [
+          11,
+          537
+        ],
+        [
+          58,
+          408
+        ],
+        [
+          17,
+          236
+        ],
+        [
+          52,
+          811
+        ],
+        [
+          41,
+          746
+        ],
+        [
+          43,
+          574
+        ],
+        [
+          39,
+          861
+        ],
+        [
+          82,
+          349
+        ],
+        [
+          8,
+          308
+        ],
+        [
+          9,
+          334
+        ],
+        [
+          75,
+          279
+        ],
+        [
+          32,
+          109
+        ],
+        [
+          45,
+          725
+        ],
+        [
+          30,
+          258
+        ],
+        [
+          13,
+          79
+        ],
+        [
+          39,
+          751
+        ],
+        [
+          69,
+          175
+        ],
+        [
+          34,
+          273
+        ],
+        [
+          8,
+          157
+        ]
+      ],
+      "timings_ns": {
+        "baseline": {
+          "read": {
+            "min": 929900,
+            "max": 2173700,
+            "mean": 1175116.6666666667,
+            "median": 1115150.0,
+            "p95": 1409600,
+            "stdev": 241583.41554557646,
+            "ops_s": 850.979335385139,
+            "samples": [
+              1348000,
+              1051600,
+              2173700,
+              1177800,
+              1409600,
+              1098600,
+              1193100,
+              1070700,
+              1014900,
+              953200,
+              1118600,
+              929900,
+              1153100,
+              1145500,
+              1097400,
+              1055500,
+              1053100,
+              1010900,
+              1107300,
+              1271300,
+              1249900,
+              1111700,
+              1226600,
+              1180800
+            ]
+          },
+          "write": {
+            "min": 128400,
+            "max": 1109400,
+            "mean": 232437.5,
+            "median": 173950.0,
+            "p95": 336800,
+            "stdev": 196343.69779303708,
+            "ops_s": 4302.231782737295,
+            "samples": [
+              216200,
+              260200,
+              313600,
+              1109400,
+              336800,
+              177800,
+              152000,
+              152900,
+              158200,
+              167000,
+              208400,
+              128400,
+              148100,
+              159800,
+              144200,
+              143500,
+              129700,
+              210500,
+              159000,
+              215700,
+              201300,
+              183100,
+              170100,
+              332600
+            ]
+          }
+        },
+        "candidate": {
+          "read": {
+            "min": 185900,
+            "max": 484600,
+            "mean": 309925,
+            "median": 288250.0,
+            "p95": 480100,
+            "stdev": 103552.8147120232,
+            "ops_s": 3226.5870775187545,
+            "samples": [
+              295800,
+              398200,
+              392600,
+              476200,
+              410200,
+              284600,
+              194600,
+              380500,
+              185900,
+              239200,
+              206300,
+              254100,
+              214100,
+              480100,
+              194600,
+              329500,
+              207100,
+              291900,
+              208200,
+              462100,
+              244500,
+              484600,
+              231700,
+              371600
+            ]
+          },
+          "write": {
+            "min": 152800,
+            "max": 1114100,
+            "mean": 307941.6666666667,
+            "median": 215800.0,
+            "p95": 507700,
+            "stdev": 206282.37277780325,
+            "ops_s": 3247.368278624198,
+            "samples": [
+              187800,
+              248800,
+              206700,
+              1114100,
+              206900,
+              507700,
+              243100,
+              196200,
+              207600,
+              154100,
+              220800,
+              152800,
+              158800,
+              206200,
+              402200,
+              349600,
+              270100,
+              358600,
+              425600,
+              199000,
+              496000,
+              210800,
+              490700,
+              176400
+            ]
+          }
+        }
+      },
+      "plans": {
+        "baseline": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 444.54,
+          "Total Cost": 444.55,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "baseline",
+              "Alias": "baseline",
+              "Startup Cost": 0.0,
+              "Total Cost": 444.0,
+              "Plan Rows": 107,
+              "Plan Width": 4,
+              "Filter": "((amount >= '500'::smallint) AND (bucket = '1'::smallint))"
+            }
+          ]
+        },
+        "candidate": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 135.84,
+          "Total Cost": 135.85,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "candidate",
+              "Alias": "candidate",
+              "Startup Cost": 5.38,
+              "Total Cost": 135.3,
+              "Plan Rows": 107,
+              "Plan Width": 4,
+              "Recheck Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))",
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "trial_idx",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 5.36,
+                  "Plan Rows": 107,
+                  "Plan Width": 0,
+                  "Index Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "index_bytes": 458752,
+      "budget_feasible": {
+        "65536": false,
+        "1048576": true
+      },
+      "write_overhead_pct": 24.05863753952284,
+      "read": {
+        "improvement_pct": 74.15145944491772,
+        "ci95_low_pct": 65.90507275941792,
+        "ci95_high_pct": 79.5327061525551
+      },
+      "profiles": {
+        "read": {
+          "improvement_pct": 73.80901121870545,
+          "ci95_low_pct": 65.7883968807768,
+          "ci95_high_pct": 79.41955468982496
+        },
+        "mixed": {
+          "improvement_pct": 53.33205447918665,
+          "ci95_low_pct": 49.06917949896575,
+          "ci95_high_pct": 61.371514694800304
+        },
+        "write": {
+          "improvement_pct": -18.148090270293583,
+          "ci95_low_pct": -82.49569355639251,
+          "ci95_high_pct": 4.439982049689722
+        }
+      }
+    },
+    {
+      "size": 20000,
+      "seed": 42,
+      "skewed": true,
+      "parameters": [
+        [
+          51,
+          303
+        ],
+        [
+          0,
+          320
+        ],
+        [
+          0,
+          480
+        ],
+        [
+          0,
+          924
+        ],
+        [
+          0,
+          44
+        ],
+        [
+          0,
+          754
+        ],
+        [
+          20,
+          946
+        ],
+        [
+          0,
+          651
+        ],
+        [
+          97,
+          13
+        ],
+        [
+          0,
+          765
+        ],
+        [
+          49,
+          824
+        ],
+        [
+          0,
+          53
+        ],
+        [
+          0,
+          519
+        ],
+        [
+          0,
+          188
+        ],
+        [
+          0,
+          110
+        ],
+        [
+          0,
+          589
+        ],
+        [
+          0,
+          762
+        ],
+        [
+          0,
+          629
+        ],
+        [
+          0,
+          328
+        ],
+        [
+          0,
+          214
+        ],
+        [
+          53,
+          503
+        ],
+        [
+          89,
+          253
+        ],
+        [
+          0,
+          631
+        ],
+        [
+          0,
+          329
+        ]
+      ],
+      "timings_ns": {
+        "baseline": {
+          "read": {
+            "min": 1185400,
+            "max": 3957500,
+            "mean": 1901679.1666666667,
+            "median": 1782050.0,
+            "p95": 3062100,
+            "stdev": 630022.2646025516,
+            "ops_s": 525.851057070177,
+            "samples": [
+              1487600,
+              1670800,
+              1626700,
+              1206900,
+              1583300,
+              1240700,
+              1185400,
+              1552600,
+              1881400,
+              1371400,
+              1407800,
+              1792600,
+              1854700,
+              2141100,
+              2642800,
+              3957500,
+              2368500,
+              1803700,
+              2236600,
+              2068600,
+              1680800,
+              2045200,
+              1771500,
+              3062100
+            ]
+          },
+          "write": {
+            "min": 184300,
+            "max": 899400,
+            "mean": 426325,
+            "median": 367250.0,
+            "p95": 828700,
+            "stdev": 198786.9128970276,
+            "ops_s": 2345.628335190289,
+            "samples": [
+              219800,
+              272400,
+              221200,
+              828700,
+              264200,
+              184300,
+              216500,
+              316400,
+              327200,
+              284700,
+              515500,
+              303800,
+              382000,
+              522400,
+              574400,
+              796200,
+              548900,
+              470700,
+              438200,
+              391700,
+              352500,
+              336200,
+              564500,
+              899400
+            ]
+          }
+        },
+        "candidate": {
+          "read": {
+            "min": 246300,
+            "max": 2894000,
+            "mean": 1287520.8333333333,
+            "median": 1246900.0,
+            "p95": 2367400,
+            "stdev": 774664.3957668641,
+            "ops_s": 776.6864613841201,
+            "samples": [
+              255300,
+              1894200,
+              1036000,
+              448100,
+              1616700,
+              826000,
+              253100,
+              1278300,
+              517400,
+              1215500,
+              246300,
+              2367400,
+              1304400,
+              2301900,
+              2093500,
+              1489500,
+              1006000,
+              1723400,
+              1995900,
+              2156400,
+              347000,
+              495100,
+              1139100,
+              2894000
+            ]
+          },
+          "write": {
+            "min": 182500,
+            "max": 1072700,
+            "mean": 482891.6666666667,
+            "median": 450900.0,
+            "p95": 906100,
+            "stdev": 230355.06037545542,
+            "ops_s": 2070.8578528655494,
+            "samples": [
+              191100,
+              663300,
+              219400,
+              906100,
+              255600,
+              201400,
+              182500,
+              445600,
+              293600,
+              456000,
+              830100,
+              539800,
+              445800,
+              393400,
+              511200,
+              582500,
+              463900,
+              675300,
+              458600,
+              660000,
+              414100,
+              342500,
+              384900,
+              1072700
+            ]
+          }
+        }
+      },
+      "plans": {
+        "baseline": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 444.08,
+          "Total Cost": 444.09,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "baseline",
+              "Alias": "baseline",
+              "Startup Cost": 0.0,
+              "Total Cost": 444.0,
+              "Plan Rows": 17,
+              "Plan Width": 4,
+              "Filter": "((amount >= '500'::smallint) AND (bucket = '1'::smallint))"
+            }
+          ]
+        },
+        "candidate": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 51.83,
+          "Total Cost": 51.84,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "candidate",
+              "Alias": "candidate",
+              "Startup Cost": 4.46,
+              "Total Cost": 51.75,
+              "Plan Rows": 17,
+              "Plan Width": 4,
+              "Recheck Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))",
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "trial_idx",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 4.46,
+                  "Plan Rows": 17,
+                  "Plan Width": 0,
+                  "Index Cond": "((bucket = '1'::smallint) AND (amount >= '500'::smallint))"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "index_bytes": 237568,
+      "budget_feasible": {
+        "65536": false,
+        "1048576": true
+      },
+      "write_overhead_pct": 22.77739959155889,
+      "read": {
+        "improvement_pct": 30.03002160433209,
+        "ci95_low_pct": 5.620328015173491,
+        "ci95_high_pct": 49.47879322706966
+      },
+      "profiles": {
+        "read": {
+          "improvement_pct": 29.947718627187825,
+          "ci95_low_pct": 5.433110682665437,
+          "ci95_high_pct": 49.42732622505099
+        },
+        "mixed": {
+          "improvement_pct": 21.12891986062718,
+          "ci95_low_pct": -5.4383779371966146,
+          "ci95_high_pct": 39.38211382113821
+        },
+        "write": {
+          "improvement_pct": -20.412155535782706,
+          "ci95_low_pct": -46.990195767363645,
+          "ci95_high_pct": 10.874141444128085
+        }
+      }
+    }
+  ],
+  "postgres": "17.12",
+  "elapsed_seconds": 5.592999999993481
+}

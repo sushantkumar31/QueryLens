@@ -16,7 +16,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install ".[test]"
       - run: python -m coverage run --source=querylens -m pytest -q
-      - run: python -m coverage report --fail-under=90
+      - name: Check offline CLI coverage
+        run: python -m coverage report --include="*/benchmark.py,*/cli.py,*/database.py,*/plans.py,*/recommender.py,*/reporting.py,*/server.py,*/study.py,*/validation.py,*/workload.py" --fail-under=90
       - run: python -m pip wheel . --no-deps --wheel-dir dist
       - run: python -c "import zipfile,glob; z=zipfile.ZipFile(glob.glob('dist/*.whl')[0]); assert all('querylens/web/'+n in z.namelist() for n in ['app.js','index.html','style.css'])"
       - run: python scripts/site.py
@@ -26,9 +27,33 @@ jobs:
       - run: querylens compare reports/check reports/check --strict
       - run: python examples/library.py reports/books.db --seed 42
       - run: querylens run reports/books.db reports/custom --workload examples/library.json --repeats 3 --exhaustive
+  platform:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -c requirements-platform.txt ".[platform,test,ml]" ruff pip-audit
+      - run: ruff check src tests scripts migrations
+      - name: Start disposable PostgreSQL on loopback
+        run: |
+          export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$POSTGRES_PASSWORD"
+          docker run -d --rm --name ql-postgres -e POSTGRES_PASSWORD -p 127.0.0.1:5432:5432 postgres:17-alpine
+          timeout 60 bash -c 'until docker exec ql-postgres pg_isready -h 127.0.0.1 -U postgres; do sleep 2; done'
+          echo "QUERYLENS_TEST_POSTGRES=postgresql://postgres:$POSTGRES_PASSWORD@127.0.0.1:5432/postgres" >> "$GITHUB_ENV"
+      - run: python -m coverage run --source=querylens -m pytest -q
+      - run: python -m coverage report --fail-under=85
+      - run: python -m pip_audit --disable-pip --no-deps -r requirements-platform.txt
+      - run: node --check src/querylens/console/app.js
+      - run: docker build -f deployment/Dockerfile .
   release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: test
+    needs: [test, platform]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -56,7 +81,7 @@ jobs:
             --notes-file docs/release.md dist/*.whl dist/SHA256SUMS
   pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: test
+    needs: [test, platform]
     runs-on: ubuntu-latest
     permissions:
       contents: read

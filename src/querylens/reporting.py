@@ -143,6 +143,10 @@ Positive savings are faster. Writes exclude commit and rollback. Limits apply to
 <td>{r["speedup"]:.2f}×</td><td>{r["write_pct"]:+.1f}%</td>
 <td>{r["bytes"] / 1024:.1f}</td><td>{r["feasible"]}</td></tr>"""
         page += "</table>"
+        predicted = data.get("predictive", {}).get(profile)
+        if predicted:
+            decision = predicted["verification"]
+            page += f"<p>Predictive verification <strong>{escape(decision['status'])}</strong> · Recommended indexes {escape(', '.join(decision['indexes']) or 'none')}</p>"
         check = data.get("verification", {}).get(profile)
         if check:
             passes = sum(pair["passed"] for pair in check["pairs"])

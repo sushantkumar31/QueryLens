@@ -1,6 +1,49 @@
 # QueryLens
 
-QueryLens benchmarks SQLite workloads and recommends indexes under storage and write-cost limits. Supply your own database and parameterized SQL through the CLI, or generate synthetic orders in the local dashboard. Every experiment runs on a private snapshot.
+QueryLens evaluates whether an index saves enough read time to justify its storage and write costs. The offline CLI runs SQLite benchmarks on private snapshots. The development console adds read-only SQLite and PostgreSQL inspection, queued SQLite studies, regression analysis and experimental ML ranking.
+
+## Engineering console · 3.0 development preview
+
+**Verified locally** with 97 passing tests and 91% statement coverage using a live PostgreSQL test source. A Docker Compose smoke test exercised the Nginx proxy, login, job execution and report persistence across an API restart. Hosted CI and production deployment are separate checks.
+
+[Final audit](docs/FINAL_AUDIT.md) · [Reproduce the measurements](results/audit/README.md) · [Release notes](docs/release-3-preview.md) · [Resume bullets](docs/CASE_STUDY.md#evidence-backed-resume-bullets)
+
+![Recorded SQLite study in the recruiter demo](docs/recruiter-demo.png)
+
+To explore ten recorded studies locally, install the package and run `python scripts/site.py`, then `python -m http.server 8081 --bind 127.0.0.1 --directory dist/site`. Open [the recorded demo](http://127.0.0.1:8081). It uses synthetic results and requires no login. The live console below uses separate private state.
+
+From this checkout on Python 3.11+ in a virtual environment, run the following in PowerShell 7.1 or newer. The first start creates an administrator in a private application database. Use a new password of 12–256 characters.
+
+```powershell
+python -m pip install -c requirements-platform.txt -e ".[platform,test]"
+$env:QL_ADMIN_PASSWORD = Read-Host "Local bootstrap password" -MaskInput
+python -m uvicorn querylens.api:create_app --factory --host 127.0.0.1 --no-access-log
+```
+
+Open [localhost](http://127.0.0.1:8000) and sign in as `admin`. Inspect the sample query in **Query explorer**. In **Benchmark lab**, enable the ML shortlist, start a study and open the completed job. **Experiments** exports the underlying measurements. The console runs on CPU without a language model. Use one server process. The recorded GitHub Pages demo remains read-only.
+
+![Measured optimization results with storage and write costs](docs/console.png)
+
+[Query plan](docs/console-plan.png) · [Model lab](docs/console-model.png) · [API and deployment](docs/PLATFORM.md) · [Security review](docs/SECURITY_REVIEW.md) · [Case study](docs/CASE_STUDY.md) · [Validation ledger](docs/REQUIREMENTS_MATRIX.md)
+
+```mermaid
+flowchart LR
+    UI[Console] --> API[FastAPI and JWT]
+    API --> S[Read-only schema and plans]
+    API --> DB[(SQLite or PostgreSQL metadata)]
+    DB --> Q[Single scheduler]
+    Q --> P[Isolated Python process]
+    P --> L[SQLite snapshot and benchmark engine]
+    L --> M[Optional Ridge shortlist]
+    M --> V[Paired verification]
+    L --> V
+    V --> DB
+    API --> A[Cited evidence selector]
+```
+
+The stack combines SQLGlot, SQLAlchemy, Alembic, FastAPI and plain browser JavaScript. Optional training uses scikit-learn and NumPy, with pandas for data profiling and MLflow for tracking. See [training and replay](docs/ML.md), [migration and PostgreSQL experiments](docs/DATABASE.md), [concurrency and SQL analysis](docs/ANALYSIS.md) and [known limits](docs/KNOWN_ISSUES.md).
+
+In the repeated PostgreSQL trial, a composite index improved reads by 72.6% on one 20,000-row fixture while slowing insert batches by 47.7%. All eight write-heavy estimates were negative. The ML shortlist timed four configurations versus eleven for exhaustive search but produced worse final weighted latency in the fresh comparison. The optional 135M language model selected the expected citation for just one of five supported questions. Leave local model selection disabled for normal use.
 
 **[Explore the live demo](https://sushantkumar31.github.io/QueryLens/)** · [Download the latest release](https://github.com/sushantkumar31/QueryLens/releases/latest) · [Read the experiments](docs/study.md) · [See how it works](docs/engineering.md)
 
@@ -72,7 +115,7 @@ querylens run library.db reports/library --workload workload.json --budget 20000
 
 Use unique IDs, positive integer frequencies and at least one SELECT. Bind positional parameters with an array or named parameters with a JSON object. Mark INSERT, UPDATE and DELETE operations with `"write":true`. Each operation runs independently. Writes are rolled back on isolated copies. With only reads, write overhead is reported as zero because no writes were measured.
 
-The file defines one `custom` profile. Omit `--suite` and `--profile`. Use trusted files and deterministic statements with bounded results. SQL and bound values appear in the local reports. Existing indexes stay in the baseline. Custom workloads run through the CLI only.
+The file defines one `custom` profile. Omit `--suite` and `--profile`. Use trusted files and deterministic statements with bounded results. SQL and bound values appear in the local reports. Existing indexes stay in the baseline. The development console also accepts JSON workloads for administrator-configured SQLite paths.
 
 ## Run a reproducible comparison
 
@@ -93,11 +136,11 @@ Open `reports/first/index.html` for the report. Each run saves raw samples, SQL,
 
 ## Trust model and limitations
 
-Only run trusted files locally. The dashboard binds to loopback and accepts synthetic settings. Custom SQL is CLI-only. Avoid sensitive values in shared reports. Use deterministic SQL, unique tie-breakers for limited results and bounded result sets. Statement timings exclude durable commits and concurrency. See [validation limits](docs/engineering.md) and the [mobile dashboard](docs/mobile.png).
+Only run trusted files locally. The legacy `querylens serve` dashboard binds to loopback and accepts synthetic settings. Avoid sensitive values in shared reports. Use deterministic SQL, unique tie-breakers for limited results and bounded result sets. Main study timings exclude durable commits and concurrency. See [validation limits](docs/engineering.md) and the [mobile dashboard](docs/mobile.png).
 
 ## Development
 
-Use trusted SQLite databases, workloads and reports only. The local web app uses the predefined synthetic workloads. Leave room for a snapshot, trial copy, indexes and journals.
+Use trusted SQLite databases, workloads and reports only. Leave room for a snapshot, trial copy, indexes and journals.
 
 | Task | Command |
 | --- | --- |
@@ -113,4 +156,4 @@ The reproduction script requires a fresh `reports/reproduction/` path. Recorded 
 
 ## Maintenance
 
-The 2.2 feature set is frozen. Future investigations could repeat the matrix across independent hosts and measure durable commits separately. [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+The GitHub installation above targets the stable 2.2 CLI. The development console requires this checkout. [Changelog](CHANGELOG.md) · [MIT license](LICENSE)

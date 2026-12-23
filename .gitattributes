@@ -1,0 +1,4 @@
+deployment/*.sh text eol=lf
+results/ml/**/*.json text eol=lf
+results/audit/replay/**/*.json text eol=lf
+results/audit/refit/**/*.json text eol=lf

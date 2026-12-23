@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "question": "orders columns",
+      "target": "schema/orders",
+      "sources": [
+        "schema/orders",
+        "plan/1",
+        "docs/ANALYSIS/3"
+      ],
+      "hit": true,
+      "grounded": true,
+      "ms": 372.72010000015143
+    },
+    {
+      "question": "plan scan",
+      "target": "plan/1",
+      "sources": [
+        "plan/1",
+        "docs/ANALYSIS/8",
+        "docs/ML/7"
+      ],
+      "hit": true,
+      "grounded": true,
+      "ms": 220.773699998972
+    },
+    {
+      "question": "rewrite skipped",
+      "target": "rewrite",
+      "sources": [
+        "rewrite",
+        "docs/ANALYSIS/6",
+        "docs/engineering/6"
+      ],
+      "hit": true,
+      "grounded": true,
+      "ms": 274.0516999983811
+    },
+    {
+      "question": "index recommendation",
+      "target": "verification/mixed",
+      "sources": [
+        "verification/mixed",
+        "docs/ML/13",
+        "docs/engineering/13"
+      ],
+      "hit": true,
+      "grounded": true,
+      "ms": 138.78719999775058
+    },
+    {
+      "question": "greedy latency",
+      "target": "results/mixed/greedy",
+      "sources": [
+        "results/mixed/greedy",
+        "docs/engineering/11",
+        "docs/engineering/13"
+      ],
+      "hit": true,
+      "grounded": true,
+      "ms": 127.90250000398373
+    },
+    {
+      "question": "lunar eclipse",
+      "target": null,
+      "sources": [],
+      "hit": true,
+      "grounded": true,
+      "ms": 261.4930000054301
+    }
+  ],
+  "peak_python_bytes": 235947
+}

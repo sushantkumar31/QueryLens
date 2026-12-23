@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QueryLens · Console</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <circle
+            cx="13"
+            cy="13"
+            r="10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+          />
+          <path
+            d="M20 20L29 29M8 16V12 M13 16V7 M18 16V10"
+            stroke="currentColor"
+            stroke-width="3"
+          />
+        </svg>
+        QueryLens</strong
+      ><span id="identity">Engineering console</span
+      ><button hidden id="logout">Sign out</button>
+    </header>
+    <p id="notice" role="status"></p>
+    <form id="login">
+      <small>LOCAL WORKSPACE</small>
+      <h1>Sign in to QueryLens</h1>
+      <label
+        >Username<input
+          required
+          name="username"
+          value="admin"
+          autocomplete="username" /></label
+      ><label
+        >Password<input
+          type="password"
+          required
+          name="password"
+          autocomplete="current-password" /></label
+      ><button class="primary">Sign in</button>
+    </form>
+    <div hidden id="workspace">
+      <nav aria-label="Workspace">
+        <small>WORKSPACE</small><button>Overview</button
+        ><button>Database</button><button>Query explorer</button
+        ><button>Benchmark lab</button><button>Optimization</button
+        ><button>Experiments</button><button>Model lab</button
+        ><button>Assistant</button>
+      </nav>
+      <main>
+        <div class="row">
+          <h1 id="title">Overview</h1>
+          <label>Connection<select id="source"></select></label>
+        </div>
+        <section>
+          <div class="cards" id="stats"></div>
+          <article>
+            <h2>Benchmark history</h2>
+            <div id="trend"></div>
+          </article>
+          <article>
+            <h2>Recent regressions</h2>
+            <div id="recent"></div>
+            <div id="rolling"></div>
+          </article>
+        </section>
+        <section hidden><div id="schema"></div></section>
+        <section hidden>
+          <article>
+            <label
+              >SQL statement<textarea id="sql" spellcheck="false" rows="5">
+SELECT customer_id, total_amount
+FROM orders
+WHERE status = 'paid' AND 1=1
+ORDER BY total_amount DESC</textarea></label
+            ><label>Positional parameters<input id="params" value="[]" /></label
+            ><button id="plan" class="primary">Inspect plan</button>
+          </article>
+          <div id="analysis"></div>
+        </section>
+        <section hidden>
+          <article>
+            <h2>SQLite study</h2>
+            <div class="cards">
+              <label>Workload<select id="work"></select></label
+              ><label
+                >Profile<select id="profile">
+                  <option>mixed</option>
+                  <option>read</option>
+                  <option>write</option>
+                </select></label
+              ><label
+                >Repeats<input
+                  type="number"
+                  id="repeats"
+                  min="3"
+                  max="99"
+                  value="7" /></label
+              ><label
+                >Warm-up runs<input
+                  type="number"
+                  id="warmup"
+                  min="1"
+                  max="10"
+                  value="2" /></label
+              ><label
+                >Storage limit (bytes)<input
+                  id="budget"
+                  type="number"
+                  value="1048576" /></label
+              ><label
+                >Write limit (%)<input id="write" type="number" value="100"
+              /></label>
+            </div>
+            <label
+              ><input type="checkbox" id="predictive" /> Also verify ML
+              shortlist (up to 64 MiB)</label
+            >
+            <p id="eligibility"></p>
+            <button class="primary" id="run">Start benchmark</button>
+          </article>
+          <details>
+            <summary>Save a custom workload</summary>
+            <label>Name<input id="workname" value="customer_lookup" /></label
+            ><label
+              >Operations JSON<textarea id="operations" rows="6">
+[{"id":"lookup","sql":"SELECT COUNT(*) FROM orders WHERE customer_id = ?","params":[1],"frequency":100}]</textarea></label
+            ><button id="save">Save workload</button>
+          </details>
+          <article>
+            <h2>Job queue</h2>
+            <div id="queue"></div>
+          </article>
+        </section>
+        <section hidden>
+          <div id="opt">
+            Open a completed experiment to see recommendations.
+          </div>
+        </section>
+        <section hidden>
+          <article>
+            <h2>Completed studies</h2>
+            <div id="history"></div>
+          </article>
+          <article>
+            <h2>Compare experiments</h2>
+            <div class="row">
+              <label>Baseline<select id="base"></select></label
+              ><label>Current<select id="current"></select></label
+              ><button id="compare">Check regressions</button>
+            </div>
+            <div id="delta"></div>
+          </article>
+        </section>
+        <section hidden>
+          <div id="models"></div>
+          <article>
+            <h2>Explain a prediction</h2>
+            <label
+              >Feature vector<textarea id="features" rows="6"></textarea></label
+            ><button id="predict" class="primary">Predict latency</button>
+            <div id="prediction"></div>
+          </article>
+        </section>
+        <section hidden>
+          <article>
+            <small>READ-ONLY EVIDENCE</small>
+            <h2>Investigate this connection</h2>
+            <label
+              >Question<input
+                id="question"
+                value="What columns are in orders?" /></label
+            ><label
+              ><input type="checkbox" id="include" /> Include current query
+              plan</label
+            ><label>Experiment<select id="evidence"></select></label
+            ><label>Compare with<select id="prior"></select></label>
+            <button id="ask" class="primary">Find evidence</button>
+            <div id="answer"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

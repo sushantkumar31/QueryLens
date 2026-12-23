@@ -1,0 +1,4960 @@
+{
+  "frontier": {
+    "mixed": [
+      0,
+      1,
+      4,
+      5
+    ]
+  },
+  "verification": {
+    "mixed": {
+      "status": "accepted",
+      "indexes": [
+        "ql_order_items_order_id",
+        "ql_orders_customer_id"
+      ],
+      "pairs": [
+        {
+          "baseline_first": true,
+          "bytes": 40960,
+          "raw_ns": [
+            {
+              "customer": [
+                29700,
+                30800,
+                32100
+              ],
+              "recent": [
+                58100,
+                35200,
+                33900
+              ],
+              "range": [
+                66400,
+                67300,
+                65500
+              ],
+              "join": [
+                105200,
+                104200,
+                104600
+              ],
+              "nested": [
+                93600,
+                93100,
+                91400
+              ],
+              "insert": [
+                11900,
+                14000,
+                9800
+              ],
+              "update": [
+                849500,
+                25900,
+                14000
+              ]
+            },
+            {
+              "customer": [
+                2800,
+                2600,
+                2600
+              ],
+              "recent": [
+                7600,
+                7300,
+                7000
+              ],
+              "range": [
+                66000,
+                72100,
+                73200
+              ],
+              "join": [
+                6700,
+                6700,
+                6600
+              ],
+              "nested": [
+                86000,
+                85900,
+                84900
+              ],
+              "insert": [
+                20900,
+                22600,
+                18700
+              ],
+              "update": [
+                100800,
+                14200,
+                11200
+              ]
+            }
+          ],
+          "baseline_ns": 4179700,
+          "candidate_ns": 1737800,
+          "improvement_pct": 58.42285331483121,
+          "write_pct": -22.60596546310832,
+          "passed": true
+        },
+        {
+          "baseline_first": false,
+          "bytes": 40960,
+          "raw_ns": [
+            {
+              "customer": [
+                27900,
+                25800,
+                26400
+              ],
+              "recent": [
+                27900,
+                27500,
+                26600
+              ],
+              "range": [
+                51600,
+                52400,
+                59500
+              ],
+              "join": [
+                96900,
+                84200,
+                82300
+              ],
+              "nested": [
+                76000,
+                76600,
+                78100
+              ],
+              "insert": [
+                11600,
+                8700,
+                9000
+              ],
+              "update": [
+                10200,
+                8400,
+                9300
+              ]
+            },
+            {
+              "customer": [
+                2000,
+                2200,
+                1900
+              ],
+              "recent": [
+                5600,
+                5400,
+                5700
+              ],
+              "range": [
+                63300,
+                64000,
+                68400
+              ],
+              "join": [
+                6100,
+                6000,
+                6000
+              ],
+              "nested": [
+                76000,
+                74100,
+                74800
+              ],
+              "insert": [
+                14300,
+                23200,
+                16500
+              ],
+              "update": [
+                15100,
+                8600,
+                8500
+              ]
+            }
+          ],
+          "baseline_ns": 2887200,
+          "candidate_ns": 1298800,
+          "improvement_pct": 55.015239678581324,
+          "write_pct": 22.10144927536232,
+          "passed": true
+        },
+        {
+          "baseline_first": true,
+          "bytes": 40960,
+          "raw_ns": [
+            {
+              "customer": [
+                26900,
+                23800,
+                23800
+              ],
+              "recent": [
+                28400,
+                28400,
+                26700
+              ],
+              "range": [
+                53800,
+                55500,
+                53800
+              ],
+              "join": [
+                86000,
+                87200,
+                85900
+              ],
+              "nested": [
+                83400,
+                82000,
+                79900
+              ],
+              "insert": [
+                9600,
+                8400,
+                7600
+              ],
+              "update": [
+                9400,
+                8300,
+                7800
+              ]
+            },
+            {
+              "customer": [
+                1900,
+                2300,
+                2200
+              ],
+              "recent": [
+                5800,
+                5500,
+                5400
+              ],
+              "range": [
+                52600,
+                52800,
+                52500
+              ],
+              "join": [
+                4900,
+                4900,
+                4900
+              ],
+              "nested": [
+                76700,
+                75200,
+                75700
+              ],
+              "insert": [
+                13900,
+                13100,
+                13900
+              ],
+              "update": [
+                7900,
+                8100,
+                7700
+              ]
+            }
+          ],
+          "baseline_ns": 2839200,
+          "candidate_ns": 1168600,
+          "improvement_pct": 58.84051845590307,
+          "write_pct": 18.8,
+          "passed": true
+        },
+        {
+          "baseline_first": false,
+          "bytes": 40960,
+          "raw_ns": [
+            {
+              "customer": [
+                28900,
+                23900,
+                23600
+              ],
+              "recent": [
+                29500,
+                27800,
+                27400
+              ],
+              "range": [
+                51700,
+                52700,
+                53800
+              ],
+              "join": [
+                87800,
+                90300,
+                85500
+              ],
+              "nested": [
+                76800,
+                76500,
+                72700
+              ],
+              "insert": [
+                8600,
+                8100,
+                7800
+              ],
+              "update": [
+                8400,
+                7800,
+                7700
+              ]
+            },
+            {
+              "customer": [
+                2100,
+                2000,
+                1900
+              ],
+              "recent": [
+                5400,
+                5600,
+                5300
+              ],
+              "range": [
+                51500,
+                52900,
+                51700
+              ],
+              "join": [
+                4800,
+                4800,
+                4700
+              ],
+              "nested": [
+                77200,
+                77200,
+                77400
+              ],
+              "insert": [
+                14200,
+                14100,
+                14000
+              ],
+              "update": [
+                8000,
+                7700,
+                7600
+              ]
+            }
+          ],
+          "baseline_ns": 2790300,
+          "candidate_ns": 1154000,
+          "improvement_pct": 58.64243988101638,
+          "write_pct": 24.47257383966245,
+          "passed": true
+        }
+      ],
+      "required": 3,
+      "median_gain_pct": 58.532646597923794,
+      "candidate_ns": {
+        "min": 1154000,
+        "max": 1737800,
+        "mean": 1339800,
+        "median": 1233700.0,
+        "p95": 1737800,
+        "stdev": 273200.8296717514,
+        "ops_s": 746.3800567248843,
+        "samples": [
+          1737800,
+          1298800,
+          1168600,
+          1154000
+        ]
+      },
+      "ci95_low_pct": 55.015239678581324,
+      "ci95_high_pct": 58.84051845590307
+    }
+  },
+  "meta": {
+    "snapshot_sha256": "dfde9684f05ac8b97f909ddf77d8a12e7fc2288473fa38afd01a3de49d879fba",
+    "format": 2,
+    "time": "2026-12-23T09:22:21.090604+00:00",
+    "seed": 42,
+    "distribution": "uniform",
+    "counts": {
+      "customers": 100,
+      "orders": 1000,
+      "products": 500,
+      "order_items": 2005
+    },
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "threads": 12,
+    "os": "Windows-11-10.0.26300-SP0",
+    "repeats": 3,
+    "warmup": 3,
+    "max_write": 100,
+    "budget": 1048576,
+    "verification_rounds": 4,
+    "max_rows": 100000,
+    "storage": "memory"
+  },
+  "workloads": {
+    "mixed": [
+      {
+        "id": "customer",
+        "sql": "SELECT COUNT(*) FROM orders WHERE customer_id=?",
+        "params": [
+          1
+        ],
+        "frequency": 20,
+        "write": false
+      },
+      {
+        "id": "recent",
+        "sql": "SELECT order_id, total_amount FROM orders WHERE customer_id=?\n                  AND status=? ORDER BY order_date DESC, order_id DESC LIMIT 20",
+        "params": [
+          1,
+          "paid"
+        ],
+        "frequency": 40,
+        "write": false
+      },
+      {
+        "id": "range",
+        "sql": "SELECT status, SUM(total_amount) FROM orders\n                  WHERE order_date>=? GROUP BY status",
+        "params": [
+          "2024-12-01"
+        ],
+        "frequency": 4,
+        "write": false
+      },
+      {
+        "id": "join",
+        "sql": "SELECT SUM(i.quantity) FROM order_items i JOIN orders o\n                  ON i.order_id=o.order_id WHERE o.customer_id=?",
+        "params": [
+          1
+        ],
+        "frequency": 5,
+        "write": false
+      },
+      {
+        "id": "nested",
+        "sql": "SELECT COUNT(*) FROM orders WHERE total_amount >\n                  (SELECT AVG(total_amount) FROM orders)",
+        "params": [],
+        "frequency": 1,
+        "write": false
+      },
+      {
+        "id": "insert",
+        "sql": "INSERT INTO orders VALUES(NULL,?,?,?,?) RETURNING *",
+        "params": [
+          1,
+          "2025-01-01",
+          "new",
+          500
+        ],
+        "frequency": 20,
+        "write": true
+      },
+      {
+        "id": "update",
+        "sql": "UPDATE orders SET status=CASE WHEN status='new' THEN 'paid'\n                  ELSE 'new' END WHERE order_id=? RETURNING *",
+        "params": [
+          1
+        ],
+        "frequency": 40,
+        "write": true
+      }
+    ]
+  },
+  "results": {
+    "mixed": {
+      "none": {
+        "indexes": [],
+        "bytes": 0,
+        "weighted_ns": 2735700,
+        "saved_ns": 0,
+        "write_pct": 0.0,
+        "feasible": true,
+        "improvement_pct": 0.0,
+        "speedup": 1.0,
+        "regression_pct": 0.0
+      },
+      "naive": {
+        "indexes": [
+          "ql_orders_customer_id",
+          "ql_orders_order_date",
+          "ql_orders_status",
+          "ql_orders_total_amount"
+        ],
+        "bytes": 73728,
+        "weighted_ns": 2901200,
+        "saved_ns": -165500,
+        "write_pct": 144.75806451612902,
+        "feasible": false,
+        "improvement_pct": -6.049639945900501,
+        "speedup": 0.942954639459534,
+        "regression_pct": 6.049639945900501
+      },
+      "single_query": {
+        "indexes": [
+          "ql_orders_customer_id_status_order_date"
+        ],
+        "bytes": 28672,
+        "weighted_ns": 1851600,
+        "saved_ns": 884100,
+        "write_pct": 67.33870967741936,
+        "feasible": true,
+        "improvement_pct": 32.31714003728479,
+        "speedup": 1.4774789371354504,
+        "regression_pct": -32.31714003728479
+      },
+      "greedy": {
+        "indexes": [
+          "ql_order_items_order_id",
+          "ql_orders_customer_id"
+        ],
+        "bytes": 40960,
+        "weighted_ns": 1318500,
+        "saved_ns": 1417200,
+        "write_pct": 35.08064516129032,
+        "feasible": true,
+        "improvement_pct": 51.80392586906459,
+        "speedup": 2.07485779294653,
+        "regression_pct": -51.80392586906459
+      }
+    }
+  },
+  "trials": [
+    {
+      "indexes": [],
+      "bytes": 0,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 27700,
+          "max": 44700,
+          "mean": 33600,
+          "median": 28400,
+          "p95": 44700,
+          "stdev": 9619.251530134765,
+          "ops_s": 29761.904761904763,
+          "samples": [
+            44700,
+            28400,
+            27700
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 21,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 25100,
+          "max": 26100,
+          "mean": 25666.666666666668,
+          "median": 25800,
+          "p95": 26100,
+          "stdev": 513.1601439446885,
+          "ops_s": 38961.03896103896,
+          "samples": [
+            26100,
+            25100,
+            25800
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 46800,
+          "max": 47700,
+          "mean": 47233.333333333336,
+          "median": 47200,
+          "p95": 47700,
+          "stdev": 450.92497528228944,
+          "ops_s": 21171.48906139732,
+          "samples": [
+            47700,
+            47200,
+            46800
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SCAN i",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "BLOOM FILTER ON o (order_id=?)",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 15,
+              "parent": 0,
+              "detail": "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 75500,
+          "max": 77900,
+          "mean": 76666.66666666667,
+          "median": 76600,
+          "p95": 77900,
+          "stdev": 1201.3880860626732,
+          "ops_s": 13043.478260869564,
+          "samples": [
+            76600,
+            77900,
+            75500
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 66300,
+          "max": 75200,
+          "mean": 69800,
+          "median": 67900,
+          "p95": 75200,
+          "stdev": 4744.470465710583,
+          "ops_s": 14326.647564469915,
+          "samples": [
+            67900,
+            66300,
+            75200
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 51,
+              "parent": 0,
+              "detail": "SCAN order_items",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 8300,
+          "max": 9800,
+          "mean": 8966.666666666666,
+          "median": 8800,
+          "p95": 9800,
+          "stdev": 763.7626158259733,
+          "ops_s": 111524.16356877325,
+          "samples": [
+            9800,
+            8800,
+            8300
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 7700,
+          "max": 8600,
+          "mean": 8100,
+          "median": 8000,
+          "p95": 8600,
+          "stdev": 458.257569495584,
+          "ops_s": 123456.79012345678,
+          "samples": [
+            8600,
+            8000,
+            7700
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_order_items_order_id",
+        "ql_orders_customer_id"
+      ],
+      "bytes": 40960,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 2200,
+          "max": 2400,
+          "mean": 2333.3333333333335,
+          "median": 2400,
+          "p95": 2400,
+          "stdev": 115.47005383792515,
+          "ops_s": 428571.4285714285,
+          "samples": [
+            2400,
+            2400,
+            2200
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 25,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 6000,
+          "max": 6300,
+          "mean": 6166.666666666667,
+          "median": 6200,
+          "p95": 6300,
+          "stdev": 152.75252316519467,
+          "ops_s": 162162.16216216216,
+          "samples": [
+            6300,
+            6200,
+            6000
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 59300,
+          "max": 60700,
+          "mean": 60200,
+          "median": 60600,
+          "p95": 60700,
+          "stdev": 781.0249675906655,
+          "ops_s": 16611.295681063122,
+          "samples": [
+            59300,
+            60700,
+            60600
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH o USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 11,
+              "parent": 0,
+              "detail": "SEARCH i USING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 5400,
+          "max": 5700,
+          "mean": 5533.333333333333,
+          "median": 5500,
+          "p95": 5700,
+          "stdev": 152.75252316519467,
+          "ops_s": 180722.89156626508,
+          "samples": [
+            5500,
+            5700,
+            5400
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 79700,
+          "max": 83000,
+          "mean": 81766.66666666667,
+          "median": 82600,
+          "p95": 83000,
+          "stdev": 1800.9256878986798,
+          "ops_s": 12229.922543823888,
+          "samples": [
+            83000,
+            79700,
+            82600
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 55,
+              "parent": 0,
+              "detail": "SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 15300,
+          "max": 16300,
+          "mean": 15700,
+          "median": 15500,
+          "p95": 16300,
+          "stdev": 529.1502622129182,
+          "ops_s": 63694.267515923566,
+          "samples": [
+            16300,
+            15300,
+            15500
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 8500,
+          "max": 9100,
+          "mean": 8866.666666666666,
+          "median": 9000,
+          "p95": 9100,
+          "stdev": 321.4550253664318,
+          "ops_s": 112781.95488721805,
+          "samples": [
+            9000,
+            9100,
+            8500
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_orders_order_date",
+        "ql_orders_total_amount"
+      ],
+      "bytes": 40960,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 26000,
+          "max": 28400,
+          "mean": 27233.333333333332,
+          "median": 27300,
+          "p95": 28400,
+          "stdev": 1201.3880860626732,
+          "ops_s": 36719.70624235006,
+          "samples": [
+            28400,
+            26000,
+            27300
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN orders USING INDEX ql_orders_order_date",
+              "labels": [
+                "SCAN",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 136200,
+          "max": 155400,
+          "mean": 143200,
+          "median": 138000,
+          "p95": 155400,
+          "stdev": 10603.772913449251,
+          "ops_s": 6983.2402234636875,
+          "samples": [
+            155400,
+            138000,
+            136200
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_order_date (order_date>?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 30200,
+          "max": 30700,
+          "mean": 30466.666666666668,
+          "median": 30500,
+          "p95": 30700,
+          "stdev": 251.66114784235833,
+          "ops_s": 32822.75711159737,
+          "samples": [
+            30700,
+            30200,
+            30500
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SCAN i",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "BLOOM FILTER ON o (order_id=?)",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 15,
+              "parent": 0,
+              "detail": "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 91300,
+          "max": 189500,
+          "mean": 124566.66666666667,
+          "median": 92900,
+          "p95": 189500,
+          "stdev": 56239.606447176826,
+          "ops_s": 8027.829810008027,
+          "samples": [
+            91300,
+            189500,
+            92900
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount>?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 11,
+              "parent": 6,
+              "detail": "SCAN orders USING COVERING INDEX ql_orders_total_amount",
+              "labels": [
+                "SCAN",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 33500,
+          "max": 34500,
+          "mean": 33966.666666666664,
+          "median": 33900,
+          "p95": 34500,
+          "stdev": 503.32229568471666,
+          "ops_s": 29440.628066732093,
+          "samples": [
+            33900,
+            33500,
+            34500
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 59,
+              "parent": 0,
+              "detail": "SCAN order_items",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 14000,
+          "max": 14900,
+          "mean": 14466.666666666666,
+          "median": 14500,
+          "p95": 14900,
+          "stdev": 450.92497528228944,
+          "ops_s": 69124.42396313364,
+          "samples": [
+            14500,
+            14900,
+            14000
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 8300,
+          "max": 8800,
+          "mean": 8500,
+          "median": 8400,
+          "p95": 8800,
+          "stdev": 264.5751311064591,
+          "ops_s": 117647.05882352941,
+          "samples": [
+            8800,
+            8300,
+            8400
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_order_items_order_id",
+        "ql_orders_order_date"
+      ],
+      "bytes": 49152,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 26900,
+          "max": 40700,
+          "mean": 31633.333333333332,
+          "median": 27300,
+          "p95": 40700,
+          "stdev": 7854.510381515409,
+          "ops_s": 31612.22339304531,
+          "samples": [
+            26900,
+            40700,
+            27300
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN orders USING INDEX ql_orders_order_date",
+              "labels": [
+                "SCAN",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 141000,
+          "max": 143400,
+          "mean": 142433.33333333334,
+          "median": 142900,
+          "p95": 143400,
+          "stdev": 1266.2279942148386,
+          "ops_s": 7020.828457758015,
+          "samples": [
+            142900,
+            143400,
+            141000
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_order_date (order_date>?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 30300,
+          "max": 30700,
+          "mean": 30466.666666666668,
+          "median": 30400,
+          "p95": 30700,
+          "stdev": 208.16659994661327,
+          "ops_s": 32822.75711159737,
+          "samples": [
+            30700,
+            30400,
+            30300
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN o",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 9,
+              "parent": 0,
+              "detail": "SEARCH i USING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 30200,
+          "max": 31700,
+          "mean": 30766.666666666668,
+          "median": 30400,
+          "p95": 31700,
+          "stdev": 814.4527815247078,
+          "ops_s": 32502.708559046587,
+          "samples": [
+            31700,
+            30200,
+            30400
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 87000,
+          "max": 104300,
+          "mean": 94766.66666666667,
+          "median": 93000,
+          "p95": 104300,
+          "stdev": 8784.266237616739,
+          "ops_s": 10552.233556102708,
+          "samples": [
+            104300,
+            93000,
+            87000
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 55,
+              "parent": 0,
+              "detail": "SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 9200,
+          "max": 10200,
+          "mean": 9700,
+          "median": 9700,
+          "p95": 10200,
+          "stdev": 500.0,
+          "ops_s": 103092.78350515464,
+          "samples": [
+            9700,
+            9200,
+            10200
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 8800,
+          "max": 9500,
+          "mean": 9266.666666666666,
+          "median": 9500,
+          "p95": 9500,
+          "stdev": 404.14518843273805,
+          "ops_s": 107913.6690647482,
+          "samples": [
+            9500,
+            9500,
+            8800
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_order_items_order_id"
+      ],
+      "bytes": 24576,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 21500,
+          "max": 23500,
+          "mean": 22833.333333333332,
+          "median": 23500,
+          "p95": 23500,
+          "stdev": 1154.7005383792516,
+          "ops_s": 43795.620437956204,
+          "samples": [
+            23500,
+            21500,
+            23500
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 21,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 24300,
+          "max": 25700,
+          "mean": 25200,
+          "median": 25600,
+          "p95": 25700,
+          "stdev": 781.0249675906655,
+          "ops_s": 39682.53968253968,
+          "samples": [
+            25700,
+            24300,
+            25600
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 49100,
+          "max": 49800,
+          "mean": 49333.333333333336,
+          "median": 49100,
+          "p95": 49800,
+          "stdev": 404.14518843273805,
+          "ops_s": 20270.27027027027,
+          "samples": [
+            49800,
+            49100,
+            49100
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN o",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 9,
+              "parent": 0,
+              "detail": "SEARCH i USING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 25000,
+          "max": 26400,
+          "mean": 25800,
+          "median": 26000,
+          "p95": 26400,
+          "stdev": 721.1102550927978,
+          "ops_s": 38759.68992248062,
+          "samples": [
+            26000,
+            26400,
+            25000
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 67900,
+          "max": 85500,
+          "mean": 74533.33333333333,
+          "median": 70200,
+          "p95": 85500,
+          "stdev": 9566.782809980235,
+          "ops_s": 13416.815742397139,
+          "samples": [
+            70200,
+            67900,
+            85500
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 51,
+              "parent": 0,
+              "detail": "SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 6700,
+          "max": 7800,
+          "mean": 7266.666666666667,
+          "median": 7300,
+          "p95": 7800,
+          "stdev": 550.7570547286102,
+          "ops_s": 137614.67889908256,
+          "samples": [
+            7300,
+            7800,
+            6700
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 7200,
+          "max": 7700,
+          "mean": 7500,
+          "median": 7600,
+          "p95": 7700,
+          "stdev": 264.5751311064591,
+          "ops_s": 133333.33333333334,
+          "samples": [
+            7700,
+            7600,
+            7200
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_orders_customer_id"
+      ],
+      "bytes": 16384,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 1700,
+          "max": 1900,
+          "mean": 1800,
+          "median": 1800,
+          "p95": 1900,
+          "stdev": 100.0,
+          "ops_s": 555555.5555555555,
+          "samples": [
+            1800,
+            1900,
+            1700
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 25,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 4800,
+          "max": 5200,
+          "mean": 5000,
+          "median": 5000,
+          "p95": 5200,
+          "stdev": 200.0,
+          "ops_s": 200000.0,
+          "samples": [
+            5200,
+            4800,
+            5000
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 47800,
+          "max": 49000,
+          "mean": 48333.333333333336,
+          "median": 48200,
+          "p95": 49000,
+          "stdev": 611.0100926607787,
+          "ops_s": 20689.655172413793,
+          "samples": [
+            47800,
+            49000,
+            48200
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN i",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "BLOOM FILTER ON o (customer_id=? AND rowid=?)",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 17,
+              "parent": 0,
+              "detail": "SEARCH o USING INDEX ql_orders_customer_id (customer_id=? AND rowid=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 94700,
+          "max": 95400,
+          "mean": 95133.33333333333,
+          "median": 95300,
+          "p95": 95400,
+          "stdev": 378.59388972001824,
+          "ops_s": 10511.56271899089,
+          "samples": [
+            95400,
+            95300,
+            94700
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 67300,
+          "max": 67900,
+          "mean": 67666.66666666667,
+          "median": 67800,
+          "p95": 67900,
+          "stdev": 321.4550253664318,
+          "ops_s": 14778.325123152708,
+          "samples": [
+            67900,
+            67800,
+            67300
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 55,
+              "parent": 0,
+              "detail": "SCAN order_items",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 14100,
+          "max": 15000,
+          "mean": 14433.333333333334,
+          "median": 14200,
+          "p95": 15000,
+          "stdev": 493.28828623162474,
+          "ops_s": 69284.06466512702,
+          "samples": [
+            15000,
+            14200,
+            14100
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 7800,
+          "max": 8700,
+          "mean": 8133.333333333333,
+          "median": 7900,
+          "p95": 8700,
+          "stdev": 493.28828623162474,
+          "ops_s": 122950.81967213115,
+          "samples": [
+            8700,
+            7900,
+            7800
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_orders_order_date"
+      ],
+      "bytes": 24576,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 24600,
+          "max": 25900,
+          "mean": 25433.333333333332,
+          "median": 25800,
+          "p95": 25900,
+          "stdev": 723.4178138070235,
+          "ops_s": 39318.47968545216,
+          "samples": [
+            25800,
+            24600,
+            25900
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN orders USING INDEX ql_orders_order_date",
+              "labels": [
+                "SCAN",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 128400,
+          "max": 130000,
+          "mean": 129233.33333333333,
+          "median": 129300,
+          "p95": 130000,
+          "stdev": 802.0806277010643,
+          "ops_s": 7737.941707505804,
+          "samples": [
+            129300,
+            130000,
+            128400
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_order_date (order_date>?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 31300,
+          "max": 32800,
+          "mean": 31900,
+          "median": 31600,
+          "p95": 32800,
+          "stdev": 793.7253933193772,
+          "ops_s": 31347.96238244514,
+          "samples": [
+            32800,
+            31600,
+            31300
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SCAN i",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "BLOOM FILTER ON o (order_id=?)",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 15,
+              "parent": 0,
+              "detail": "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 91700,
+          "max": 97500,
+          "mean": 95033.33333333333,
+          "median": 95900,
+          "p95": 97500,
+          "stdev": 2995.5522584881296,
+          "ops_s": 10522.62364082778,
+          "samples": [
+            91700,
+            95900,
+            97500
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 84900,
+          "max": 86000,
+          "mean": 85500,
+          "median": 85600,
+          "p95": 86000,
+          "stdev": 556.7764362830022,
+          "ops_s": 11695.906432748538,
+          "samples": [
+            85600,
+            84900,
+            86000
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 55,
+              "parent": 0,
+              "detail": "SCAN order_items",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 9600,
+          "max": 10500,
+          "mean": 9966.666666666666,
+          "median": 9800,
+          "p95": 10500,
+          "stdev": 472.58156262526086,
+          "ops_s": 100334.44816053512,
+          "samples": [
+            10500,
+            9800,
+            9600
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 9300,
+          "max": 9400,
+          "mean": 9333.333333333334,
+          "median": 9300,
+          "p95": 9400,
+          "stdev": 57.735026918962575,
+          "ops_s": 107142.85714285713,
+          "samples": [
+            9300,
+            9400,
+            9300
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_orders_status"
+      ],
+      "bytes": 16384,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 27700,
+          "max": 29900,
+          "mean": 28433.333333333332,
+          "median": 27700,
+          "p95": 29900,
+          "stdev": 1270.1705922171766,
+          "ops_s": 35169.98827667058,
+          "samples": [
+            29900,
+            27700,
+            27700
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_status (status=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 25,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 45800,
+          "max": 47600,
+          "mean": 46800,
+          "median": 47000,
+          "p95": 47600,
+          "stdev": 916.515138991168,
+          "ops_s": 21367.521367521367,
+          "samples": [
+            47000,
+            45800,
+            47600
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "SCAN orders USING INDEX ql_orders_status",
+              "labels": [
+                "SCAN",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 133900,
+          "max": 137300,
+          "mean": 135166.66666666666,
+          "median": 134300,
+          "p95": 137300,
+          "stdev": 1858.3146486355138,
+          "ops_s": 7398.273736128237,
+          "samples": [
+            137300,
+            134300,
+            133900
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SCAN i",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "BLOOM FILTER ON o (order_id=?)",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 15,
+              "parent": 0,
+              "detail": "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 94600,
+          "max": 171900,
+          "mean": 121866.66666666667,
+          "median": 99100,
+          "p95": 171900,
+          "stdev": 43388.516145788315,
+          "ops_s": 8205.689277899342,
+          "samples": [
+            94600,
+            171900,
+            99100
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 83100,
+          "max": 83700,
+          "mean": 83400,
+          "median": 83400,
+          "p95": 83700,
+          "stdev": 300.0,
+          "ops_s": 11990.407673860911,
+          "samples": [
+            83400,
+            83700,
+            83100
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 55,
+              "parent": 0,
+              "detail": "SCAN order_items",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 12800,
+          "max": 14000,
+          "mean": 13400,
+          "median": 13400,
+          "p95": 14000,
+          "stdev": 600.0,
+          "ops_s": 74626.86567164179,
+          "samples": [
+            14000,
+            12800,
+            13400
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 12800,
+          "max": 13600,
+          "mean": 13133.333333333334,
+          "median": 13000,
+          "p95": 13600,
+          "stdev": 416.33319989322655,
+          "ops_s": 76142.13197969543,
+          "samples": [
+            13600,
+            13000,
+            12800
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_orders_total_amount"
+      ],
+      "bytes": 16384,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 30900,
+          "max": 45200,
+          "mean": 36700,
+          "median": 34000,
+          "p95": 45200,
+          "stdev": 7522.6325179421065,
+          "ops_s": 27247.956403269756,
+          "samples": [
+            45200,
+            34000,
+            30900
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 21,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 30600,
+          "max": 32800,
+          "mean": 31433.333333333332,
+          "median": 30900,
+          "p95": 32800,
+          "stdev": 1193.0353445448854,
+          "ops_s": 31813.36161187699,
+          "samples": [
+            32800,
+            30900,
+            30600
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 61400,
+          "max": 61800,
+          "mean": 61600,
+          "median": 61600,
+          "p95": 61800,
+          "stdev": 200.0,
+          "ops_s": 16233.766233766233,
+          "samples": [
+            61400,
+            61600,
+            61800
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SCAN i",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "BLOOM FILTER ON o (order_id=?)",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 15,
+              "parent": 0,
+              "detail": "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 98900,
+          "max": 102700,
+          "mean": 100500,
+          "median": 99900,
+          "p95": 102700,
+          "stdev": 1969.771560359221,
+          "ops_s": 9950.248756218905,
+          "samples": [
+            102700,
+            98900,
+            99900
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount>?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 11,
+              "parent": 6,
+              "detail": "SCAN orders USING COVERING INDEX ql_orders_total_amount",
+              "labels": [
+                "SCAN",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 35600,
+          "max": 39800,
+          "mean": 37800,
+          "median": 38000,
+          "p95": 39800,
+          "stdev": 2107.1307505705477,
+          "ops_s": 26455.026455026455,
+          "samples": [
+            39800,
+            35600,
+            38000
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 55,
+              "parent": 0,
+              "detail": "SCAN order_items",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 12400,
+          "max": 13000,
+          "mean": 12633.333333333334,
+          "median": 12500,
+          "p95": 13000,
+          "stdev": 321.4550253664318,
+          "ops_s": 79155.67282321899,
+          "samples": [
+            13000,
+            12500,
+            12400
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 9000,
+          "max": 9500,
+          "mean": 9200,
+          "median": 9100,
+          "p95": 9500,
+          "stdev": 264.5751311064591,
+          "ops_s": 108695.65217391304,
+          "samples": [
+            9100,
+            9500,
+            9000
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_orders_customer_id_status_order_date"
+      ],
+      "bytes": 28672,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 2400,
+          "max": 2700,
+          "mean": 2566.6666666666665,
+          "median": 2600,
+          "p95": 2700,
+          "stdev": 152.75252316519467,
+          "ops_s": 389610.38961038965,
+          "samples": [
+            2700,
+            2600,
+            2400
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_customer_id_status_order_date (customer_id=? AND status=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 2700,
+          "max": 2800,
+          "mean": 2733.3333333333335,
+          "median": 2700,
+          "p95": 2800,
+          "stdev": 57.735026918962575,
+          "ops_s": 365853.65853658534,
+          "samples": [
+            2800,
+            2700,
+            2700
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 65500,
+          "max": 68100,
+          "mean": 67200,
+          "median": 68000,
+          "p95": 68100,
+          "stdev": 1473.0919862656235,
+          "ops_s": 14880.952380952382,
+          "samples": [
+            68000,
+            68100,
+            65500
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SCAN i",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "BLOOM FILTER ON o (order_id=?)",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 15,
+              "parent": 0,
+              "detail": "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 92900,
+          "max": 105700,
+          "mean": 99366.66666666667,
+          "median": 99500,
+          "p95": 105700,
+          "stdev": 6401.0415819094105,
+          "ops_s": 10063.737001006373,
+          "samples": [
+            105700,
+            99500,
+            92900
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 89500,
+          "max": 94500,
+          "mean": 92033.33333333333,
+          "median": 92100,
+          "p95": 94500,
+          "stdev": 2500.6665778014735,
+          "ops_s": 10865.628395508875,
+          "samples": [
+            92100,
+            94500,
+            89500
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 57,
+              "parent": 0,
+              "detail": "SCAN order_items",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 15300,
+          "max": 18400,
+          "mean": 16800,
+          "median": 16700,
+          "p95": 18400,
+          "stdev": 1552.4174696260025,
+          "ops_s": 59523.80952380953,
+          "samples": [
+            18400,
+            16700,
+            15300
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 11900,
+          "max": 12400,
+          "mean": 12233.333333333334,
+          "median": 12400,
+          "p95": 12400,
+          "stdev": 288.6751345948129,
+          "ops_s": 81743.86920980926,
+          "samples": [
+            12400,
+            12400,
+            11900
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_orders_customer_id",
+        "ql_orders_order_date",
+        "ql_orders_status",
+        "ql_orders_total_amount"
+      ],
+      "bytes": 73728,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 2600,
+          "max": 3400,
+          "mean": 3033.3333333333335,
+          "median": 3100,
+          "p95": 3400,
+          "stdev": 404.14518843273805,
+          "ops_s": 329670.32967032964,
+          "samples": [
+            3100,
+            3400,
+            2600
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 25,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 6800,
+          "max": 7500,
+          "mean": 7266.666666666667,
+          "median": 7500,
+          "p95": 7500,
+          "stdev": 404.14518843273805,
+          "ops_s": 137614.67889908256,
+          "samples": [
+            7500,
+            7500,
+            6800
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "SCAN orders USING INDEX ql_orders_status",
+              "labels": [
+                "SCAN",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 145800,
+          "max": 149100,
+          "mean": 147900,
+          "median": 148800,
+          "p95": 149100,
+          "stdev": 1824.8287590894658,
+          "ops_s": 6761.325219743069,
+          "samples": [
+            149100,
+            148800,
+            145800
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN i",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "BLOOM FILTER ON o (customer_id=? AND rowid=?)",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 17,
+              "parent": 0,
+              "detail": "SEARCH o USING INDEX ql_orders_customer_id (customer_id=? AND rowid=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 134100,
+          "max": 228400,
+          "mean": 166533.33333333334,
+          "median": 137100,
+          "p95": 228400,
+          "stdev": 53599.098251121104,
+          "ops_s": 6004.803843074459,
+          "samples": [
+            134100,
+            228400,
+            137100
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount>?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 11,
+              "parent": 6,
+              "detail": "SCAN orders USING COVERING INDEX ql_orders_total_amount",
+              "labels": [
+                "SCAN",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 44400,
+          "max": 55200,
+          "mean": 48033.333333333336,
+          "median": 44500,
+          "p95": 55200,
+          "stdev": 6206.716791777544,
+          "ops_s": 20818.87578070784,
+          "samples": [
+            44500,
+            55200,
+            44400
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 67,
+              "parent": 0,
+              "detail": "SCAN order_items",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 27100,
+          "max": 31000,
+          "mean": 29000,
+          "median": 28900,
+          "p95": 31000,
+          "stdev": 1951.9221295943134,
+          "ops_s": 34482.75862068965,
+          "samples": [
+            31000,
+            28900,
+            27100
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 15800,
+          "max": 16700,
+          "mean": 16133.333333333334,
+          "median": 15900,
+          "p95": 16700,
+          "stdev": 493.28828623162474,
+          "ops_s": 61983.47107438016,
+          "samples": [
+            16700,
+            15900,
+            15800
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_orders_customer_id",
+        "ql_orders_order_date"
+      ],
+      "bytes": 40960,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 2600,
+          "max": 2800,
+          "mean": 2733.3333333333335,
+          "median": 2800,
+          "p95": 2800,
+          "stdev": 115.47005383792515,
+          "ops_s": 365853.65853658534,
+          "samples": [
+            2600,
+            2800,
+            2800
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 25,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 7500,
+          "max": 7800,
+          "mean": 7633.333333333333,
+          "median": 7600,
+          "p95": 7800,
+          "stdev": 152.75252316519467,
+          "ops_s": 131004.36681222708,
+          "samples": [
+            7800,
+            7600,
+            7500
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_order_date (order_date>?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 35000,
+          "max": 39100,
+          "mean": 37466.666666666664,
+          "median": 38300,
+          "p95": 39100,
+          "stdev": 2173.323108360405,
+          "ops_s": 26690.391459074734,
+          "samples": [
+            38300,
+            39100,
+            35000
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN i",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "BLOOM FILTER ON o (customer_id=? AND rowid=?)",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 17,
+              "parent": 0,
+              "detail": "SEARCH o USING INDEX ql_orders_customer_id (customer_id=? AND rowid=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 135800,
+          "max": 156900,
+          "mean": 142966.66666666666,
+          "median": 136200,
+          "p95": 156900,
+          "stdev": 12068.27797713217,
+          "ops_s": 6994.637444625788,
+          "samples": [
+            135800,
+            156900,
+            136200
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 87800,
+          "max": 95000,
+          "mean": 92333.33333333333,
+          "median": 94200,
+          "p95": 95000,
+          "stdev": 3946.306289852998,
+          "ops_s": 10830.324909747293,
+          "samples": [
+            94200,
+            95000,
+            87800
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 59,
+              "parent": 0,
+              "detail": "SCAN order_items",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 18300,
+          "max": 22300,
+          "mean": 19666.666666666668,
+          "median": 18400,
+          "p95": 22300,
+          "stdev": 2281.081614790083,
+          "ops_s": 50847.45762711864,
+          "samples": [
+            22300,
+            18400,
+            18300
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 9400,
+          "max": 10400,
+          "mean": 9866.666666666666,
+          "median": 9800,
+          "p95": 10400,
+          "stdev": 503.32229568471666,
+          "ops_s": 101351.35135135136,
+          "samples": [
+            10400,
+            9800,
+            9400
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_orders_customer_id",
+        "ql_orders_status"
+      ],
+      "bytes": 32768,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 2200,
+          "max": 2300,
+          "mean": 2266.6666666666665,
+          "median": 2300,
+          "p95": 2300,
+          "stdev": 57.735026918962575,
+          "ops_s": 441176.4705882353,
+          "samples": [
+            2300,
+            2300,
+            2200
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 25,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 6300,
+          "max": 6700,
+          "mean": 6500,
+          "median": 6500,
+          "p95": 6700,
+          "stdev": 200.0,
+          "ops_s": 153846.15384615384,
+          "samples": [
+            6300,
+            6700,
+            6500
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "SCAN orders USING INDEX ql_orders_status",
+              "labels": [
+                "SCAN",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 134000,
+          "max": 164300,
+          "mean": 144533.33333333334,
+          "median": 135300,
+          "p95": 164300,
+          "stdev": 17130.77153351049,
+          "ops_s": 6918.819188191881,
+          "samples": [
+            164300,
+            135300,
+            134000
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN i",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "BLOOM FILTER ON o (customer_id=? AND rowid=?)",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 17,
+              "parent": 0,
+              "detail": "SEARCH o USING INDEX ql_orders_customer_id (customer_id=? AND rowid=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 119900,
+          "max": 121800,
+          "mean": 120733.33333333333,
+          "median": 120500,
+          "p95": 121800,
+          "stdev": 971.253485622231,
+          "ops_s": 8282.716731087798,
+          "samples": [
+            121800,
+            120500,
+            119900
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 86900,
+          "max": 111900,
+          "mean": 96533.33333333333,
+          "median": 90800,
+          "p95": 111900,
+          "stdev": 13450.030978898649,
+          "ops_s": 10359.116022099448,
+          "samples": [
+            111900,
+            90800,
+            86900
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 59,
+              "parent": 0,
+              "detail": "SCAN order_items",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 18500,
+          "max": 20100,
+          "mean": 19100,
+          "median": 18700,
+          "p95": 20100,
+          "stdev": 871.7797887081347,
+          "ops_s": 52356.02094240838,
+          "samples": [
+            20100,
+            18500,
+            18700
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 16500,
+          "max": 17800,
+          "mean": 16966.666666666668,
+          "median": 16600,
+          "p95": 17800,
+          "stdev": 723.4178138070235,
+          "ops_s": 58939.096267190565,
+          "samples": [
+            16600,
+            16500,
+            17800
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_orders_customer_id",
+        "ql_orders_total_amount"
+      ],
+      "bytes": 32768,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 2100,
+          "max": 2800,
+          "mean": 2500,
+          "median": 2600,
+          "p95": 2800,
+          "stdev": 360.5551275463989,
+          "ops_s": 400000.0,
+          "samples": [
+            2800,
+            2600,
+            2100
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 25,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 7300,
+          "max": 7900,
+          "mean": 7633.333333333333,
+          "median": 7700,
+          "p95": 7900,
+          "stdev": 305.50504633038935,
+          "ops_s": 131004.36681222708,
+          "samples": [
+            7700,
+            7300,
+            7900
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 57000,
+          "max": 64900,
+          "mean": 60866.666666666664,
+          "median": 60700,
+          "p95": 64900,
+          "stdev": 3952.6362510776694,
+          "ops_s": 16429.35377875137,
+          "samples": [
+            64900,
+            60700,
+            57000
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SCAN i",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "BLOOM FILTER ON o (customer_id=? AND rowid=?)",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 17,
+              "parent": 0,
+              "detail": "SEARCH o USING INDEX ql_orders_customer_id (customer_id=? AND rowid=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 117100,
+          "max": 154100,
+          "mean": 137833.33333333334,
+          "median": 142300,
+          "p95": 154100,
+          "stdev": 18900.088183215794,
+          "ops_s": 7255.139056831922,
+          "samples": [
+            117100,
+            154100,
+            142300
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount>?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 11,
+              "parent": 6,
+              "detail": "SCAN orders USING COVERING INDEX ql_orders_total_amount",
+              "labels": [
+                "SCAN",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 33800,
+          "max": 36900,
+          "mean": 34933.333333333336,
+          "median": 34100,
+          "p95": 36900,
+          "stdev": 1709.775813764288,
+          "ops_s": 28625.95419847328,
+          "samples": [
+            34100,
+            33800,
+            36900
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 59,
+              "parent": 0,
+              "detail": "SCAN order_items",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 23800,
+          "max": 25800,
+          "mean": 25033.333333333332,
+          "median": 25500,
+          "p95": 25800,
+          "stdev": 1078.5793124908957,
+          "ops_s": 39946.73768308922,
+          "samples": [
+            25500,
+            23800,
+            25800
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 8400,
+          "max": 9500,
+          "mean": 8833.333333333334,
+          "median": 8600,
+          "p95": 9500,
+          "stdev": 585.9465277082315,
+          "ops_s": 113207.54716981131,
+          "samples": [
+            9500,
+            8600,
+            8400
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_order_items_order_id",
+        "ql_orders_customer_id",
+        "ql_orders_order_date"
+      ],
+      "bytes": 65536,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 2700,
+          "max": 3600,
+          "mean": 3166.6666666666665,
+          "median": 3200,
+          "p95": 3600,
+          "stdev": 450.92497528228944,
+          "ops_s": 315789.47368421056,
+          "samples": [
+            2700,
+            3200,
+            3600
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 25,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 6900,
+          "max": 7600,
+          "mean": 7166.666666666667,
+          "median": 7000,
+          "p95": 7600,
+          "stdev": 378.59388972001824,
+          "ops_s": 139534.88372093023,
+          "samples": [
+            7000,
+            6900,
+            7600
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_order_date (order_date>?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 36100,
+          "max": 36300,
+          "mean": 36200,
+          "median": 36200,
+          "p95": 36300,
+          "stdev": 100.0,
+          "ops_s": 27624.309392265193,
+          "samples": [
+            36300,
+            36100,
+            36200
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH o USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 11,
+              "parent": 0,
+              "detail": "SEARCH i USING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 6100,
+          "max": 6300,
+          "mean": 6233.333333333333,
+          "median": 6300,
+          "p95": 6300,
+          "stdev": 115.47005383792515,
+          "ops_s": 160427.80748663103,
+          "samples": [
+            6300,
+            6300,
+            6100
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 98600,
+          "max": 99100,
+          "mean": 98933.33333333333,
+          "median": 99100,
+          "p95": 99100,
+          "stdev": 288.6751345948129,
+          "ops_s": 10107.816711590296,
+          "samples": [
+            99100,
+            98600,
+            99100
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 59,
+              "parent": 0,
+              "detail": "SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 16000,
+          "max": 17200,
+          "mean": 16700,
+          "median": 16900,
+          "p95": 17200,
+          "stdev": 624.4997998398399,
+          "ops_s": 59880.239520958086,
+          "samples": [
+            17200,
+            16900,
+            16000
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 10400,
+          "max": 11900,
+          "mean": 11166.666666666666,
+          "median": 11200,
+          "p95": 11900,
+          "stdev": 750.5553499465135,
+          "ops_s": 89552.23880597015,
+          "samples": [
+            11900,
+            11200,
+            10400
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_order_items_order_id",
+        "ql_orders_customer_id",
+        "ql_orders_status"
+      ],
+      "bytes": 57344,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 2600,
+          "max": 2900,
+          "mean": 2733.3333333333335,
+          "median": 2700,
+          "p95": 2900,
+          "stdev": 152.75252316519467,
+          "ops_s": 365853.65853658534,
+          "samples": [
+            2600,
+            2700,
+            2900
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 25,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 6300,
+          "max": 10700,
+          "mean": 8266.666666666666,
+          "median": 7800,
+          "p95": 10700,
+          "stdev": 2236.8132093076824,
+          "ops_s": 120967.74193548388,
+          "samples": [
+            7800,
+            10700,
+            6300
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "detail": "SCAN orders USING INDEX ql_orders_status",
+              "labels": [
+                "SCAN",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 127100,
+          "max": 135700,
+          "mean": 130700,
+          "median": 129300,
+          "p95": 135700,
+          "stdev": 4467.661580737736,
+          "ops_s": 7651.109410864576,
+          "samples": [
+            129300,
+            127100,
+            135700
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH o USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 11,
+              "parent": 0,
+              "detail": "SEARCH i USING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 6200,
+          "max": 6700,
+          "mean": 6433.333333333333,
+          "median": 6400,
+          "p95": 6700,
+          "stdev": 251.66114784235833,
+          "ops_s": 155440.41450777202,
+          "samples": [
+            6700,
+            6400,
+            6200
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 90200,
+          "max": 114700,
+          "mean": 102266.66666666667,
+          "median": 101900,
+          "p95": 114700,
+          "stdev": 12254.114955121539,
+          "ops_s": 9778.357235984355,
+          "samples": [
+            101900,
+            90200,
+            114700
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 59,
+              "parent": 0,
+              "detail": "SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 22000,
+          "max": 24000,
+          "mean": 22800,
+          "median": 22400,
+          "p95": 24000,
+          "stdev": 1058.3005244258363,
+          "ops_s": 43859.649122807015,
+          "samples": [
+            24000,
+            22000,
+            22400
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 13500,
+          "max": 14900,
+          "mean": 14000,
+          "median": 13600,
+          "p95": 14900,
+          "stdev": 781.0249675906655,
+          "ops_s": 71428.57142857143,
+          "samples": [
+            13600,
+            13500,
+            14900
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_order_items_order_id",
+        "ql_orders_customer_id",
+        "ql_orders_total_amount"
+      ],
+      "bytes": 57344,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 2600,
+          "max": 2900,
+          "mean": 2733.3333333333335,
+          "median": 2700,
+          "p95": 2900,
+          "stdev": 152.75252316519467,
+          "ops_s": 365853.65853658534,
+          "samples": [
+            2700,
+            2600,
+            2900
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            },
+            {
+              "id": 25,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 7000,
+          "max": 7200,
+          "mean": 7100,
+          "median": 7100,
+          "p95": 7200,
+          "stdev": 100.0,
+          "ops_s": 140845.0704225352,
+          "samples": [
+            7100,
+            7200,
+            7000
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 67100,
+          "max": 68400,
+          "mean": 67800,
+          "median": 67900,
+          "p95": 68400,
+          "stdev": 655.7438524302,
+          "ops_s": 14749.262536873157,
+          "samples": [
+            67100,
+            68400,
+            67900
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH o USING COVERING INDEX ql_orders_customer_id (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 11,
+              "parent": 0,
+              "detail": "SEARCH i USING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 6200,
+          "max": 6400,
+          "mean": 6266.666666666667,
+          "median": 6200,
+          "p95": 6400,
+          "stdev": 115.47005383792515,
+          "ops_s": 159574.46808510637,
+          "samples": [
+            6200,
+            6400,
+            6200
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_total_amount (total_amount>?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 11,
+              "parent": 6,
+              "detail": "SCAN orders USING COVERING INDEX ql_orders_total_amount",
+              "labels": [
+                "SCAN",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 38900,
+          "max": 40200,
+          "mean": 39600,
+          "median": 39700,
+          "p95": 40200,
+          "stdev": 655.7438524302,
+          "ops_s": 25252.52525252525,
+          "samples": [
+            38900,
+            40200,
+            39700
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 59,
+              "parent": 0,
+              "detail": "SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 21300,
+          "max": 23100,
+          "mean": 22300,
+          "median": 22500,
+          "p95": 23100,
+          "stdev": 916.515138991168,
+          "ops_s": 44843.04932735426,
+          "samples": [
+            23100,
+            22500,
+            21300
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 9700,
+          "max": 11300,
+          "mean": 10266.666666666666,
+          "median": 9800,
+          "p95": 11300,
+          "stdev": 896.2886439832502,
+          "ops_s": 97402.59740259741,
+          "samples": [
+            11300,
+            9800,
+            9700
+          ]
+        }
+      }
+    },
+    {
+      "indexes": [
+        "ql_order_items_order_id",
+        "ql_orders_customer_id_status_order_date"
+      ],
+      "bytes": 53248,
+      "queries": {
+        "customer": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SEARCH orders USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 2700,
+          "max": 2800,
+          "mean": 2733.3333333333335,
+          "median": 2700,
+          "p95": 2800,
+          "stdev": 57.735026918962575,
+          "ops_s": 365853.65853658534,
+          "samples": [
+            2800,
+            2700,
+            2700
+          ]
+        },
+        "recent": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH orders USING INDEX ql_orders_customer_id_status_order_date (customer_id=? AND status=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 3000,
+          "max": 3300,
+          "mean": 3166.6666666666665,
+          "median": 3200,
+          "p95": 3300,
+          "stdev": 152.75252316519467,
+          "ops_s": 315789.47368421056,
+          "samples": [
+            3300,
+            3200,
+            3000
+          ]
+        },
+        "range": {
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY",
+              "labels": [
+                "USE TEMP B-TREE"
+              ]
+            }
+          ],
+          "min": 73600,
+          "max": 80400,
+          "mean": 76133.33333333333,
+          "median": 74400,
+          "p95": 80400,
+          "stdev": 3716.6292972710276,
+          "ops_s": 13134.851138353766,
+          "samples": [
+            73600,
+            74400,
+            80400
+          ]
+        },
+        "join": {
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "detail": "SEARCH o USING COVERING INDEX ql_orders_customer_id_status_order_date (customer_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            },
+            {
+              "id": 11,
+              "parent": 0,
+              "detail": "SEARCH i USING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING INDEX"
+              ]
+            }
+          ],
+          "min": 6300,
+          "max": 6700,
+          "mean": 6466.666666666667,
+          "median": 6400,
+          "p95": 6700,
+          "stdev": 208.16659994661327,
+          "ops_s": 154639.17525773196,
+          "samples": [
+            6700,
+            6400,
+            6300
+          ]
+        },
+        "nested": {
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            },
+            {
+              "id": 8,
+              "parent": 0,
+              "detail": "SCALAR SUBQUERY 1",
+              "labels": [
+                "UNKNOWN"
+              ]
+            },
+            {
+              "id": 13,
+              "parent": 8,
+              "detail": "SCAN orders",
+              "labels": [
+                "SCAN"
+              ]
+            }
+          ],
+          "min": 93200,
+          "max": 96500,
+          "mean": 94933.33333333333,
+          "median": 95100,
+          "p95": 96500,
+          "stdev": 1656.301099840646,
+          "ops_s": 10533.70786516854,
+          "samples": [
+            96500,
+            93200,
+            95100
+          ]
+        },
+        "insert": {
+          "plan": [
+            {
+              "id": 57,
+              "parent": 0,
+              "detail": "SEARCH order_items USING COVERING INDEX ql_order_items_order_id (order_id=?)",
+              "labels": [
+                "SEARCH",
+                "USING COVERING INDEX"
+              ]
+            }
+          ],
+          "min": 16000,
+          "max": 18400,
+          "mean": 16900,
+          "median": 16300,
+          "p95": 18400,
+          "stdev": 1307.669683062202,
+          "ops_s": 59171.597633136094,
+          "samples": [
+            16300,
+            16000,
+            18400
+          ]
+        },
+        "update": {
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "detail": "SEARCH orders USING INTEGER PRIMARY KEY (rowid=?)",
+              "labels": [
+                "SEARCH"
+              ]
+            }
+          ],
+          "min": 10000,
+          "max": 13200,
+          "mean": 11100,
+          "median": 10100,
+          "p95": 13200,
+          "stdev": 1819.3405398660252,
+          "ops_s": 90090.09009009009,
+          "samples": [
+            13200,
+            10100,
+            10000
+          ]
+        }
+      }
+    }
+  ],
+  "ddl": [
+    "CREATE INDEX ql_order_items_order_id ON \"order_items\" (\"order_id\")",
+    "CREATE INDEX ql_orders_customer_id ON \"orders\" (\"customer_id\")",
+    "CREATE INDEX ql_orders_order_date ON \"orders\" (\"order_date\")",
+    "CREATE INDEX ql_orders_status ON \"orders\" (\"status\")",
+    "CREATE INDEX ql_orders_total_amount ON \"orders\" (\"total_amount\")",
+    "CREATE INDEX ql_orders_customer_id_status_order_date ON \"orders\" (\"customer_id\",\"status\",\"order_date\")"
+  ],
+  "predictive": {
+    "mixed": {
+      "model": "f84f88dd65a71d9101bb56969d4f2bad84f92cc965d509b1e04c49769d0f9377",
+      "drift": [
+        "distinct_keys",
+        "frequency",
+        "lookup_rows",
+        "predicates",
+        "rows",
+        "selectivity",
+        "temp_sort"
+      ],
+      "planned": 22,
+      "trials": [
+        {
+          "indexes": [],
+          "predicted_ns": 90036995.72820137,
+          "weighted_ns": 2735700,
+          "error_ns": 87301295.72820137,
+          "bytes": 0,
+          "write_pct": 0.0,
+          "feasible": true
+        },
+        {
+          "indexes": [
+            "ql_order_items_order_id",
+            "ql_orders_customer_id"
+          ],
+          "predicted_ns": 77304014.80190958,
+          "weighted_ns": 1318500,
+          "error_ns": 75985514.80190958,
+          "bytes": 40960,
+          "write_pct": 35.08064516129033,
+          "feasible": true
+        },
+        {
+          "indexes": [
+            "ql_orders_order_date",
+            "ql_orders_total_amount"
+          ],
+          "predicted_ns": 78572198.5762406,
+          "weighted_ns": 7312400,
+          "error_ns": 71259798.5762406,
+          "bytes": 40960,
+          "write_pct": 26.209677419354847,
+          "feasible": true
+        },
+        {
+          "indexes": [
+            "ql_order_items_order_id",
+            "ql_orders_order_date"
+          ],
+          "predicted_ns": 78725966.29674642,
+          "weighted_ns": 7202600,
+          "error_ns": 71523366.29674642,
+          "bytes": 49152,
+          "write_pct": 15.7258064516129,
+          "feasible": true
+        }
+      ],
+      "search_ms": 52.66610000398941,
+      "verification": {
+        "status": "accepted",
+        "indexes": [
+          "ql_order_items_order_id",
+          "ql_orders_customer_id"
+        ],
+        "pairs": [
+          {
+            "baseline_first": true,
+            "bytes": 40960,
+            "raw_ns": [
+              {
+                "customer": [
+                  29000,
+                  26200,
+                  27100
+                ],
+                "recent": [
+                  29900,
+                  30100,
+                  47700
+                ],
+                "range": [
+                  79400,
+                  65400,
+                  57500
+                ],
+                "join": [
+                  90700,
+                  90100,
+                  90100
+                ],
+                "nested": [
+                  81700,
+                  81900,
+                  80800
+                ],
+                "insert": [
+                  10200,
+                  9200,
+                  8900
+                ],
+                "update": [
+                  9500,
+                  9600,
+                  9100
+                ]
+              },
+              {
+                "customer": [
+                  2100,
+                  2100,
+                  2000
+                ],
+                "recent": [
+                  5600,
+                  5700,
+                  5900
+                ],
+                "range": [
+                  57600,
+                  57200,
+                  56700
+                ],
+                "join": [
+                  5600,
+                  5500,
+                  5300
+                ],
+                "nested": [
+                  83500,
+                  85100,
+                  83000
+                ],
+                "insert": [
+                  15400,
+                  14900,
+                  14800
+                ],
+                "update": [
+                  9500,
+                  9000,
+                  8700
+                ]
+              }
+            ],
+            "baseline_ns": 3103800,
+            "candidate_ns": 1267800,
+            "improvement_pct": 59.15329595979122,
+            "write_pct": 16.666666666666668,
+            "passed": true
+          },
+          {
+            "baseline_first": false,
+            "bytes": 40960,
+            "raw_ns": [
+              {
+                "customer": [
+                  29300,
+                  28400,
+                  28200
+                ],
+                "recent": [
+                  32100,
+                  30800,
+                  31200
+                ],
+                "range": [
+                  59700,
+                  61400,
+                  59400
+                ],
+                "join": [
+                  94000,
+                  94600,
+                  97400
+                ],
+                "nested": [
+                  85400,
+                  83100,
+                  84000
+                ],
+                "insert": [
+                  9400,
+                  8800,
+                  8400
+                ],
+                "update": [
+                  10100,
+                  9100,
+                  9300
+                ]
+              },
+              {
+                "customer": [
+                  2300,
+                  6800,
+                  2000
+                ],
+                "recent": [
+                  5900,
+                  6000,
+                  5800
+                ],
+                "range": [
+                  56000,
+                  56100,
+                  55900
+                ],
+                "join": [
+                  5100,
+                  5300,
+                  5300
+                ],
+                "nested": [
+                  81600,
+                  80400,
+                  81500
+                ],
+                "insert": [
+                  15000,
+                  14800,
+                  15200
+                ],
+                "update": [
+                  9000,
+                  8700,
+                  8600
+                ]
+              }
+            ],
+            "baseline_ns": 3159800,
+            "candidate_ns": 1262000,
+            "improvement_pct": 60.06076333945187,
+            "write_pct": 18.248175182481752,
+            "passed": true
+          },
+          {
+            "baseline_first": true,
+            "bytes": 40960,
+            "raw_ns": [
+              {
+                "customer": [
+                  28500,
+                  26500,
+                  26100
+                ],
+                "recent": [
+                  31100,
+                  31300,
+                  30200
+                ],
+                "range": [
+                  57100,
+                  57000,
+                  56900
+                ],
+                "join": [
+                  91200,
+                  91300,
+                  89700
+                ],
+                "nested": [
+                  87300,
+                  87800,
+                  85100
+                ],
+                "insert": [
+                  9500,
+                  9000,
+                  9100
+                ],
+                "update": [
+                  9100,
+                  9400,
+                  8700
+                ]
+              },
+              {
+                "customer": [
+                  1900,
+                  2000,
+                  1900
+                ],
+                "recent": [
+                  5300,
+                  5600,
+                  5400
+                ],
+                "range": [
+                  51800,
+                  52200,
+                  53600
+                ],
+                "join": [
+                  5000,
+                  4800,
+                  4700
+                ],
+                "nested": [
+                  75300,
+                  73000,
+                  75300
+                ],
+                "insert": [
+                  14100,
+                  13900,
+                  14000
+                ],
+                "update": [
+                  7300,
+                  7200,
+                  7100
+                ]
+              }
+            ],
+            "baseline_ns": 3091300,
+            "candidate_ns": 1130100,
+            "improvement_pct": 63.44256461682787,
+            "write_pct": 4.029304029304029,
+            "passed": true
+          },
+          {
+            "baseline_first": false,
+            "bytes": 40960,
+            "raw_ns": [
+              {
+                "customer": [
+                  33500,
+                  29000,
+                  25800
+                ],
+                "recent": [
+                  25400,
+                  24900,
+                  25000
+                ],
+                "range": [
+                  48000,
+                  49000,
+                  47800
+                ],
+                "join": [
+                  76000,
+                  77100,
+                  77200
+                ],
+                "nested": [
+                  68100,
+                  74000,
+                  85300
+                ],
+                "insert": [
+                  10800,
+                  9500,
+                  9300
+                ],
+                "update": [
+                  10500,
+                  10200,
+                  10300
+                ]
+              },
+              {
+                "customer": [
+                  1800,
+                  1800,
+                  1800
+                ],
+                "recent": [
+                  5500,
+                  4900,
+                  4700
+                ],
+                "range": [
+                  56900,
+                  55700,
+                  47700
+                ],
+                "join": [
+                  4400,
+                  4600,
+                  4500
+                ],
+                "nested": [
+                  67600,
+                  68300,
+                  66200
+                ],
+                "insert": [
+                  12500,
+                  12900,
+                  12600
+                ],
+                "update": [
+                  7400,
+                  6900,
+                  6900
+                ]
+              }
+            ],
+            "baseline_ns": 2833500,
+            "candidate_ns": 1072900,
+            "improvement_pct": 62.135168519498855,
+            "write_pct": -12.29235880398671,
+            "passed": true
+          }
+        ],
+        "required": 3,
+        "median_gain_pct": 61.097965929475365,
+        "candidate_ns": {
+          "min": 1072900,
+          "max": 1267800,
+          "mean": 1183200,
+          "median": 1196050.0,
+          "p95": 1267800,
+          "stdev": 97215.05370397461,
+          "ops_s": 845.1656524678837,
+          "samples": [
+            1267800,
+            1262000,
+            1130100,
+            1072900
+          ]
+        },
+        "ci95_low_pct": 59.15329595979122,
+        "ci95_high_pct": 63.44256461682787
+      }
+    }
+  }
+}

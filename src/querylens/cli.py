@@ -11,7 +11,7 @@ from .study import study
 
 def main():
     parser = argparse.ArgumentParser(prog="querylens")
-    parser.add_argument("--version", action="version", version="QueryLens 2.2.0")
+    parser.add_argument("--version", action="version", version="QueryLens 3.0.0.dev0")
     commands = parser.add_subparsers(dest="action", required=True)
     dashboard = commands.add_parser("serve", help="Start the local dashboard")
     dashboard.add_argument("--port", type=int, default=8765)
@@ -58,6 +58,7 @@ def main():
     run.add_argument("--repeats", type=int, default=21)
     run.add_argument("--warmup", type=int, default=3)
     run.add_argument("--exhaustive", action="store_true")
+    run.add_argument("--model-registry", type=Path, help="Also verify a predictive shortlist using a trusted local model directory")
     run.add_argument(
         "--suite", action="store_true", help="all profiles and uncapped storage"
     )
@@ -116,8 +117,12 @@ def main():
                     rounds=args.verification_rounds,
                     max_rows=args.max_rows,
                     max_frequency=args.max_frequency,
+                    model_registry=args.model_registry,
                 )
                 for p, r in data["verification"].items():
+                    if p in data.get("predictive", {}):
+                        check = data["predictive"][p]["verification"]
+                        print(p, "predictive", check["status"], check["indexes"])
                     print(p, r["status"], r["indexes"])
                     if r["ci95_low_pct"] is not None:
                         stats = r["candidate_ns"]

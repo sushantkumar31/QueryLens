@@ -1,0 +1,1924 @@
+{
+  "model": "f84f88dd65a71d9101bb56969d4f2bad84f92cc965d509b1e04c49769d0f9377",
+  "seed": 72,
+  "rows": [
+    {
+      "name": "heuristic",
+      "evaluations": 2,
+      "elapsed_ms": 158.33389999897918,
+      "weighted_ns": 20321400,
+      "read_ns": 20294400,
+      "raw": {
+        "final": {
+          "search-0": {
+            "plan": [
+              {
+                "id": 4,
+                "parent": 0,
+                "detail": "SEARCH trips USING INDEX ql_trips_route (route=?)",
+                "labels": [
+                  "SEARCH",
+                  "USING INDEX"
+                ]
+              }
+            ],
+            "min": 54400,
+            "max": 81700,
+            "mean": 62420,
+            "median": 56800,
+            "p95": 81700,
+            "stdev": 11388.678588844274,
+            "ops_s": 16020.506247997437,
+            "samples": [
+              63800,
+              81700,
+              56800,
+              55400,
+              54400
+            ]
+          },
+          "search-1": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 546800,
+            "max": 581200,
+            "mean": 563240,
+            "median": 563200,
+            "p95": 581200,
+            "stdev": 13464.323228443382,
+            "ops_s": 1775.4420850791846,
+            "samples": [
+              570600,
+              581200,
+              563200,
+              554400,
+              546800
+            ]
+          },
+          "update-search": {
+            "plan": [
+              {
+                "id": 4,
+                "parent": 0,
+                "detail": "SEARCH trips USING INTEGER PRIMARY KEY (rowid=?)",
+                "labels": [
+                  "SEARCH"
+                ]
+              }
+            ],
+            "min": 5000,
+            "max": 64100,
+            "mean": 17360,
+            "median": 5400,
+            "p95": 64100,
+            "stdev": 26141.78647300142,
+            "ops_s": 57603.6866359447,
+            "samples": [
+              64100,
+              7100,
+              5400,
+              5200,
+              5000
+            ]
+          }
+        },
+        "control": {
+          "search-0": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 408900,
+            "max": 431900,
+            "mean": 416980,
+            "median": 414400,
+            "p95": 431900,
+            "stdev": 8781.059161627372,
+            "ops_s": 2398.1965561897455,
+            "samples": [
+              416400,
+              413300,
+              408900,
+              431900,
+              414400
+            ]
+          },
+          "search-1": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 563800,
+            "max": 733300,
+            "mean": 643520,
+            "median": 646700,
+            "p95": 733300,
+            "stdev": 77829.40960845072,
+            "ops_s": 1553.953257086027,
+            "samples": [
+              706600,
+              567200,
+              563800,
+              733300,
+              646700
+            ]
+          },
+          "update-search": {
+            "plan": [
+              {
+                "id": 4,
+                "parent": 0,
+                "detail": "SEARCH trips USING INTEGER PRIMARY KEY (rowid=?)",
+                "labels": [
+                  "SEARCH"
+                ]
+              }
+            ],
+            "min": 4400,
+            "max": 62200,
+            "mean": 16480,
+            "median": 4700,
+            "p95": 62200,
+            "stdev": 25574.147102102936,
+            "ops_s": 60679.611650485436,
+            "samples": [
+              62200,
+              6600,
+              4700,
+              4500,
+              4400
+            ]
+          }
+        }
+      },
+      "bytes": 69632,
+      "indexes": [
+        "ql_trips_route"
+      ],
+      "write_pct": 14.893617021276606,
+      "verification": {
+        "status": "accepted",
+        "indexes": [
+          "ql_trips_route"
+        ],
+        "pairs": [
+          {
+            "baseline_first": true,
+            "bytes": 69632,
+            "raw_ns": [
+              {
+                "search-0": [
+                  917700,
+                  746700,
+                  684700,
+                  499200,
+                  621700
+                ],
+                "search-1": [
+                  990400,
+                  971000,
+                  962000,
+                  970600,
+                  932900
+                ],
+                "update-search": [
+                  76700,
+                  7500,
+                  6000,
+                  5800,
+                  5400
+                ]
+              },
+              {
+                "search-0": [
+                  72200,
+                  66400,
+                  64400,
+                  61600,
+                  61700
+                ],
+                "search-1": [
+                  654900,
+                  655000,
+                  657800,
+                  675800,
+                  647100
+                ],
+                "update-search": [
+                  57800,
+                  7600,
+                  5800,
+                  5900,
+                  5900
+                ]
+              }
+            ],
+            "baseline_ns": 58477200,
+            "candidate_ns": 23565500,
+            "improvement_pct": 59.70138789134911,
+            "write_pct": -1.6666666666666667,
+            "passed": true
+          },
+          {
+            "baseline_first": false,
+            "bytes": 69632,
+            "raw_ns": [
+              {
+                "search-0": [
+                  447100,
+                  502900,
+                  448800,
+                  466000,
+                  448600
+                ],
+                "search-1": [
+                  701900,
+                  614800,
+                  627100,
+                  596700,
+                  592100
+                ],
+                "update-search": [
+                  61900,
+                  7300,
+                  5500,
+                  5100,
+                  4900
+                ]
+              },
+              {
+                "search-0": [
+                  79500,
+                  64200,
+                  59900,
+                  58600,
+                  57800
+                ],
+                "search-1": [
+                  615600,
+                  675600,
+                  628500,
+                  610600,
+                  591800
+                ],
+                "update-search": [
+                  71900,
+                  8300,
+                  6200,
+                  5500,
+                  5600
+                ]
+              }
+            ],
+            "baseline_ns": 37653100,
+            "candidate_ns": 22126200,
+            "improvement_pct": 41.23671092154431,
+            "write_pct": 12.727272727272727,
+            "passed": true
+          },
+          {
+            "baseline_first": true,
+            "bytes": 69632,
+            "raw_ns": [
+              {
+                "search-0": [
+                  476300,
+                  471900,
+                  437400,
+                  440500,
+                  467000
+                ],
+                "search-1": [
+                  639200,
+                  626500,
+                  614400,
+                  584200,
+                  618100
+                ],
+                "update-search": [
+                  62300,
+                  6900,
+                  5100,
+                  5000,
+                  4800
+                ]
+              },
+              {
+                "search-0": [
+                  67100,
+                  61700,
+                  59800,
+                  57200,
+                  56900
+                ],
+                "search-1": [
+                  598500,
+                  960500,
+                  627100,
+                  634000,
+                  601900
+                ],
+                "update-search": [
+                  68800,
+                  7200,
+                  5700,
+                  5100,
+                  6700
+                ]
+              }
+            ],
+            "baseline_ns": 38484700,
+            "candidate_ns": 22492700,
+            "improvement_pct": 41.55417607516753,
+            "write_pct": 31.372549019607842,
+            "passed": true
+          },
+          {
+            "baseline_first": false,
+            "bytes": 69632,
+            "raw_ns": [
+              {
+                "search-0": [
+                  421100,
+                  412200,
+                  414000,
+                  434000,
+                  407100
+                ],
+                "search-1": [
+                  575200,
+                  706600,
+                  585100,
+                  618800,
+                  575400
+                ],
+                "update-search": [
+                  61400,
+                  6200,
+                  4900,
+                  5100,
+                  4500
+                ]
+              },
+              {
+                "search-0": [
+                  63200,
+                  58300,
+                  55300,
+                  53700,
+                  54500
+                ],
+                "search-1": [
+                  587100,
+                  576600,
+                  561800,
+                  581900,
+                  557800
+                ],
+                "update-search": [
+                  61900,
+                  10100,
+                  5500,
+                  4800,
+                  5100
+                ]
+              }
+            ],
+            "baseline_ns": 35308700,
+            "candidate_ns": 20690700,
+            "improvement_pct": 41.400561334741866,
+            "write_pct": 7.8431372549019605,
+            "passed": true
+          }
+        ],
+        "required": 3,
+        "median_gain_pct": 41.4773687049547,
+        "candidate_ns": {
+          "min": 20690700,
+          "max": 23565500,
+          "mean": 22218775,
+          "median": 22309450.0,
+          "p95": 23565500,
+          "stdev": 1187755.0908471548,
+          "ops_s": 45.00698170803746,
+          "samples": [
+            23565500,
+            22126200,
+            22492700,
+            20690700
+          ]
+        },
+        "ci95_low_pct": 41.23671092154431,
+        "ci95_high_pct": 59.70138789134911
+      },
+      "control_ns": 37293900,
+      "prediction_error_ns": null,
+      "plan_estimates": 0,
+      "trials": [
+        {
+          "indexes": [],
+          "weighted_ns": 46415700,
+          "bytes": 0
+        },
+        {
+          "indexes": [
+            "ql_trips_route"
+          ],
+          "weighted_ns": 23284100,
+          "bytes": 69632
+        }
+      ]
+    },
+    {
+      "name": "greedy",
+      "evaluations": 8,
+      "elapsed_ms": 353.12290000001667,
+      "weighted_ns": 35225200,
+      "read_ns": 35203200,
+      "raw": {
+        "final": {
+          "search-0": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 361700,
+            "max": 702400,
+            "mean": 482880,
+            "median": 477600,
+            "p95": 702400,
+            "stdev": 135141.39632251844,
+            "ops_s": 2070.90788601723,
+            "samples": [
+              477600,
+              361700,
+              382400,
+              702400,
+              490300
+            ]
+          },
+          "search-1": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 484700,
+            "max": 535400,
+            "mean": 505160,
+            "median": 503100,
+            "p95": 535400,
+            "stdev": 19461.705988941463,
+            "ops_s": 1979.5708290442633,
+            "samples": [
+              535400,
+              503100,
+              484700,
+              492700,
+              509900
+            ]
+          },
+          "update-search": {
+            "plan": [
+              {
+                "id": 4,
+                "parent": 0,
+                "detail": "SEARCH trips USING INTEGER PRIMARY KEY (rowid=?)",
+                "labels": [
+                  "SEARCH"
+                ]
+              }
+            ],
+            "min": 4100,
+            "max": 51300,
+            "mean": 13920,
+            "median": 4400,
+            "p95": 51300,
+            "stdev": 20906.506164349892,
+            "ops_s": 71839.08045977012,
+            "samples": [
+              51300,
+              5700,
+              4400,
+              4100,
+              4100
+            ]
+          }
+        },
+        "control": {
+          "search-0": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 344800,
+            "max": 421200,
+            "mean": 370360,
+            "median": 352200,
+            "p95": 421200,
+            "stdev": 31792.892287428018,
+            "ops_s": 2700.075602116859,
+            "samples": [
+              381800,
+              351800,
+              344800,
+              421200,
+              352200
+            ]
+          },
+          "search-1": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 464300,
+            "max": 476300,
+            "mean": 471840,
+            "median": 474500,
+            "p95": 476300,
+            "stdev": 5156.3553019550545,
+            "ops_s": 2119.362495761275,
+            "samples": [
+              476300,
+              474500,
+              464300,
+              475400,
+              468700
+            ]
+          },
+          "update-search": {
+            "plan": [
+              {
+                "id": 4,
+                "parent": 0,
+                "detail": "SEARCH trips USING INTEGER PRIMARY KEY (rowid=?)",
+                "labels": [
+                  "SEARCH"
+                ]
+              }
+            ],
+            "min": 3900,
+            "max": 53400,
+            "mean": 14240,
+            "median": 4300,
+            "p95": 53400,
+            "stdev": 21901.66660325191,
+            "ops_s": 70224.7191011236,
+            "samples": [
+              53400,
+              5600,
+              4300,
+              3900,
+              4000
+            ]
+          }
+        }
+      },
+      "bytes": 0,
+      "indexes": [],
+      "write_pct": 2.3255813953488413,
+      "verification": {
+        "status": "inconclusive",
+        "indexes": [],
+        "pairs": [
+          {
+            "baseline_first": true,
+            "bytes": 69632,
+            "raw_ns": [
+              {
+                "search-0": [
+                  488300,
+                  482700,
+                  525600,
+                  394300,
+                  379700
+                ],
+                "search-1": [
+                  511100,
+                  507900,
+                  517000,
+                  528800,
+                  506000
+                ],
+                "update-search": [
+                  60200,
+                  5900,
+                  4400,
+                  4300,
+                  4300
+                ]
+              },
+              {
+                "search-0": [
+                  55400,
+                  51800,
+                  49300,
+                  45600,
+                  46800
+                ],
+                "search-1": [
+                  877000,
+                  506000,
+                  494300,
+                  515200,
+                  491100
+                ],
+                "update-search": [
+                  68000,
+                  6900,
+                  4700,
+                  4800,
+                  4600
+                ]
+              }
+            ],
+            "baseline_ns": 35685200,
+            "candidate_ns": 18188000,
+            "improvement_pct": 49.0320917355094,
+            "write_pct": 9.090909090909092,
+            "passed": true
+          },
+          {
+            "baseline_first": false,
+            "bytes": 69632,
+            "raw_ns": [
+              {
+                "search-0": [
+                  407800,
+                  362100,
+                  380500,
+                  368500,
+                  363700
+                ],
+                "search-1": [
+                  530400,
+                  491400,
+                  497500,
+                  492700,
+                  505300
+                ],
+                "update-search": [
+                  38900,
+                  5400,
+                  4800,
+                  4900,
+                  4100
+                ]
+              },
+              {
+                "search-0": [
+                  59200,
+                  53000,
+                  49700,
+                  49700,
+                  49100
+                ],
+                "search-1": [
+                  493200,
+                  523400,
+                  494800,
+                  507700,
+                  490800
+                ],
+                "update-search": [
+                  90300,
+                  14000,
+                  11500,
+                  10800,
+                  10600
+                ]
+              }
+            ],
+            "baseline_ns": 30684500,
+            "candidate_ns": 17879100,
+            "improvement_pct": 41.73247079144193,
+            "write_pct": 134.69387755102042,
+            "passed": false
+          },
+          {
+            "baseline_first": true,
+            "bytes": 69632,
+            "raw_ns": [
+              {
+                "search-0": [
+                  405500,
+                  398600,
+                  418500,
+                  392400,
+                  396600
+                ],
+                "search-1": [
+                  546700,
+                  523200,
+                  517600,
+                  518300,
+                  546300
+                ],
+                "update-search": [
+                  54900,
+                  6000,
+                  4400,
+                  4200,
+                  4300
+                ]
+              },
+              {
+                "search-0": [
+                  58600,
+                  54100,
+                  50900,
+                  49300,
+                  48700
+                ],
+                "search-1": [
+                  545900,
+                  499900,
+                  496100,
+                  492600,
+                  518400
+                ],
+                "update-search": [
+                  46700,
+                  11200,
+                  7100,
+                  4600,
+                  4500
+                ]
+              }
+            ],
+            "baseline_ns": 32708400,
+            "candidate_ns": 18068300,
+            "improvement_pct": 44.75945017182131,
+            "write_pct": 61.36363636363637,
+            "passed": true
+          },
+          {
+            "baseline_first": false,
+            "bytes": 69632,
+            "raw_ns": [
+              {
+                "search-0": [
+                  447000,
+                  424000,
+                  362700,
+                  356300,
+                  364600
+                ],
+                "search-1": [
+                  501100,
+                  492100,
+                  491000,
+                  506900,
+                  492900
+                ],
+                "update-search": [
+                  53900,
+                  5600,
+                  6900,
+                  7500,
+                  3900
+                ]
+              },
+              {
+                "search-0": [
+                  55500,
+                  52400,
+                  49600,
+                  47500,
+                  47500
+                ],
+                "search-1": [
+                  522600,
+                  501400,
+                  490900,
+                  509700,
+                  517400
+                ],
+                "update-search": [
+                  46300,
+                  6500,
+                  4900,
+                  6000,
+                  4700
+                ]
+              }
+            ],
+            "baseline_ns": 30391300,
+            "candidate_ns": 18324400,
+            "improvement_pct": 39.705112976411016,
+            "write_pct": -13.043478260869565,
+            "passed": true
+          }
+        ],
+        "required": 3,
+        "median_gain_pct": 43.24596048163162,
+        "candidate_ns": {
+          "min": 17879100,
+          "max": 18324400,
+          "mean": 18114950,
+          "median": 18128150.0,
+          "p95": 18324400,
+          "stdev": 188862.42788513194,
+          "ops_s": 55.203022917534966,
+          "samples": [
+            18188000,
+            17879100,
+            18068300,
+            18324400
+          ]
+        },
+        "ci95_low_pct": 39.705112976411016,
+        "ci95_high_pct": 49.0320917355094
+      },
+      "control_ns": 29293500,
+      "prediction_error_ns": null,
+      "plan_estimates": 0,
+      "trials": [
+        {
+          "indexes": [],
+          "weighted_ns": 55368400,
+          "bytes": 0
+        },
+        {
+          "indexes": [
+            "ql_trips_route"
+          ],
+          "weighted_ns": 20723900,
+          "bytes": 69632
+        },
+        {
+          "indexes": [
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 34622400,
+          "bytes": 90112
+        },
+        {
+          "indexes": [
+            "ql_trips_distance"
+          ],
+          "weighted_ns": 45278900,
+          "bytes": 73728
+        },
+        {
+          "indexes": [
+            "ql_trips_bucket_distance"
+          ],
+          "weighted_ns": 16340300,
+          "bytes": 90112
+        },
+        {
+          "indexes": [
+            "ql_trips_route",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 32923700,
+          "bytes": 159744
+        },
+        {
+          "indexes": [
+            "ql_trips_distance",
+            "ql_trips_route"
+          ],
+          "weighted_ns": 29945300,
+          "bytes": 143360
+        },
+        {
+          "indexes": [
+            "ql_trips_bucket_distance",
+            "ql_trips_route"
+          ],
+          "weighted_ns": 2415500,
+          "bytes": 159744
+        }
+      ]
+    },
+    {
+      "name": "exhaustive",
+      "evaluations": 11,
+      "elapsed_ms": 441.4115999970818,
+      "weighted_ns": 26195900,
+      "read_ns": 26178400,
+      "raw": {
+        "final": {
+          "search-0": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 304700,
+            "max": 337500,
+            "mean": 315260,
+            "median": 313100,
+            "p95": 337500,
+            "stdev": 12970.46645267625,
+            "ops_s": 3171.9850282306666,
+            "samples": [
+              313100,
+              337500,
+              313400,
+              304700,
+              307600
+            ]
+          },
+          "search-1": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 424200,
+            "max": 514100,
+            "mean": 447340,
+            "median": 426700,
+            "p95": 514100,
+            "stdev": 38550.65498795059,
+            "ops_s": 2235.4361335896633,
+            "samples": [
+              447300,
+              424200,
+              426700,
+              514100,
+              424400
+            ]
+          },
+          "update-search": {
+            "plan": [
+              {
+                "id": 4,
+                "parent": 0,
+                "detail": "SEARCH trips USING INTEGER PRIMARY KEY (rowid=?)",
+                "labels": [
+                  "SEARCH"
+                ]
+              }
+            ],
+            "min": 3300,
+            "max": 45600,
+            "mean": 12140,
+            "median": 3500,
+            "p95": 45600,
+            "stdev": 18716.116050078337,
+            "ops_s": 82372.32289950577,
+            "samples": [
+              45600,
+              4900,
+              3400,
+              3500,
+              3300
+            ]
+          }
+        },
+        "control": {
+          "search-0": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 306900,
+            "max": 348600,
+            "mean": 323220,
+            "median": 319200,
+            "p95": 348600,
+            "stdev": 15410.450999240742,
+            "ops_s": 3093.8679537157354,
+            "samples": [
+              318400,
+              323000,
+              348600,
+              306900,
+              319200
+            ]
+          },
+          "search-1": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 416000,
+            "max": 442200,
+            "mean": 424560,
+            "median": 423200,
+            "p95": 442200,
+            "stdev": 10565.415278161101,
+            "ops_s": 2355.3796872055777,
+            "samples": [
+              423200,
+              424600,
+              416000,
+              442200,
+              416800
+            ]
+          },
+          "update-search": {
+            "plan": [
+              {
+                "id": 4,
+                "parent": 0,
+                "detail": "SEARCH trips USING INTEGER PRIMARY KEY (rowid=?)",
+                "labels": [
+                  "SEARCH"
+                ]
+              }
+            ],
+            "min": 3200,
+            "max": 47900,
+            "mean": 12640,
+            "median": 3700,
+            "p95": 47900,
+            "stdev": 19725.56716548348,
+            "ops_s": 79113.92405063291,
+            "samples": [
+              47900,
+              5100,
+              3700,
+              3300,
+              3200
+            ]
+          }
+        }
+      },
+      "bytes": 0,
+      "indexes": [],
+      "write_pct": -5.405405405405405,
+      "verification": {
+        "status": "inconclusive",
+        "indexes": [],
+        "pairs": [
+          {
+            "baseline_first": true,
+            "bytes": 163840,
+            "raw_ns": [
+              {
+                "search-0": [
+                  376400,
+                  397400,
+                  379800,
+                  416300,
+                  396500
+                ],
+                "search-1": [
+                  508700,
+                  600300,
+                  524700,
+                  522000,
+                  720600
+                ],
+                "update-search": [
+                  57100,
+                  5800,
+                  4500,
+                  4100,
+                  4200
+                ]
+              },
+              {
+                "search-0": [
+                  18200,
+                  18100,
+                  17200,
+                  17100,
+                  16800
+                ],
+                "search-1": [
+                  1014900,
+                  899400,
+                  1079500,
+                  970500,
+                  984100
+                ],
+                "update-search": [
+                  68200,
+                  6800,
+                  7600,
+                  4900,
+                  4400
+                ]
+              }
+            ],
+            "baseline_ns": 32672900,
+            "candidate_ns": 32213200,
+            "improvement_pct": 1.4069764238864624,
+            "write_pct": 51.111111111111114,
+            "passed": true
+          },
+          {
+            "baseline_first": false,
+            "bytes": 163840,
+            "raw_ns": [
+              {
+                "search-0": [
+                  354000,
+                  353300,
+                  384000,
+                  390300,
+                  374200
+                ],
+                "search-1": [
+                  465400,
+                  483500,
+                  474100,
+                  465400,
+                  455400
+                ],
+                "update-search": [
+                  53600,
+                  5300,
+                  4000,
+                  4100,
+                  3900
+                ]
+              },
+              {
+                "search-0": [
+                  19800,
+                  18400,
+                  18000,
+                  18000,
+                  16600
+                ],
+                "search-1": [
+                  890100,
+                  891400,
+                  868900,
+                  878800,
+                  862700
+                ],
+                "update-search": [
+                  62100,
+                  6100,
+                  4400,
+                  6200,
+                  4400
+                ]
+              }
+            ],
+            "baseline_ns": 29881300,
+            "candidate_ns": 28872100,
+            "improvement_pct": 3.377363099998996,
+            "write_pct": 48.78048780487805,
+            "passed": true
+          },
+          {
+            "baseline_first": true,
+            "bytes": 163840,
+            "raw_ns": [
+              {
+                "search-0": [
+                  384600,
+                  343500,
+                  344700,
+                  352000,
+                  340600
+                ],
+                "search-1": [
+                  471400,
+                  474900,
+                  471000,
+                  485900,
+                  456000
+                ],
+                "update-search": [
+                  47500,
+                  5200,
+                  4100,
+                  4200,
+                  3700
+                ]
+              },
+              {
+                "search-0": [
+                  18300,
+                  17600,
+                  16400,
+                  16200,
+                  15800
+                ],
+                "search-1": [
+                  840900,
+                  814600,
+                  822600,
+                  807000,
+                  811300
+                ],
+                "update-search": [
+                  55300,
+                  5900,
+                  4200,
+                  3900,
+                  4000
+                ]
+              }
+            ],
+            "baseline_ns": 28893800,
+            "candidate_ns": 26744200,
+            "improvement_pct": 7.439658335006126,
+            "write_pct": 0.0,
+            "passed": true
+          },
+          {
+            "baseline_first": false,
+            "bytes": 163840,
+            "raw_ns": [
+              {
+                "search-0": [
+                  330800,
+                  324400,
+                  328700,
+                  325900,
+                  324800
+                ],
+                "search-1": [
+                  447900,
+                  473800,
+                  458000,
+                  454100,
+                  513800
+                ],
+                "update-search": [
+                  46300,
+                  5100,
+                  3400,
+                  3400,
+                  3700
+                ]
+              },
+              {
+                "search-0": [
+                  17600,
+                  15900,
+                  15900,
+                  15800,
+                  15400
+                ],
+                "search-1": [
+                  907000,
+                  953800,
+                  962400,
+                  861400,
+                  854200
+                ],
+                "update-search": [
+                  53600,
+                  5600,
+                  4100,
+                  4000,
+                  3800
+                ]
+              }
+            ],
+            "baseline_ns": 27710500,
+            "candidate_ns": 29680500,
+            "improvement_pct": -7.109218527273056,
+            "write_pct": 10.81081081081081,
+            "passed": false
+          }
+        ],
+        "required": 3,
+        "median_gain_pct": 2.3921697619427293,
+        "candidate_ns": {
+          "min": 26744200,
+          "max": 32213200,
+          "mean": 29377500,
+          "median": 29276300.0,
+          "p95": 32213200,
+          "stdev": 2259992.738926389,
+          "ops_s": 34.03965619947238,
+          "samples": [
+            32213200,
+            28872100,
+            26744200,
+            29680500
+          ]
+        },
+        "ci95_low_pct": -7.109218527273056,
+        "ci95_high_pct": 7.439658335006126
+      },
+      "control_ns": 26328900,
+      "prediction_error_ns": null,
+      "plan_estimates": 0,
+      "trials": [
+        {
+          "indexes": [],
+          "weighted_ns": 29344700,
+          "bytes": 0
+        },
+        {
+          "indexes": [
+            "ql_trips_route"
+          ],
+          "weighted_ns": 17330600,
+          "bytes": 69632
+        },
+        {
+          "indexes": [
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 30128400,
+          "bytes": 90112
+        },
+        {
+          "indexes": [
+            "ql_trips_distance"
+          ],
+          "weighted_ns": 40337100,
+          "bytes": 73728
+        },
+        {
+          "indexes": [
+            "ql_trips_bucket_distance"
+          ],
+          "weighted_ns": 14370900,
+          "bytes": 90112
+        },
+        {
+          "indexes": [
+            "ql_trips_route",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 30204300,
+          "bytes": 159744
+        },
+        {
+          "indexes": [
+            "ql_trips_distance",
+            "ql_trips_route"
+          ],
+          "weighted_ns": 38252700,
+          "bytes": 143360
+        },
+        {
+          "indexes": [
+            "ql_trips_bucket_distance",
+            "ql_trips_route"
+          ],
+          "weighted_ns": 2149800,
+          "bytes": 159744
+        },
+        {
+          "indexes": [
+            "ql_trips_distance",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 26550500,
+          "bytes": 163840
+        },
+        {
+          "indexes": [
+            "ql_trips_bucket_distance",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 944400,
+          "bytes": 180224
+        },
+        {
+          "indexes": [
+            "ql_trips_bucket_distance",
+            "ql_trips_distance"
+          ],
+          "weighted_ns": 14152100,
+          "bytes": 163840
+        }
+      ]
+    },
+    {
+      "name": "ml",
+      "evaluations": 4,
+      "elapsed_ms": 206.92540000163717,
+      "weighted_ns": 19763700,
+      "read_ns": 19747200,
+      "raw": {
+        "final": {
+          "search-0": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SEARCH trips USING COVERING INDEX ql_trips_route_distance (route=?)",
+                "labels": [
+                  "SEARCH",
+                  "USING COVERING INDEX"
+                ]
+              }
+            ],
+            "min": 12600,
+            "max": 26800,
+            "mean": 15660,
+            "median": 12800,
+            "p95": 26800,
+            "stdev": 6238.429289492668,
+            "ops_s": 63856.96040868455,
+            "samples": [
+              13500,
+              12800,
+              12600,
+              12600,
+              26800
+            ]
+          },
+          "search-1": {
+            "plan": [
+              {
+                "id": 4,
+                "parent": 0,
+                "detail": "SEARCH trips USING INDEX ql_trips_distance (distance<?)",
+                "labels": [
+                  "SEARCH",
+                  "USING INDEX"
+                ]
+              }
+            ],
+            "min": 596000,
+            "max": 618900,
+            "mean": 603840,
+            "median": 601100,
+            "p95": 618900,
+            "stdev": 9405.211321389861,
+            "ops_s": 1656.0678325384208,
+            "samples": [
+              606500,
+              618900,
+              596700,
+              596000,
+              601100
+            ]
+          },
+          "update-search": {
+            "plan": [
+              {
+                "id": 4,
+                "parent": 0,
+                "detail": "SEARCH trips USING INTEGER PRIMARY KEY (rowid=?)",
+                "labels": [
+                  "SEARCH"
+                ]
+              }
+            ],
+            "min": 3000,
+            "max": 47200,
+            "mean": 12160,
+            "median": 3300,
+            "p95": 47200,
+            "stdev": 19595.229011164938,
+            "ops_s": 82236.84210526316,
+            "samples": [
+              47200,
+              4300,
+              3300,
+              3000,
+              3000
+            ]
+          }
+        },
+        "control": {
+          "search-0": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 246700,
+            "max": 268300,
+            "mean": 253660,
+            "median": 251600,
+            "p95": 268300,
+            "stdev": 8646.560009622324,
+            "ops_s": 3942.284948356067,
+            "samples": [
+              251600,
+              268300,
+              253700,
+              248000,
+              246700
+            ]
+          },
+          "search-1": {
+            "plan": [
+              {
+                "id": 3,
+                "parent": 0,
+                "detail": "SCAN trips",
+                "labels": [
+                  "SCAN"
+                ]
+              }
+            ],
+            "min": 335000,
+            "max": 392800,
+            "mean": 353160,
+            "median": 345700,
+            "p95": 392800,
+            "stdev": 22768.68463482245,
+            "ops_s": 2831.577755125156,
+            "samples": [
+              392800,
+              343100,
+              349200,
+              335000,
+              345700
+            ]
+          },
+          "update-search": {
+            "plan": [
+              {
+                "id": 4,
+                "parent": 0,
+                "detail": "SEARCH trips USING INTEGER PRIMARY KEY (rowid=?)",
+                "labels": [
+                  "SEARCH"
+                ]
+              }
+            ],
+            "min": 2900,
+            "max": 46800,
+            "mean": 11900,
+            "median": 3000,
+            "p95": 46800,
+            "stdev": 19514.225580329854,
+            "ops_s": 84033.61344537816,
+            "samples": [
+              46800,
+              3900,
+              3000,
+              2900,
+              2900
+            ]
+          }
+        }
+      },
+      "bytes": 163840,
+      "indexes": [
+        "ql_trips_distance",
+        "ql_trips_route_distance"
+      ],
+      "write_pct": 10.000000000000009,
+      "verification": {
+        "status": "accepted",
+        "indexes": [
+          "ql_trips_distance",
+          "ql_trips_route_distance"
+        ],
+        "pairs": [
+          {
+            "baseline_first": true,
+            "bytes": 163840,
+            "raw_ns": [
+              {
+                "search-0": [
+                  275500,
+                  273700,
+                  303400,
+                  276300,
+                  278100
+                ],
+                "search-1": [
+                  372500,
+                  392100,
+                  369500,
+                  355200,
+                  355500
+                ],
+                "update-search": [
+                  38000,
+                  4300,
+                  3300,
+                  5000,
+                  3200
+                ]
+              },
+              {
+                "search-0": [
+                  14300,
+                  14200,
+                  13400,
+                  13200,
+                  13500
+                ],
+                "search-1": [
+                  627200,
+                  604300,
+                  598300,
+                  607400,
+                  593600
+                ],
+                "update-search": [
+                  39500,
+                  4700,
+                  3600,
+                  3100,
+                  3100
+                ]
+              }
+            ],
+            "baseline_ns": 22897500,
+            "candidate_ns": 19895600,
+            "improvement_pct": 13.110164865159952,
+            "write_pct": -16.27906976744186,
+            "passed": true
+          },
+          {
+            "baseline_first": false,
+            "bytes": 163840,
+            "raw_ns": [
+              {
+                "search-0": [
+                  256300,
+                  252300,
+                  256300,
+                  266200,
+                  267200
+                ],
+                "search-1": [
+                  362300,
+                  364400,
+                  354000,
+                  341900,
+                  357700
+                ],
+                "update-search": [
+                  47100,
+                  4000,
+                  3200,
+                  2900,
+                  3000
+                ]
+              },
+              {
+                "search-0": [
+                  13700,
+                  13300,
+                  12900,
+                  13000,
+                  12800
+                ],
+                "search-1": [
+                  618400,
+                  626100,
+                  606200,
+                  622800,
+                  593600
+                ],
+                "update-search": [
+                  81400,
+                  4700,
+                  8700,
+                  3400,
+                  2900
+                ]
+              }
+            ],
+            "baseline_ns": 21714400,
+            "candidate_ns": 20332300,
+            "improvement_pct": 6.3649007110488895,
+            "write_pct": 46.875,
+            "passed": true
+          },
+          {
+            "baseline_first": true,
+            "bytes": 163840,
+            "raw_ns": [
+              {
+                "search-0": [
+                  283900,
+                  256200,
+                  274600,
+                  260400,
+                  256600
+                ],
+                "search-1": [
+                  385000,
+                  348300,
+                  363400,
+                  353700,
+                  346300
+                ],
+                "update-search": [
+                  35900,
+                  4400,
+                  3400,
+                  3700,
+                  3100
+                ]
+              },
+              {
+                "search-0": [
+                  14000,
+                  13500,
+                  12700,
+                  12600,
+                  12800
+                ],
+                "search-1": [
+                  601700,
+                  612700,
+                  866600,
+                  611900,
+                  614900
+                ],
+                "update-search": [
+                  35400,
+                  4400,
+                  4000,
+                  3100,
+                  3300
+                ]
+              }
+            ],
+            "baseline_ns": 21752900,
+            "candidate_ns": 20138400,
+            "improvement_pct": 7.421998905893007,
+            "write_pct": 8.108108108108109,
+            "passed": true
+          },
+          {
+            "baseline_first": false,
+            "bytes": 163840,
+            "raw_ns": [
+              {
+                "search-0": [
+                  263900,
+                  257200,
+                  258400,
+                  260800,
+                  251600
+                ],
+                "search-1": [
+                  352200,
+                  347700,
+                  348800,
+                  349800,
+                  347700
+                ],
+                "update-search": [
+                  25700,
+                  4500,
+                  3100,
+                  3200,
+                  3000
+                ]
+              },
+              {
+                "search-0": [
+                  13200,
+                  13300,
+                  12800,
+                  12900,
+                  13300
+                ],
+                "search-1": [
+                  649200,
+                  607700,
+                  612400,
+                  616400,
+                  605700
+                ],
+                "update-search": [
+                  44800,
+                  4600,
+                  3400,
+                  3400,
+                  3200
+                ]
+              }
+            ],
+            "baseline_ns": 21513600,
+            "candidate_ns": 20141800,
+            "improvement_pct": 6.37643165253607,
+            "write_pct": 6.25,
+            "passed": true
+          }
+        ],
+        "required": 3,
+        "median_gain_pct": 6.8992152792145385,
+        "candidate_ns": {
+          "min": 19895600,
+          "max": 20332300,
+          "mean": 20127025,
+          "median": 20140100.0,
+          "p95": 20332300,
+          "stdev": 178925.54084497457,
+          "ops_s": 49.68444168971818,
+          "samples": [
+            19895600,
+            20332300,
+            20138400,
+            20141800
+          ]
+        },
+        "ci95_low_pct": 6.3649007110488895,
+        "ci95_high_pct": 13.110164865159952
+      },
+      "control_ns": 21141400,
+      "prediction_error_ns": 15433394.239318088,
+      "plan_estimates": 11,
+      "trials": [
+        {
+          "indexes": [],
+          "weighted_ns": 25226500,
+          "bytes": 0
+        },
+        {
+          "indexes": [
+            "ql_trips_bucket_distance",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 755400,
+          "bytes": 180224
+        },
+        {
+          "indexes": [
+            "ql_trips_route",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 23248400,
+          "bytes": 159744
+        },
+        {
+          "indexes": [
+            "ql_trips_distance",
+            "ql_trips_route_distance"
+          ],
+          "weighted_ns": 22115300,
+          "bytes": 163840
+        }
+      ]
+    }
+  ],
+  "frontier": [
+    "heuristic",
+    "greedy",
+    "exhaustive",
+    "ml"
+  ]
+}
