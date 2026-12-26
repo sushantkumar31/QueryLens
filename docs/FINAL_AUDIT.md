@@ -66,3 +66,41 @@ A real SmolLM2 135M Q4_K_M model ran locally with two CPU threads using llama.cp
 ## Acceptance limits
 
 The [known issues](KNOWN_ISSUES.md) govern deployment. A single trusted operator, local network boundary, one scheduler, small synthetic datasets, limited rewrites and manual model promotion remain explicit assumptions. No general PostgreSQL index recommender, arbitrary SQL sandbox, independent penetration test, high-availability deployment or production workload validation was demonstrated. Before a production release, validate recovery and workload limits and complete an independent security review.
+
+## Local build recheck
+
+On 26 December 2026, the Windows Python 3.12 checkout used a disposable loopback PostgreSQL 17.12 cluster with password authentication and 8 MiB shared buffers. The cluster was stopped after testing. This evidence applies to the local files, independently of any earlier GitHub run.
+
+| Check | Observed outcome |
+|---|---|
+| python -m pytest -q | 105 passed in 34.49 seconds, zero skips |
+| python -m coverage run --source=querylens -m pytest -q | 105 passed in 47.12 seconds. 2,366 statements, 220 missed, 91% displayed. The 90% gate passed |
+| python scripts/site.py | Exit 0, ten catalog entries |
+| ruff check src tests scripts migrations | All checks passed |
+| python -m mypy --ignore-missing-imports --follow-imports=skip src/querylens | No issues in 24 source files. This is scoped checking |
+| CLI | generate, run, strict self-compare at 15% and report all exited 0. The loopback serve endpoint returned HTTP 200 |
+| Git history | Gitleaks scanned 21 commits with no findings |
+| Docker (initial attempt, resolved below) | Compose config exited 0. The isolated up/build was stopped after Windows ran out of commit memory. The daemon pipe was unavailable on cleanup. No container runtime success is claimed |
+| Packaging | pip wheel with no dependencies and no build isolation produced querylens-3.0.0.dev0-py3-none-any.whl |
+| MLflow | Replayed six models from the archived 238 rows. Local run 9c16b115a5474d4ca6dee16a48dde6fe registered querylens-ridge version 1. No promotion |
+| llama.cpp | The compatible CPU adapter selected the expected citation for one of five supported questions. The unsupported question abstained. Every answer was grounded in the supplied excerpts or abstention |
+
+The [CLI report](../results/local-check/results.json) used a generated seed-42 database, 1,000 orders, a 20,000-byte limit, seven repeats, all profiles, exhaustive comparison and the bundled model registry. The source SHA-256 was unchanged. These smoke timings overlapped other checks. See [the case study](CASE_STUDY.md) for the decision. No fresh remote CI, external deployment, full browser automation, cross-OS matrix, disaster recovery or production load test was performed.
+
+## Docker release recheck · 26 December 2026
+
+**Passed.** On Docker Engine 29.7.2 and Compose v5.5.1, `python scripts/audit_compose.py` exited 0. The script used project `qlcheck74a174a62d`, process-only credentials and COMPOSE_PARALLEL_LIMIT=1. Before running, Docker listed no containers, volumes or networks for the earlier project `qlcheck3181bb3bb8`.
+
+| Command | Exit | Evidence |
+|---|---:|---|
+| `docker compose config --quiet` | 0 | Compose accepted the configuration. |
+| `docker compose build api` | 0 | Built one application image. |
+| `docker tag qlcheck74a174a62d-api qlcheck74a174a62d-migrate` | 0 | Reused the image for the identical migration build context. |
+| `docker compose up -d` | 0 | Database initialization and the migration completed before the API started. |
+| `docker compose ps` | 0 | API and database healthy, Nginx running on 127.0.0.1:8080. |
+| `docker compose restart api` | 0 | Health recovered. The same JWT retrieved the identical parsed report after restart. |
+| `docker compose down -v --remove-orphans` | 0 | Removed four containers, two named volumes and the project network. Three label-filtered Docker listings confirmed zero residual containers, volumes or networks. |
+
+Through Nginx, health succeeded, anonymous job access returned HTTP 401, and the authenticated demo schema contained five tables. Benchmark `ed7907e94f50475d880e429db4248e71` completed with three repeats and zero storage budget. Its report contained verification data. The PostgreSQL privilege check confirmed the application role lacked CREATE on public and DELETE on jobs. This check covers API restart persistence. Backup restoration, failover and sustained traffic remain untested.
+
+After teardown, `python -m pytest -q` passed 105 tests in 60.09 seconds on a disposable PostgreSQL 17.12 cluster with zero skips. The cluster shut down cleanly. `ruff check` and `python scripts/site.py` exited 0 with ten catalog entries. Coverage was not rerun in this pass. The 91% figure belongs to the earlier local build. Remote CI, publication and production deployment were not performed.

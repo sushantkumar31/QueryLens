@@ -107,7 +107,7 @@ class Scheduler:
                         if self.stop.wait(0.15):
                             return "interrupted", None
                         if time.monotonic() > deadline:
-                            return "timeout", None
+                            return "timed_out", None
                         try:
                             if (
                                 psutil.Process(child.pid).memory_info().rss

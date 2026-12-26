@@ -25,3 +25,17 @@ The Windows recheck used the repository virtual environment. The default interpr
 ## Next checkpoint
 
 Exercise backup and restore on disposable metadata before evaluating production deployment. Keep one scheduler per database.
+
+## Phase map
+
+| Phases | Delivered work | Evidence |
+|---|---|---|
+| 1–2 | AST and graph analysis, join DP, prefix sums, heap ranking, bounded subsets and dominance | analysis.py, monitoring.py, predictive.py, recommender.py and their tests |
+| 3–4 | Git workflow, schema reflection, migrations, transaction isolation, plan inspection | tests.yml, DATABASE.md and test_data_platform.py |
+| 5–6 | Benchmark children, concurrency and authenticated job service | jobs.py, experiments.py, test_service.py |
+| 7–8 | Weighted costs, paired verification, statistics, feature analysis and split checks | CASE_STUDY.md and ML.md |
+| 9–10 | Six estimators, CPU retrieval, abstention and constrained citation selection | ml_training.py, assistant.py and FINAL_AUDIT.md |
+| 11–12 | Docker, Nginx, CI, wheel and Pages | compose.yaml and .github/workflows/tests.yml. Serial Docker smoke passed on 26 December 2026. See FINAL_AUDIT.md |
+| 13–14 | Local MLflow registration, manual lifecycle, quality gates and STAR case | ML.md, FINAL_AUDIT.md and CASE_STUDY.md |
+
+Next test backup restoration on disposable metadata. No stable release or production deployment was made during this pass.

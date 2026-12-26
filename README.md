@@ -4,7 +4,11 @@ QueryLens evaluates whether an index saves enough read time to justify its stora
 
 ## Engineering console · 3.0 development preview
 
-**Verified locally** with 97 passing tests and 91% statement coverage using a live PostgreSQL test source. A Docker Compose smoke test exercised the Nginx proxy, login, job execution and report persistence across an API restart. [GitHub Actions run 51301259003](https://github.com/sushantkumar31/QueryLens/actions/runs/51301259003) passed on Windows and Ubuntu and deployed the [read-only demo](https://sushantkumar31.github.io/QueryLens/). The authenticated console runs locally.
+**Local verification** included 105 passing tests with PostgreSQL 17.12 and 91% statement coverage in the recorded coverage run.
+
+**Docker smoke passed on 26 December 2026.** Run `python scripts/audit_compose.py` from the repository root with Docker Desktop running, the platform dependencies installed and port 8080 free. The script built the API once, reused it for migrations and tested the service through Nginx. Anonymous job access returned 401. JWT login succeeded, schema inspection returned five tables and the completed benchmark report matched after an API restart. Teardown left zero project containers, volumes or networks. See the [command results](docs/FINAL_AUDIT.md#docker-release-recheck--26-december-2026).
+
+[GitHub Actions run 51301259003](https://github.com/sushantkumar31/QueryLens/actions/runs/51301259003) passed on Windows and Ubuntu and deployed the [read-only demo](https://sushantkumar31.github.io/QueryLens/). The authenticated console runs locally.
 
 [Final audit](docs/FINAL_AUDIT.md) · [Reproduce the measurements](results/audit/README.md) · [Release notes](docs/release-3-preview.md) · [Resume bullets](docs/CASE_STUDY.md#evidence-backed-resume-bullets)
 
@@ -157,3 +161,17 @@ The reproduction script requires a fresh `reports/reproduction/` path. Recorded 
 ## Maintenance
 
 The GitHub installation above targets the stable 2.2 CLI. The development console requires this checkout. [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+
+## Selecting the recommendation to verify
+
+Use a fresh database and output directory for each example. The engine compares alternatives and retests the selected strategy on fresh snapshots. The verification field is the decision. A fast trial alone does not authorize a schema change.
+
+```sh
+querylens generate shop-example.db --orders 1000 --seed 42
+querylens run shop-example.db reports/example --suite --strategy exhaustive --budget 20000 --max-write 100 --repeats 7
+querylens run shop-example.db reports/ranked --strategy ml_assisted --model-registry results/ml --repeats 7
+```
+
+The default is `--strategy greedy`. Other choices are `heuristic`, `highest_frequency`, `exhaustive` and `ml_assisted`. Historic report keys remain compatible. The separate `--exhaustive` switch adds the exhaustive comparison while keeping the selected strategy. With `--model-registry`, the shortlist also gets its own paired test. Tail estimates depend on sample size. P99 is null below 100 samples.
+
+See the [current validation record](docs/FINAL_AUDIT.md#local-build-recheck) and [phase evidence](docs/PROGRESS.md#phase-map). The public Pages site displays recorded studies. Live jobs require the local service. The checkout includes an MIT license and uses CPU-only defaults.

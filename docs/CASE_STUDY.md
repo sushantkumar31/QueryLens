@@ -21,3 +21,13 @@ Use only statements that reflect your contribution. [Reproduction evidence](FINA
 - Benchmarked 213 SQLite index configurations across four seeded studies with storage budgets, write limits and paired verification.
 - Measured 768 PostgreSQL statements across eight synthetic scenarios, identifying a 72.6% read improvement with a 47.7% insert slowdown in one 20,000-row case.
 - Evaluated six regression models on 238 grouped SQLite observations and tested predictive shortlisting with four timed configurations versus eleven in exhaustive search.
+
+## STAR example from the local CLI smoke study
+
+**Situation.** A 1,000-order workload offered six possible indexes. The storage budget was 20,000 bytes and write overhead was capped at 100%.
+
+**Task.** Determine whether any recommendation justified its maintenance cost for each workload profile.
+
+**Action.** Enumerate all 64 configurations with seven samples per operation. Verify the greedy proposals using four alternating pairs on fresh copies. Compare the source digest before and after. Run the predictive shortlist separately.
+
+**Result.** The read-heavy profile accepted the customer index at 16,384 bytes. Median paired improvement was 53.62%. The mixed profile kept the baseline despite a 40.36% median gain because one pair reached 111.77% write overhead. The write-heavy search found no candidate. These are local smoke measurements under variable host load. [Raw samples](../results/local-check/results.json) preserve the individual timings.

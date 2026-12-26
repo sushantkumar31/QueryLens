@@ -1,4 +1,4 @@
-"""Exercise a fresh Compose project on localhost. Keep its volumes after shutdown."""
+"""Exercise a disposable Compose project on localhost with one image build."""
 
 import os
 import secrets
@@ -9,14 +9,36 @@ import httpx
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Smoke checks require Python assertions")
     env = dict(os.environ)
     for key in ["QL_DB_ROOT", "QL_DB_APP", "QL_JWT_SECRET", "QL_ADMIN_PASSWORD"]:
         env[key] = secrets.token_hex(32)
     project = "qlcheck" + secrets.token_hex(5)
+    env.update(
+        COMPOSE_PROJECT_NAME=project,
+        COMPOSE_PARALLEL_LIMIT="1",
+        COMPOSE_FILE="compose.yaml",
+        COMPOSE_DISABLE_ENV_FILE="1",
+    )
     print("Isolated project", project, flush=True)
 
+    def docker(*args, capture=False):
+        result = subprocess.run(
+            ["docker", *args],
+            env=env,
+            check=True,
+            timeout=600
+            if args[:2] in (("compose", "up"), ("compose", "build"))
+            else 90,
+            capture_output=capture,
+            text=True,
+        )
+        print("docker", *args[:3], "exit", result.returncode, flush=True)
+        return result.stdout
+
     def compose(*args):
-        subprocess.run(["docker", "compose", "-p", project, *args], env=env, check=True)
+        docker("compose", *args)
 
     def wait_for(test, seconds=120):
         start = time.monotonic()
@@ -31,7 +53,11 @@ def main():
 
     try:
         compose("config", "--quiet")
-        compose("up", "--build", "-d")
+        compose("build", "api")
+        # Both services use the same Dockerfile and build context.
+        docker("tag", project + "-api", project + "-migrate")
+        compose("up", "-d")
+        compose("ps")
         with httpx.Client(
             base_url="http://127.0.0.1:8080/api/v1/", trust_env=False, timeout=8
         ) as client:
@@ -48,10 +74,16 @@ def main():
             client.headers["Authorization"] = (
                 "Bearer " + response.raise_for_status().json()["access_token"]
             )
-            assert (
+            tables = (
                 client.get("connections/demo/schema")
                 .raise_for_status()
                 .json()["tables"]
+            )
+            assert tables
+            print(
+                "Health OK, anonymous 401, authenticated schema tables:",
+                len(tables),
+                flush=True,
             )
             job = (
                 client.post("jobs", json={"repeats": 3, "budget": 0})
@@ -66,6 +98,7 @@ def main():
             )
             before = client.get("experiments/" + job).raise_for_status().json()
             assert before["verification"]
+            print("Benchmark completed", job, flush=True)
             compose(
                 "exec",
                 "-T",
@@ -88,7 +121,20 @@ def main():
                 flush=True,
             )
     finally:
-        compose("down")
+        compose("down", "-v", "--remove-orphans")
+        for resource in ("container", "volume", "network"):
+            flags = "-aq" if resource == "container" else "-q"
+            remaining = docker(
+                resource,
+                "ls",
+                flags,
+                "--filter",
+                "label=com.docker.compose.project=" + project,
+                capture=True,
+            )
+            if remaining.strip():
+                raise RuntimeError(f"Residual {resource} resources for {project}")
+        print("No project containers, volumes or networks remain", flush=True)
 
 
 if __name__ == "__main__":

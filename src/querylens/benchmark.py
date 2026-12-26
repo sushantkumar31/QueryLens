@@ -44,6 +44,7 @@ def summarize(samples):
         "mean": mean,
         "median": stats.median(samples),
         "p95": sorted(samples)[math.ceil(len(samples) * 0.95) - 1],
+        "p99": sorted(samples)[math.ceil(len(samples) * 0.99) - 1] if len(samples) >= 100 else None,
         "stdev": stats.stdev(samples),
         "ops_s": 1e9 / mean,
         "samples": samples,
@@ -173,17 +174,22 @@ def used(db):
 
 def snapshot(path, db):
     with closing(readonly(path)) as source:
-        expires = monotonic() + 30
+        copy_snapshot(source, db)
 
-        def check_backup(status, remaining, total):
-            if total * page_size > 512 * 1024**2:
-                raise ValueError("Snapshot exceeds 512 MiB")
-            if monotonic() > expires:
-                raise TimeoutError("Snapshot exceeded 30 seconds")
 
-        page_size = source.execute("PRAGMA page_size").fetchone()[0]
-        db.execute(f"PRAGMA page_size={page_size}")
-        source.backup(db, pages=512, progress=check_backup)
+def copy_snapshot(source, db):
+    """Bound size and elapsed time for both CLI and adapter snapshots."""
+    expires = monotonic() + 30
+
+    def check_backup(status, remaining, total):
+        if total * page_size > 512 * 1024**2:
+            raise ValueError("Snapshot exceeds 512 MiB")
+        if monotonic() > expires:
+            raise TimeoutError("Snapshot exceeded 30 seconds")
+
+    page_size = source.execute("PRAGMA page_size").fetchone()[0]
+    db.execute(f"PRAGMA page_size={page_size}")
+    source.backup(db, pages=512, progress=check_backup)
 
 
 class Lab:

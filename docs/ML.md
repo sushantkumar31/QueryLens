@@ -47,3 +47,7 @@ python scripts/train.py --root reports/ml --rollback
 Promotion requires a lower validation MAE than the training median predictor. Rollback requires a previous release. Serialize operator actions per registry. The active pointer is replaced atomically. The loader validates the digest and feature schema and consumes numeric JSON only. A checksum detects corruption but cannot authenticate an untrusted directory. Protect registry writes and validate provenance independently.
 
 Monitoring accepts a JSON list with `features` and observed `actual_ns` like the examples in the evaluation. It reports the share of rows outside training bounds and flags MAE over 125% of validation MAE. These are screening signals. Investigate workload mix and timing noise before retraining. No alert changes the active model.
+
+## Tracking boundary
+
+With the tracking extra installed, training stores an evaluation and a data-only Ridge JSON artifact under the local MLflow run. The registered model `querylens-ridge` carries dataset and artifact digests. Registry versions represent training candidates. Explicit promotion and rollback operate on the local serving directory through the validation gate described above. The API never deserializes a Python model from MLflow. Use `--no-tracking` to train without MLflow.

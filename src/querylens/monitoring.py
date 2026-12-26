@@ -1,7 +1,10 @@
 """Compare only like-for-like unindexed baseline runs."""
 
 import json
+import math
 from collections import deque
+
+from .recommender import compare
 
 
 def trends(studies, window=3):
@@ -48,3 +51,41 @@ def strategy_frontier(rows):
         return all(a[k] <= b[k] for k in keys) and any(a[k] < b[k] for k in keys)
 
     return [r["name"] for r in rows if not any(dominates(other, r) for other in rows)]
+
+
+def regressions(base, current, threshold=10):
+    if not math.isfinite(threshold) or threshold < 0:
+        raise ValueError("Threshold must be finite and nonnegative")
+    if base["meta"].get("snapshot_sha256") != current["meta"].get("snapshot_sha256"):
+        raise ValueError("Different database snapshots or report versions")
+    for key in ("seed", "distribution", "counts", "warmup", "repeats", "storage"):
+        if base["meta"][key] != current["meta"][key]:
+            raise ValueError("Different benchmark settings: " + key)
+    if ("verification_rounds" in base["meta"]) != ("verification_rounds" in current["meta"]):
+        raise ValueError("Different timing protocols")
+    if base["workloads"] != current["workloads"]:
+        raise ValueError("Different workloads")
+    old = {tuple(t["indexes"]): t for t in base["trials"]}
+    changes = []
+    for trial in current["trials"]:
+        key = tuple(trial["indexes"])
+        if key not in old:
+            continue
+        for name, q in trial["queries"].items():
+            previous = old[key]["queries"][name]
+            delta = compare(
+                previous["median"],
+                q["median"],
+                baseline_samples=previous["samples"],
+                current_samples=q["samples"],
+            )
+            changes.append(
+                dict(
+                    indexes=key,
+                    query=name,
+                    **delta,
+                    flagged=delta["regression_pct"] > threshold,
+                    plan_changed=q["plan"] != previous["plan"],
+                )
+            )
+    return changes

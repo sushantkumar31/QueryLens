@@ -31,3 +31,12 @@ Statuses describe the scope in each row. A local pass does not certify deploymen
 |23–25|60 tests|Broader coverage, CPU-only checks, audit, pressure and limits|tests, requirements-platform.txt|Local validation|Tested|results/coverage.txt, FINAL_AUDIT.md|
 |29–31|v2.2 documentation|Architecture, deployment, API, case study, screenshots, wheel and limitations|docs, README, dist/preview|Local wheel smoke and static build|Tested|FINAL_AUDIT.md|
 |30–31|Stable legacy version|Production acceptance and stable release still pending|docs/KNOWN_ISSUES.md|Recovery, production load and external security review outstanding|Blocked|PROGRESS.md|
+
+## Local extension checks
+
+| Capability | Implementation | Evidence |
+|---|---|---|
+| Independent read snapshots and per-engine flags | adapters.py, benchmark.py | test_data_platform.py, PostgreSQL 17.12 |
+| Five selectable verification strategies | cli.py, study.py, recommender.py | test_predictive.py and results/local-check |
+| Direct optional CPU selector and MLflow candidate registration | assistant.py, ml_training.py | FINAL_AUDIT.md local recheck |
+| CI quality gates and Compose smoke | tests.yml | Workflow edited locally. Remote execution pending |

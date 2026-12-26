@@ -350,7 +350,7 @@ def create_app():
             elif (
                 action == "retry"
                 and job.status
-                in ("failed", "timeout", "interrupted", "cancelled", "memory_limit")
+                in ("failed", "timed_out", "timeout", "interrupted", "cancelled", "memory_limit")
                 and job.attempts < 3
             ):
                 capacity(s)

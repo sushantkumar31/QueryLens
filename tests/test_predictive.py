@@ -97,3 +97,52 @@ def test_hostile_context(monkeypatch):
     assert response["answer"] == response["citations"][0]["excerpt"]
     assert response["citations"][0]["source"] == "plan/1"
     assert not answer("quasar moons", {}, info, {})["citations"]
+
+
+@pytest.mark.parametrize(
+    "strategy",
+    ["greedy", "heuristic", "highest_frequency", "exhaustive", "ml_assisted"],
+)
+def test_strategy_gate(tmp_path, strategy):
+    path = tmp_path / "orders.db"
+    generate(path, n=100)
+    before = path.read_bytes()
+    out = tmp_path / "report"
+    data = study(
+        path,
+        out,
+        repeats=3,
+        budget=0,
+        strategy=strategy,
+        model_registry=Path("results/ml") if strategy == "ml_assisted" else None,
+    )
+    assert data["meta"]["strategy"] == strategy
+    check = data["verification"]["mixed"]
+    assert not check["indexes"]
+    if strategy == "ml_assisted":
+        assert check == data["predictive"]["mixed"]["verification"]
+    if strategy == "exhaustive":
+        assert len(data["trials"]) == 64
+    assert path.read_bytes() == before
+
+
+def test_strategy_constraints(tmp_path):
+    for strategy in ["unknown", "ml_assisted"]:
+        with pytest.raises(ValueError):
+            study(tmp_path / "missing", tmp_path / "out", strategy=strategy)
+
+
+def test_invalid_local_model_falls_back(monkeypatch, tmp_path):
+    pytest.importorskip("httpx")
+    monkeypatch.setenv("QL_SMOLLM_GGUF", str(tmp_path / "missing"))
+    info = {"plan": {"nodes": [{"id": 1, "detail": "SCAN orders"}]}}
+    result = answer("plan scan", {}, info, {})
+    assert result["mode"].startswith("model unavailable")
+    assert result["answer"] == result["citations"][0]["excerpt"]
+
+
+def test_tail_sampling():
+    from querylens.benchmark import summarize
+
+    assert summarize(list(range(1, 100)))["p99"] is None
+    assert summarize(list(range(1, 101)))["p99"] == 99

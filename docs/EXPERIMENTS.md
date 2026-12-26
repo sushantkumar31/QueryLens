@@ -22,3 +22,7 @@ The [training profile](../results/train-features.json) uses pandas on 198 traini
 The [default retrieval](../results/retrieval.json) and [FAISS run](../results/faiss.json) each retrieved all five expected sources in the first three results and abstained on the sixth question. Reproduce the latter with QL_VECTORS=faiss and the vectors extra. Grounding checks exact excerpt membership. Peak traced Python allocations include lazy imports but exclude native allocations. No generative accuracy or SQL-generation metric can be inferred from this tiny fixture. The model never authors executable SQL.
 
 See [database trials](DATABASE.md), [contention runs](ANALYSIS.md), [dataset and model replay](ML.md) and [validation](platform-validation.md).
+
+## Local CLI verification
+
+Run the first README example with `--strategy greedy --exhaustive --model-registry results/ml` in place of `--strategy exhaustive` to repeat the [local study](../results/local-check/results.json). Compare trial sets and source hashes before interpreting timings. See CASE_STUDY.md for the rejected mixed profile and the recorded write-limit violation.

@@ -113,3 +113,16 @@ were negative. The 64 KiB budget admitted only the four smaller cases.
 All indexes fit within 1 MiB. Budget checks use the initial index size.
 These synthetic measurements cover one session on temporary tables.
 Production durability, contention and cache conditions can change the results.
+
+## Independent inspection snapshots
+
+```python
+from querylens.adapters import open_adapter
+
+with open_adapter("shop-example.db") as source:
+    print(source.capabilities)
+    with source.snapshot() as reader:
+        print(reader.explain("SELECT count(*) FROM orders"))
+```
+
+SQLite copies the current transaction to a query-only private database using the same 512 MiB and 30 second backup limits as the CLI. PostgreSQL exports a repeatable-read snapshot and imports it into a second read-only connection on the same engine. Keep the context short to release locks and old row versions. The exported snapshot shares MVCC visibility, without copying physical files or granting writes. Use regular persistent tables. Session-local objects do not transfer. The schema response includes actual server version and tested PostgreSQL version separately. PostgreSQL 17.12 supports schema, plans and independent readers. Writable benchmark copies, general index search and durable/concurrent trials are flagged false for PostgreSQL.

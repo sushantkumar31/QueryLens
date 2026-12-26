@@ -111,9 +111,9 @@ def test_cancel_timeout(client):
     assert c.post(path + "/retry").is_success
     for _ in range(60):
         time.sleep(0.15)
-        if c.get(path).json()["status"] == "timeout":
+        if c.get(path).json()["status"] == "timed_out":
             break
-    assert c.get(path).json()["status"] == "timeout"
+    assert c.get(path).json()["status"] == "timed_out"
     for _ in range(11):
         res = c.post(base + "/auth/token", json={})
     assert res.status_code == 429

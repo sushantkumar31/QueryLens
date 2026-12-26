@@ -8,3 +8,9 @@
 - **Retrieval**. The local 135M model selected the expected citation for just one of five supported questions. The evaluation used a llama.cpp adapter. Native Ollama operation, learned semantic embeddings, free-form SQL generation and general answer correctness remain unverified. The model only selects supplied evidence. FAISS uses the same sparse features. The optional Windows vector test runs in a separate process to avoid native loader conflicts.
 - **Quality**. Local coverage is statement coverage. Static typing uses mypy with imports skipped, without strict coverage of unannotated functions. The clean environment issued a Starlette test-client deprecation warning. The shared development environment advisory and remaining trust assumptions are recorded in SECURITY_REVIEW.md.
 - **Demo**. New screenshots and a repeatable browser script cover the console. The existing video covers the older dashboard. FFmpeg was unavailable for a new recording.
+
+## Local recheck limits
+
+**Resolved on 26 December 2026.** The earlier Windows memory failure left no containers, volumes or networks for qlcheck3181bb3bb8. The serial Compose retest passed health, authentication, schema, benchmark, permissions and report persistence across an API restart. Teardown of qlcheck74a174a62d left zero project containers, volumes or networks. See the [release audit](FINAL_AUDIT.md).
+
+The local llama.cpp 0.3.38 build raised an unsupported CPU instruction error. A compatible 0.3.2 build completed inference, with only one correct selection among five supported questions.

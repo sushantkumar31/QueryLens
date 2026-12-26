@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from .benchmark import Lab, snapshot
 from .database import readonly
 from .plans import candidates, quote
-from .recommender import evaluate, frontier, verify
+from .recommender import STRATEGIES, evaluate, frontier, verify
 from .reporting import render
 from .workload import load_workload, workload
 
@@ -32,7 +32,13 @@ def study(
     max_rows=100000,
     max_frequency=1000000,
     model_registry=None,
+    strategy="greedy",
 ):
+    if strategy not in STRATEGIES:
+        raise ValueError("Unknown strategy")
+    if strategy == "ml_assisted" and not model_registry:
+        raise ValueError("ml_assisted requires --model-registry")
+    exhaustive = exhaustive or strategy == "exhaustive"
     if (
         rounds not in range(4, 21, 2)
         or not 1 <= max_rows <= 1000000
@@ -77,6 +83,7 @@ def study(
             rounds,
             max_rows,
             model_registry,
+            strategy,
         )
         render(folder)
         folder.rename(out)
@@ -123,6 +130,7 @@ def _evaluate(
     rounds,
     max_rows,
     model_registry=None,
+    strategy="greedy",
 ):
     ops = custom or workload(profile)
     with closing(readonly(path)) as db:
@@ -150,6 +158,7 @@ def _evaluate(
     meta = {
         "snapshot_sha256": fingerprint,
         "format": 2,
+        "strategy": strategy,
         "time": datetime.now(UTC).isoformat(),
         "seed": seed,
         "distribution": distribution,
@@ -197,10 +206,10 @@ def _evaluate(
             p: frontier(lab.cache.values(), custom or workload(p)) for p in profiles
         },
         "verification": {
-            p: verify(
+            p: predictive[p]["verification"] if strategy == "ml_assisted" else verify(
                 lab,
                 custom or workload(p),
-                r["greedy"],
+                r[STRATEGIES[strategy]],
                 budget,
                 max_write,
                 extracted=extracted,
