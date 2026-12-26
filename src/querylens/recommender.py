@@ -5,6 +5,15 @@ from statistics import median
 from .benchmark import bootstrap_ci, summarize
 from .plans import candidates
 
+# Stable report keys preserve compatibility with archived studies.
+STRATEGIES = {
+    "greedy": "greedy",
+    "heuristic": "naive",
+    "highest_frequency": "single_query",
+    "exhaustive": "exhaustive",
+    "ml_assisted": "predictive",
+}
+
 
 def verify(lab, ops, selected, budget, max_write, *, extracted=None, rounds=4):
     """Alternate order so each side runs first equally often."""

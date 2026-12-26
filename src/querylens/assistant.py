@@ -1,11 +1,14 @@
 """Evidence selection only. No generated text has execution privileges."""
 
+import hashlib
 import json
 import os
 import re
 from collections import Counter
+from functools import lru_cache
 from math import log, sqrt
 from pathlib import Path
+from threading import Lock
 
 
 def documents(schema, analysis, study):
@@ -155,12 +158,53 @@ def retrieve(question, docs):
     return [docs[i] for _, i in sorted(ranks, reverse=True)[:3]]
 
 
+_inference_lock = Lock()
+
+
+@lru_cache(maxsize=1)
+def _cpu_model(path):
+    from llama_cpp import Llama
+
+    with Path(path).open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    if digest != "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d":
+        raise ValueError("Unexpected SmolLM2 model")
+    return Llama(
+        model_path=path,
+        n_threads=2,
+        n_threads_batch=2,
+        n_ctx=2048,
+        n_gpu_layers=0,
+        seed=42,
+        verbose=False,
+    )
+
+
+def _select_cpu(path, body, count):
+    from llama_cpp import LlamaGrammar
+
+    with _inference_lock:
+        grammar = LlamaGrammar.from_string(
+            "root ::= [0-" + str(count - 1) + "]", verbose=False
+        )
+        prompt = (
+            "<|im_start|>system\n"
+            + body["system"]
+            + " Return only the digit.<|im_end|>\n<|im_start|>user\n"
+            + body["prompt"]
+            + "<|im_end|>\n<|im_start|>assistant\n"
+        )
+        reply = _cpu_model(path)(prompt, temperature=0, max_tokens=1, grammar=grammar)
+        return int(reply["choices"][0]["text"])
+
+
 def answer(question, schema, analysis, study):
     docs = [(key, text[:750]) for key, text in documents(schema, analysis, study)]
     hits = retrieve(question, docs)
     model = os.getenv("QL_OLLAMA_MODEL")
     mode = "extractive"
-    if model and hits:
+    gguf = os.getenv("QL_SMOLLM_GGUF")
+    if (model or gguf) and hits:
         import httpx
 
         try:
@@ -182,16 +226,39 @@ def answer(question, schema, analysis, study):
                 "prompt": json.dumps([question, hits]),
                 "options": {"num_predict": 32, "temperature": 0},
             }
-            with httpx.Client(timeout=5, trust_env=False) as client:
-                response = client.post("http://127.0.0.1:11434/api/generate", json=body)
-                choice = json.loads(response.raise_for_status().json()["response"])[
-                    "choice"
-                ]
+            if gguf:
+                body["prompt"] = json.dumps(
+                    {
+                        "question": question,
+                        "evidence": [
+                            {"index": i, "source": key, "excerpt": text}
+                            for i, (key, text) in enumerate(hits)
+                        ],
+                    }
+                )
+                choice = _select_cpu(gguf, body, len(hits))
+            else:
+                with httpx.Client(timeout=5, trust_env=False) as client:
+                    response = client.post(
+                        "http://127.0.0.1:11434/api/generate", json=body
+                    )
+                    choice = json.loads(response.raise_for_status().json()["response"])[
+                        "choice"
+                    ]
             if type(choice) != int or not 0 <= choice < len(hits):
                 raise ValueError
             hits = [hits[choice]]
             mode = "local selection"
-        except (httpx.HTTPError, ValueError, KeyError, TypeError):
+        except (
+            ImportError,
+            OSError,
+            RuntimeError,
+            IndexError,
+            httpx.HTTPError,
+            ValueError,
+            KeyError,
+            TypeError,
+        ):
             mode = "model unavailable · extractive"
     return {
         "mode": mode,

@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from .database import generate
+from .recommender import STRATEGIES
 from .reporting import load, regressions, render
 from .study import study
 
@@ -57,6 +58,7 @@ def main():
     )
     run.add_argument("--repeats", type=int, default=21)
     run.add_argument("--warmup", type=int, default=3)
+    run.add_argument("--strategy", choices=tuple(STRATEGIES), default="greedy", help="Strategy to verify on fresh copies")
     run.add_argument("--exhaustive", action="store_true")
     run.add_argument("--model-registry", type=Path, help="Also verify a predictive shortlist using a trusted local model directory")
     run.add_argument(
@@ -118,9 +120,10 @@ def main():
                     max_rows=args.max_rows,
                     max_frequency=args.max_frequency,
                     model_registry=args.model_registry,
+                    strategy=args.strategy,
                 )
                 for p, r in data["verification"].items():
-                    if p in data.get("predictive", {}):
+                    if args.strategy != "ml_assisted" and p in data.get("predictive", {}):
                         check = data["predictive"][p]["verification"]
                         print(p, "predictive", check["status"], check["indexes"])
                     print(p, r["status"], r["indexes"])

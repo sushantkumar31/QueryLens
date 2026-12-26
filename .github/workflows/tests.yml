@@ -3,6 +3,14 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: docker run --rm -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo -v "$GITHUB_WORKSPACE:/repo:ro" zricethezav/gitleaks:v8.24.3 git --redact /repo
   test:
     runs-on: ${{ matrix.os }}
     strategy:
@@ -37,7 +45,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install -c requirements-platform.txt ".[platform,test,ml]" ruff pip-audit
+      - run: python -m pip install -c requirements-platform.txt ".[platform,test,ml]" ruff pip-audit mypy
+      - run: python -m mypy --ignore-missing-imports --follow-imports=skip src/querylens
       - run: ruff check src tests scripts migrations
       - name: Start disposable PostgreSQL on loopback
         run: |
@@ -47,13 +56,16 @@ jobs:
           timeout 60 bash -c 'until docker exec ql-postgres pg_isready -h 127.0.0.1 -U postgres; do sleep 2; done'
           echo "QUERYLENS_TEST_POSTGRES=postgresql://postgres:$POSTGRES_PASSWORD@127.0.0.1:5432/postgres" >> "$GITHUB_ENV"
       - run: python -m coverage run --source=querylens -m pytest -q
-      - run: python -m coverage report --fail-under=85
+      - run: python -m coverage report --fail-under=90
       - run: python -m pip_audit --disable-pip --no-deps -r requirements-platform.txt
       - run: node --check src/querylens/console/app.js
-      - run: docker build -f deployment/Dockerfile .
+      - run: cmp Dockerfile deployment/Dockerfile
+      - run: docker build -f Dockerfile .
+      - run: python scripts/audit_compose.py
+        timeout-minutes: 12
   release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: [test, platform]
+    needs: [test, platform, secrets]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -81,7 +93,7 @@ jobs:
             --notes-file docs/release.md dist/*.whl dist/SHA256SUMS
   pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [test, platform]
+    needs: [test, platform, secrets]
     runs-on: ubuntu-latest
     permissions:
       contents: read

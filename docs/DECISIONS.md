@@ -49,3 +49,7 @@ A Lab memoizes configuration measurements only within one frozen study. Verifica
 ## Model boundaries
 
 Use a preselected Ridge serving model for auditable additive explanations. Exact standardized linear contributions avoid a separate SHAP runtime. Scikit-learn gradient boosting supplies a nonlinear baseline. Browser charts and tabular JSON avoid a plotting stack on the laptop. The extractive assistant supports bounded vocabulary normalization and TF-IDF vector retrieval. FAISS is optional. The optional local model only selects an existing excerpt. An assistant answer cannot schedule a job, edit schema or execute model-generated SQL.
+
+## Strategy and snapshot compatibility
+
+Expose the requested CLI names while preserving historical report keys naive and single_query. Select one verification method explicitly and keep predictive verification reusable. The PostgreSQL snapshot interface shares read visibility through the server. Its capability flags distinguish shared visibility from an isolated writable benchmark clone. Keep the database source read-only in both paths.

@@ -13,6 +13,7 @@ dependencies = ["sqlglot==30.41.0"]
 
 [project.optional-dependencies]
 test = ["pytest>=8", "coverage>=7"]
+local-model = ["llama-cpp-python>=0.3,<0.4"]
 vectors = ["faiss-cpu>=1.9,<2"]
 platform = ["fastapi>=0.115,<1","uvicorn>=0.34,<1","pydantic>=2.10,<3","sqlalchemy>=2.0,<3","alembic>=1.14,<2","psycopg[binary]>=3.2,<4","httpx>=0.28,<1","PyJWT>=2.10,<3","argon2-cffi>=23","psutil>=6"]
 ml = ["numpy>=1.26","pandas>=2.2","scikit-learn>=1.6,<2","joblib>=1.4"]

@@ -74,7 +74,7 @@ docker compose ps
 docker compose down
 ```
 
-Open [the loopback proxy](http://127.0.0.1:8080). PostgreSQL and the API use the internal network. The one-shot migration runs as the initializer, the API uses the table role, and state survives ordinary shutdown. Role creation runs only on an empty database volume. Changing an environment variable does not rotate an existing DB role. On Windows keep deployment/init.sh in LF format. Local startup and API restart passed. Run `python scripts/audit_compose.py` to repeat with disposable credentials and a fresh project on a free port 8080. It leaves isolated volumes after shutdown.
+Open [the loopback proxy](http://127.0.0.1:8080). PostgreSQL and the API use the internal network. The one-shot migration runs as the initializer, the API uses the table role, and state survives ordinary shutdown. Role creation runs only on an empty database volume. Changing an environment variable does not rotate an existing DB role. On Windows keep deployment/init.sh in LF format. Local startup and API restart passed. Run `python scripts/audit_compose.py` to repeat with disposable credentials and a fresh project on a free port 8080. It builds the API once and reuses the same image for migrations.
 
 For AWS evaluation, use an isolated VPC, encrypted EBS, restricted EC2 instance role with access only to named secrets and an encrypted S3 prefix for reviewed, redacted artifacts. Deny public S3 access, require TLS, turn on lifecycle expiry and test restoration. Use an authenticated TLS ingress, private DB subnets and restricted security groups. Keep credentials outside images. No cloud resources were provisioned.
 
@@ -86,3 +86,9 @@ For AWS evaluation, use an isolated VPC, encrypted EBS, restricted EC2 instance 
 - A 503 model response means the registry is missing or unreadable. Restore the reviewed evaluation and active model together.
 - If Docker reports a missing Linux engine pipe, start an authorized Docker engine before attempting the container checks.
 - Optional vector wheels require compatible native runtimes. Unset QL_VECTORS to use sparse retrieval.
+
+## Optional CPU evidence selector
+
+Install the platform and local-model extras with a CPU-compatible llama-cpp-python build. To opt in, set `QL_SMOLLM_GGUF` to a trusted local SmolLM2 135M Q4_K_M file matching SHA-256 `2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d`. No model is bundled or downloaded. A lock serializes calls to the cached CPU model. The grammar permits only a digit indexing a retrieved excerpt. If neither this setting nor `QL_OLLAMA_MODEL` is set, retrieval works without inference. Leave both unset for normal operation.
+
+Jobs transition from queued to running and then completed, failed, cancelled or timed_out. A queued job can also be cancelled. Retry accepts legacy timeout records. A killed child can record memory_limit or interrupted. Startup marks abandoned running records failed. The Compose smoke script creates a random isolated project on loopback port 8080 and removes that project’s containers, volumes and network on shutdown.

@@ -16,6 +16,26 @@
 
 The default suite reproduced 96 passes and a PostgreSQL skip. With a temporary PostgreSQL source all 97 passed with 91% coverage. Both browser suites passed. Docker Desktop started and the full local Compose test passed. Replayed six model families and measured fresh datasets. The optional tiny selector chose the right evidence for only 1/5 supported questions. See [audit](FINAL_AUDIT.md).
 
+## Preview published
+
+[PR #1](https://github.com/sushantkumar31/QueryLens/pull/1) merged 9ef1cee into main as a92cdbc. In [GitHub Actions run 51301259003](https://github.com/sushantkumar31/QueryLens/actions/runs/51301259003), all six CLI jobs, platform and Pages passed. The release job was skipped on this untagged push.
+
+The Windows recheck used the repository virtual environment. The default interpreter lacked pytest and QueryLens. The suite passed 96 tests and skipped the live PostgreSQL case because no test source was configured. Ruff and the static build passed. Docker, browser automation and model training were not repeated in this cleanup.
+
 ## Next checkpoint
 
-Obtain explicit approval to push only codex/finalize-3-preview. Inspect GitHub Actions on the exact branch SHA, fix failures and update the audit. No main update, Pages publication, stable tag or license change is authorized.
+Exercise backup and restore on disposable metadata before evaluating production deployment. Keep one scheduler per database.
+
+## Phase map
+
+| Phases | Delivered work | Evidence |
+|---|---|---|
+| 1–2 | AST and graph analysis, join DP, prefix sums, heap ranking, bounded subsets and dominance | analysis.py, monitoring.py, predictive.py, recommender.py and their tests |
+| 3–4 | Git workflow, schema reflection, migrations, transaction isolation, plan inspection | tests.yml, DATABASE.md and test_data_platform.py |
+| 5–6 | Benchmark children, concurrency and authenticated job service | jobs.py, experiments.py, test_service.py |
+| 7–8 | Weighted costs, paired verification, statistics, feature analysis and split checks | CASE_STUDY.md and ML.md |
+| 9–10 | Six estimators, CPU retrieval, abstention and constrained citation selection | ml_training.py, assistant.py and FINAL_AUDIT.md |
+| 11–12 | Docker, Nginx, CI, wheel and Pages | compose.yaml and .github/workflows/tests.yml. Serial Docker smoke passed on 26 December 2026. See FINAL_AUDIT.md |
+| 13–14 | Local MLflow registration, manual lifecycle, quality gates and STAR case | ML.md, FINAL_AUDIT.md and CASE_STUDY.md |
+
+Next test backup restoration on disposable metadata. No stable release or production deployment was made during this pass.

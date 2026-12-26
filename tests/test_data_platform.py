@@ -44,6 +44,13 @@ def test_sqlite_snapshot(source):
     with open_adapter(source) as db:
         schema = db.schema()
         json.dumps(schema)
+        assert schema["capabilities"]["private_benchmark_copy"]
+        with db.snapshot() as copy:
+            assert copy._db is not db._db
+            assert copy.execute("SELECT count(*) FROM books") == [(2,)]
+            assert copy.explain("SELECT * FROM books")
+            with pytest.raises(sqlite3.OperationalError):
+                copy._db.execute("DELETE FROM books")
         assert schema["views"] == ["titles"]
         authors, books = schema["tables"]
         assert authors["constraints"][0]["kind"] == "unique"
@@ -153,3 +160,14 @@ def test_postgres_readonly():
         assert db.explain("SELECT 1")[0]["Plan"]["Node Type"] == "Result"
         assert db._db.execute("SHOW transaction_read_only").fetchone() == ("on",)
         json.dumps(db.schema())
+        assert not db.capabilities["index_search"]
+        with db.snapshot() as copy:
+            assert copy._db is not db._db
+            assert copy._db.execute("SHOW transaction_read_only").fetchone() == ("on",)
+            assert copy.execute("SELECT ?::int", (3,)) == [(3,)]
+            assert copy.explain("SELECT 1")
+            assert copy.schema() == db.schema()
+            assert (
+                copy._db.execute("SELECT pg_current_snapshot()").fetchone()
+                == db._db.execute("SELECT pg_current_snapshot()").fetchone()
+            )

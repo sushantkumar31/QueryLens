@@ -21,3 +21,10 @@
 ## 1.1.0
 
 [Frozen database snapshots, paired verification and strict comparison](https://github.com/sushantkumar31/QueryLens/releases/tag/v1.1.0).
+
+## Unreleased 3.0 preview updates
+
+- Added independent snapshot readers and engine capability reporting.
+- Added CLI strategy selection, a 100-sample P99 threshold and timed_out job status with legacy retry support.
+- Registered data-only Ridge candidates in local MLflow and added optional direct CPU evidence selection.
+- Extended CI with mypy, Gitleaks, 90% platform coverage and a Compose smoke job.

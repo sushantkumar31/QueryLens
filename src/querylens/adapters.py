@@ -1,5 +1,6 @@
 """Bounded inspection and reads on a single read-only source snapshot."""
 
+from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
@@ -11,6 +12,7 @@ from sqlalchemy.pool import NullPool
 from sqlglot import exp
 from sqlglot.tokens import TokenType
 
+from .benchmark import copy_snapshot
 from .database import deadline, readonly
 from .persistence import driver_url
 
@@ -45,12 +47,49 @@ def _postgres_sql(sql: str, params) -> str:
     return "".join(parts)
 
 
-class Source:
+class Source(ABC):
     dialect: str
 
     def __init__(self, connection: Connection):
         self._connection = connection
         self._db = connection.connection.driver_connection
+
+    @property
+    def capabilities(self) -> dict:
+        sqlite = self.dialect == "sqlite"
+        return {
+            "schema": True,
+            "explain": True,
+            "read_snapshot": True,
+            "private_benchmark_copy": sqlite,
+            "index_search": sqlite,
+            "durable_trials": sqlite,
+            "concurrent_trials": sqlite,
+            "server_version": ".".join(
+                map(str, self._connection.dialect.server_version_info or ())
+            ),
+            "postgres_tested_version": None if sqlite else "17.12",
+        }
+
+    @contextmanager
+    def snapshot(self) -> Iterator["Source"]:
+        """Open an independent reader of this transaction's frozen data."""
+        if isinstance(self, SQLiteSource):
+            with create_engine("sqlite://", poolclass=NullPool).connect() as copy:
+                target = copy.connection.driver_connection
+                copy_snapshot(self._db, target)
+                target.execute("PRAGMA query_only=ON")
+                yield SQLiteSource(copy)
+        else:
+            from psycopg import sql
+
+            with self._connection.engine.connect() as connection:
+                token = self._db.execute("SELECT pg_export_snapshot()").fetchone()[0]
+                reader = PostgreSQLSource(connection)
+                reader._db.execute(
+                    sql.SQL("SET TRANSACTION SNAPSHOT {}").format(sql.Literal(token))
+                )
+                yield reader
 
     def schema(self) -> dict:
         inspector = inspect(self._connection)
@@ -95,12 +134,14 @@ class Source:
             )
         return {
             "dialect": self.dialect,
+            "capabilities": self.capabilities,
             "tables": tables,
             "views": inspector.get_view_names(),
         }
 
+    @abstractmethod
     def _rows(self, name: str) -> int:
-        raise NotImplementedError
+        """Return the engine's row count or planner estimate."""
 
     def execute(self, sql: str, params=(), max_rows: int = 1000) -> list[tuple]:
         if not 1 <= max_rows <= 10000:
@@ -112,8 +153,9 @@ class Source:
         _validate(sql, self.dialect)
         return self._query(sql, params, 10000, True)
 
+    @abstractmethod
     def _query(self, sql, params, limit, explain):
-        raise NotImplementedError
+        """Execute a validated read or return its execution plan."""
 
 
 class SQLiteSource(Source):

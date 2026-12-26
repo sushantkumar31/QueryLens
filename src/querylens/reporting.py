@@ -5,7 +5,9 @@ from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .recommender import compare
+from .monitoring import regressions
+
+__all__ = ["load", "regressions", "render"]
 
 
 def load(folder):
@@ -48,44 +50,6 @@ def load(folder):
     except (KeyError, TypeError, IndexError, AttributeError, StopIteration) as exc:
         raise ValueError(f"Malformed report in {path}") from exc
     return data
-
-
-def regressions(base, current, threshold=10):
-    if not math.isfinite(threshold) or threshold < 0:
-        raise ValueError("Threshold must be finite and nonnegative")
-    if base["meta"].get("snapshot_sha256") != current["meta"].get("snapshot_sha256"):
-        raise ValueError("Different database snapshots or report versions")
-    for key in ("seed", "distribution", "counts", "warmup", "repeats", "storage"):
-        if base["meta"][key] != current["meta"][key]:
-            raise ValueError("Different benchmark settings: " + key)
-    if ("verification_rounds" in base["meta"]) != ("verification_rounds" in current["meta"]):
-        raise ValueError("Different timing protocols")
-    if base["workloads"] != current["workloads"]:
-        raise ValueError("Different workloads")
-    old = {tuple(t["indexes"]): t for t in base["trials"]}
-    changes = []
-    for trial in current["trials"]:
-        key = tuple(trial["indexes"])
-        if key not in old:
-            continue
-        for name, q in trial["queries"].items():
-            previous = old[key]["queries"][name]
-            delta = compare(
-                previous["median"],
-                q["median"],
-                baseline_samples=previous["samples"],
-                current_samples=q["samples"],
-            )
-            changes.append(
-                dict(
-                    indexes=key,
-                    query=name,
-                    **delta,
-                    flagged=delta["regression_pct"] > threshold,
-                    plan_changed=q["plan"] != previous["plan"],
-                )
-            )
-    return changes
 
 
 def render(folder):
@@ -150,7 +114,8 @@ Positive savings are faster. Writes exclude commit and rollback. Limits apply to
         check = data.get("verification", {}).get(profile)
         if check:
             passes = sum(pair["passed"] for pair in check["pairs"])
-            page += f"<p>Greedy verification <strong>{escape(check['status'])}</strong> · {passes}/{len(check['pairs'])} pairs passed · Recommended indexes {escape(', '.join(check['indexes']) or 'none')}</p>"
+            method = escape(data["meta"].get("strategy", "greedy").replace("_", " ").capitalize())
+            page += f"<p>{method} verification <strong>{escape(check['status'])}</strong> · {passes}/{len(check['pairs'])} pairs passed · Recommended indexes {escape(', '.join(check['indexes']) or 'none')}</p>"
             if check.get("ci95_low_pct") is not None:
                 page += f"<p>95% bootstrap CI for proposed improvement: {check['ci95_low_pct']:.2f}% to {check['ci95_high_pct']:.2f}%</p>"
             elif "ci95_low_pct" in check:

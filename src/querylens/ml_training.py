@@ -214,4 +214,15 @@ def track(path, summary):
                 }
             )
         mlflow.log_artifact(str(path))
-        print("MLflow run", run.info.run_id)
+        version = summary["version"]
+        artifact = Path(path).parent / "models" / (version + ".json")
+        mlflow.log_artifact(str(artifact), artifact_path="ridge")
+        client = mlflow.MlflowClient()
+        name = "querylens-ridge"
+        if not client.search_registered_models(filter_string=f"name = '{name}'"):
+            client.create_registered_model(name)
+        registered = client.create_model_version(
+            name, source=mlflow.get_artifact_uri("ridge"), run_id=run.info.run_id,
+            tags={"sha256": version, "dataset": summary["dataset"]},
+        )
+        print("MLflow run", run.info.run_id, "registry version", registered.version)
